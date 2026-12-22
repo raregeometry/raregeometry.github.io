@@ -890,11 +890,14 @@ def posters(root, skip=""):
     return "\n      ".join(items)
 
 
-def clip(root, name, first=False):
-    """One silent recording. Its first picture shows until the visitor is near; the video itself loads then."""
-    hidden = "" if first else ' style="z-index:0"'
-    return (f'<video data-clip="{name}" data-src="{root}assets/clip/{name}.mp4" poster="{root}assets/clip/{name}.webp" '
-            f'width="1600" height="900" muted playsinline preload="none"{hidden}></video>')
+def clip(root, name, first=False, hero=False):
+    """One silent recording. first: it has a still picture, which shows until it plays. assets/site.js fetches the still,
+    and then the recording, as the visitor gets near; hero: the still is on the first screen and is fetched at once."""
+    still = f'{root}assets/clip/{name}.webp'
+    look = (f'poster="{still}"' if hero else f'data-poster="{still}"') if first else 'style="visibility:hidden"'
+    without = f'<noscript><img src="{still}" width="1600" height="900" alt=""></noscript>' if first and not hero else ""
+    return (f'<video data-clip="{name}" data-src="{root}assets/clip/{name}.mp4" {look} '
+            f'width="1600" height="900" muted playsinline preload="none"></video>{without}')
 
 
 def picks(label, choices, pressed=""):
@@ -903,15 +906,16 @@ def picks(label, choices, pressed=""):
     return f'<div class="picks" role="group" aria-label="{label}">{buttons}</div>'
 
 
-def stage(root, slug):
+def stage(root, slug, hero=False):
     """The live part of a chapter: a real recording of the product that answers to the visitor (assets/site.js)."""
-    c = lambda *a, **k: clip(root, *a, **k)
+    c = lambda *a, **k: clip(root, *a, hero=hero, **k)
+    when = 'fetchpriority="high"' if hero else 'loading="lazy"'
     spot = lambda x, y, w, h, label: (f'<button class="spot" type="button" aria-label="{label}" style="left:{(x - w / 2) / 16:g}%;'
                                       f'top:{(y - h / 2) / 9:g}%;width:{w / 16:g}%;height:{h / 9:g}%"><i></i></button>')
     ui = f"{root}assets/ui/shipready/"
     parts = {
         "shipready": ("menu", f'<div class="view" role="group" aria-label="A game menu made with Shipready" data-pages="{ui}">'
-                      f'<img src="{ui}menu-1.webp" srcset="{ui}menu-1-800.webp 800w, {ui}menu-1.webp 1600w" sizes="(max-width: 900px) 100vw, 64vw" width="1600" height="900" alt="The main menu of Lighthouse Bay, the demo game: Continue, New Game, Load Game, Settings and Credits over a lighthouse island" loading="lazy" decoding="async"></div>',
+                      f'<img src="{ui}menu-1.webp" srcset="{ui}menu-1-800.webp 800w, {ui}menu-1.webp 1600w" sizes="(max-width: 900px) 100vw, 64vw" width="1600" height="900" alt="The main menu of Lighthouse Bay, the demo game: Continue, New Game, Load Game, Settings and Credits over a lighthouse island" {when} decoding="async"></div>',
                       '<p data-say aria-live="polite">The main menu. Pick anything.</p>'),
         "snapbuild": ("street", f'<div class="view">{c("snap-rise", first=True)}{c("snap-drop")}{c("snap-pop")}</div>',
                       picks("How the street arrives", [("rise", "Rise"), ("drop", "Drop"), ("pop", "Pop")], "rise") + "<p>One street, three ways to put it up.</p>"),
@@ -1096,7 +1100,7 @@ LAYOUT = {"shipready": ("split", "left"), "snapbuild": ("wide", "right"), "beari
 
 def chapters(root):
     """The home page's six chapters: the paper model, the words, and the product itself to try. In the order a phone shows them."""
-    rows, before = [], ".fan"
+    rows, before, high = [], ".fan", " lay-r"  # high: the side on which this sheet arrives first, away from the last words of the one above
     for p in (q for q in lineup_order() if q["slug"] in SHEETS):
         slug, art, (layout, side) = p["slug"], LINEUP_ART[p["slug"]], LAYOUT[p["slug"]]
         accent, deep = SHEETS[slug]
@@ -1110,7 +1114,7 @@ def chapters(root):
             links.append(f'<a href="{root}{slug}/docs/index.html">Docs</a>')
         ticks = "".join(f"<li>{html.escape(tick)}</li>" for tick in art["ticks"])
         tape = '\n    <div class="tape over" aria-hidden="true"></div>' if layout == "tape" else ""
-        rows.append(f"""<section class="chapter chapter-{layout} chapter-{side} sheet-product p-{slug}" id="{slug}" data-sheet data-name="{html.escape(p['short'])}" data-accent="{accent}" aria-labelledby="{slug}-title">
+        rows.append(f"""<section class="chapter chapter-{layout} chapter-{side} sheet-product p-{slug} lay{high}" id="{slug}" data-sheet data-name="{html.escape(p['short'])}" data-accent="{accent}" aria-labelledby="{slug}-title">
   <div class="chapter-row">
     {paper(slug, side, "edge" if layout == "tape" else before, play=True, room=".chapter-head h3" if layout == "wide" else "")}{tape}
     <div class="chapter-head over" data-in>
@@ -1125,7 +1129,7 @@ def chapters(root):
     </div>
   </div>
 </section>""")
-        before = f"#{slug} .view"
+        before, high = f"#{slug} .view", " lay-r" if side == "left" else ""
     return "\n\n".join(rows)
 
 
@@ -1286,7 +1290,7 @@ def product_parts(root, slug):
     name = next(p["name"] for p in PRODUCTS if p["slug"] == slug)
     return {
         "paper": paper(slug), "wordmark": wordmark(root, slug, name), "tagline": html.escape(LINEUP_ART[slug]["tagline"]),
-        "stage": stage(root, slug), "swap": swap(root, slug),
+        "stage": stage(root, slug, hero=True), "swap": swap(root, slug),
         "poster": f'<img class="cta-art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" '
                   f'sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">',
         "rule": f'<div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="{SHEETS[slug][0]}" data-page="#F3F0E8" data-from=".product-hero .view"></div>',

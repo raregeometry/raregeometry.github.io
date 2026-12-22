@@ -20,14 +20,7 @@
     const open = $$(".plate > figure, .mosaic > figure, .plate > .spread, .chapter .view"); open.forEach((el) => { wait(el, "will-open"); el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "clip-path") el.classList.remove("will-open", "is-in"); }); });
   }
 
-  // ---------- the chapters lie on one sheet, and its colour turns on the way from one product to the next
-  const chapters = $$(".chapter"); let flow = null, tint = () => {};
-  if (chapters.length > 1 && !calm.matches && CSS.supports("color", "color-mix(in oklab, red, blue)")) (function () {
-    const wash = doc.createElement("div"), sheet = doc.createElement("i"), deep = chapters.map((c) => getComputedStyle(c).backgroundColor); let tops = [], colour = deep[0], raf = 0; wash.className = "wash"; wash.setAttribute("aria-hidden", "true"); wash.append(sheet);
-    const measure = () => { const y = wash.offsetParent.getBoundingClientRect().top; tops = chapters.map((c) => c.getBoundingClientRect().top - y); wash.style.top = tops[0] + "px"; wash.style.height = chapters[chapters.length - 1].getBoundingClientRect().bottom - y - tops[0] + "px"; turn(); };
-    const turn = () => { raf = 0; const y = -wash.offsetParent.getBoundingClientRect().top, vh = innerHeight; let c = deep[0]; for (let i = 1; i < tops.length; i++) { const t = clamp((0.72 * vh - (tops[i] - y)) / (0.36 * vh), 0, 1); if (t <= 0) break; c = t >= 1 ? deep[i] : `color-mix(in oklab, ${deep[i - 1]}, ${deep[i]} ${(t * t * (3 - 2 * t) * 100).toFixed(1)}%)`; } if (c !== colour) { colour = c; sheet.style.backgroundColor = c; tint(c); } };
-    chapters[0].parentElement.append(wash); root.classList.add("has-wash"); flow = () => colour; new ResizeObserver(measure).observe(chapters[0].parentElement); measure(); addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(turn); }, { passive: true });
-  })();
+  const chapters = $$(".chapter");
 
   // ---------- the header takes the colour of the sheet under it
   const head = $(".site-header");
@@ -38,10 +31,8 @@
       chapters.forEach((c) => { const li = doc.createElement("li"), a = doc.createElement("a"), i = doc.createElement("span"); a.href = "#" + c.id; a.title = c.dataset.name; a.setAttribute("aria-label", c.dataset.name); i.style.setProperty("--c", c.dataset.accent); a.append(i); li.append(a); marks.append(li); });
       $(".header-row").append(marks);
     }
-    let inside = false, settle = 0; tint = (c) => { if (inside) head.style.setProperty("--head", c); };
     const under = (el) => {
-      const s = getComputedStyle(el); inside = !!flow && chapters.includes(el); clearTimeout(settle); if (inside) settle = setTimeout(() => head.classList.add("is-flowing"), 260); else head.classList.remove("is-flowing");
-      head.style.setProperty("--head", inside ? flow() : s.backgroundColor); head.style.setProperty("--head-text", s.color);
+      const s = getComputedStyle(el); head.style.setProperty("--head", s.backgroundColor); head.style.setProperty("--head-text", s.color);
       if (marks) { const at = chapters.indexOf(el); marks.classList.toggle("is-on", at >= 0); $$("a", marks).forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))); }
     };
     const line = () => { if (watch) watch.disconnect(); const h = head.offsetHeight, y = Math.round(h * 0.6); watch = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) under(e.target); }), { rootMargin: `-${y}px 0px -${Math.max(0, innerHeight - y - 1)}px 0px` }); sheets.forEach((s) => watch.observe(s)); };
@@ -70,10 +61,10 @@
     const go = () => { if (!live) return; if (calm.matches) { u.x = 1; const wide0 = Math.min((H * 2) / 3, W * 0.3) / W; w.forEach((s, i) => { s.x = open < 0 ? 1 / n : i === open ? wide0 : (1 - wide0) / (n - 1); s.v = 0; }); draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
     const pick = (i) => { if (open === i) return; open = i; items.forEach((li, k) => li.classList.toggle("is-open", k === i)); if (live) go(); };
     const size = () => { const on = roomy.matches; if (!on) { live = false; fan.classList.remove("is-live"); fan.style.removeProperty("--closed"); items.forEach((li) => { li.style.cssText = ""; }); return; } W = fan.clientWidth; H = fan.clientHeight; fan.style.setProperty("--closed", Math.floor((W - Math.min((H * 2) / 3, W * 0.3)) / (n - 1)) + "px"); live = true; fan.classList.add("is-live"); draw(); go(); };
-    items.forEach((li, i) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") pick(i); }); li.addEventListener("focusin", () => pick(i)); });
+    let leave = 0; items.forEach((li, i) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") { clearTimeout(leave); pick(i); } }); li.addEventListener("focusin", () => { clearTimeout(leave); pick(i); }); });
+    const rest = () => { clearTimeout(leave); leave = setTimeout(() => { if (!fan.matches(":hover, :focus-within")) pick(-1); }, 160); }; fan.addEventListener("pointerleave", rest); fan.addEventListener("focusout", rest);
     new ResizeObserver(size).observe(fan); size();
-    new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); arrived = true; go(); setTimeout(() => { if (open < 0) pick(0); }, calm.matches ? 0 : 620); } }, { threshold: 0.35 }).observe(fan);
-    if (calm.matches) pick(0);
+    new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); arrived = true; go(); } }, { threshold: 0.35 }).observe(fan);
   })();
 
   // ---------- press the paper logo and it folds itself again
@@ -83,11 +74,13 @@
   const near = (el, run, margin = "90% 0px") => new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); run(); } }, { rootMargin: margin }).observe(el);
   const reached = (el, run, wait = 700) => { if (calm.matches || thrifty) return; let t = 0; const o = new IntersectionObserver((l) => { clearTimeout(t); if (l[l.length - 1].isIntersecting) t = setTimeout(() => { o.disconnect(); run(); }, wait); }, { threshold: 0.6 }); o.observe(el); };
 
+  $$("video[data-poster]").forEach((v) => near(v, () => { v.poster = v.dataset.poster; }, "170% 0px"));
+
   // a stack of clips in one frame: only one shows, each starts from its own first picture
   function reel(view) {
     const clips = {}; $$("video", view).forEach((v) => { v.muted = true; clips[v.dataset.clip] = v; });
     const load = () => Object.values(clips).forEach((v) => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; v.load(); } });
-    const show = (name) => Object.entries(clips).forEach(([k, v]) => { v.style.zIndex = k === name ? 1 : 0; if (k !== name) v.pause(); });
+    const show = (name) => Object.entries(clips).forEach(([k, v]) => { v.style.visibility = k === name ? "visible" : "hidden"; if (k !== name) v.pause(); });
     let stop = 0;
     const play = (name, from = 0, to = 0) => new Promise((done) => {
       load(); const v = clips[name], id = ++stop; const begin = () => { if (id !== stop) return; show(name); v.play().catch(() => {}); };
@@ -235,11 +228,23 @@
   };
   $$("[data-demo]").forEach((stage) => { const view = $(".view", stage), run = DEMOS[stage.dataset.demo]; if (view && run) run(stage, view); });
 
+  // ---------- the paper remembers: every demo you try leaves its colour in the logo at the end of the page (kept in this tab only)
+  const note = $(".tried");
+  if (note && chapters.length) (function () {
+    const ids = chapters.map((c) => c.id), names = chapters.map((c) => c.dataset.name); let tried = []; try { tried = (JSON.parse(sessionStorage.getItem("tried")) || []).filter((i) => ids.includes(i)); } catch (e) { /* then only until the page closes */ }
+    const tell = () => {
+      const on = ids.map((id, i) => i).filter((i) => tried.includes(ids[i])), s = window.Fold && window.Fold.site; if (s) s.ink(on); if (!on.length) return;
+      const list = on.map((i) => names[i]), last = list.pop(); note.textContent = on.length === ids.length ? "You tried all six, and the logo wears every colour." : `The logo took its colour from ${on.length === 1 ? "the demo" : "each demo"} you tried: ${list.length ? list.join(", ") + " and " : ""}${last}.`;
+    };
+    const use = (e) => { const c = e.currentTarget; if (!e.isTrusted || tried.includes(c.id) || !e.target.closest(".stage, .nudge") || (e.type === "keydown" && !/^(Enter| |Arrow)/.test(e.key))) return; tried.push(c.id); try { sessionStorage.setItem("tried", JSON.stringify(tried)); } catch (x) { /* private window */ } tell(); };
+    chapters.forEach((c) => { c.addEventListener("pointerup", use); c.addEventListener("keydown", use); }); doc.addEventListener("fold", tell); tell();
+  })();
+
   // ---------- between a chapter and its product's page, the picture and the name travel with you
   const travel = (e, url) => {
-    if (!e.viewTransition || calm.matches || !url) return; const slug = new URL(url).pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop() || "", home = doc.getElementById(slug), part = $(".product-hero") || (home && home.classList.contains("chapter") ? home : null); if (!part) return;
+    if (!e.viewTransition || calm.matches || !url) return; const slug = new URL(url).pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop() || "", part = doc.getElementById(slug); if (!part || !part.classList.contains("chapter")) return; // the product page names its own parts in styles.css
     const list = [[$(".view", part), "product-view"], [$(".wordmark", part), "product-name"]].filter(([el]) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }); list.forEach(([el, name]) => (el.style.viewTransitionName = name));
-    e.viewTransition.finished.finally(() => list.forEach(([el]) => (el.style.viewTransitionName = "")));
+    const clear = () => list.forEach(([el]) => (el.style.viewTransitionName = "")); e.viewTransition.finished.then(clear, clear);
   };
   addEventListener("pageswap", (e) => travel(e, e.activation && e.activation.entry && e.activation.entry.url));
   addEventListener("pagereveal", (e) => travel(e, window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url));
