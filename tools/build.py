@@ -496,8 +496,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
-        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
-        # until the product has its own listing; swapping in the real address is optional.
+        # "ready": finished, with no claim about the store, so the pages are true before and after approval (Mark,
+        # 21 Dec 2026). Once it is listed, "status": "live" and "store": its address are optional extras.
         # Coming soon: page, manual and playable web demo up (Mark, 12 Nov: "push all five product pages, docs and web
         # demos"); on launch day set "status": "live" and "store".
         "slug": "bearing",
@@ -506,9 +506,9 @@ PRODUCTS = [
         "short": "Bearing",
         "the": "",
         "accent": "c-bearing",
-        "status": "live",
+        "status": "ready",
         "version": BEARING_VERSION,
-        "store": PUBLISHER_URL,
+        "store": "",
         "summary": "Compass, minimap, world markers and a full-screen map built from your level, with routes that follow "
                    "your roads, fast travel, fog of war and floors for buildings.",
         "requirements": ["Unity 6000.0+", "Built-in, URP & HDRP", "Both input systems", "Full C# source"],
@@ -553,8 +553,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
-        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
-        # until the product has its own listing; swapping in the real address is optional.
+        # "ready": finished, with no claim about the store, so the pages are true before and after approval (Mark,
+        # 21 Dec 2026). Once it is listed, "status": "live" and "store": its address are optional extras.
         # Coming soon: page up, no web demo (Mark, 23 Nov 2026: removed); on launch day set "status": "live" and "store".
         "slug": "interactra",
         "lineup": True,
@@ -562,9 +562,9 @@ PRODUCTS = [
         "short": "Interactra",
         "the": "",
         "accent": "c-interactra",
-        "status": "live",
+        "status": "ready",
         "version": "1.0.0",
-        "store": PUBLISHER_URL,
+        "store": "",
         "summary": "Make anything interactive, then let players build: doors, switches, keys and elevators from your "
                    "own prefabs, runtime building with ghosts, blueprints and wiring, and one save for all of it.",
         "requirements": ["Unity 6000.0+", "Built-in, URP & HDRP", "Both input systems", "Full C# source"],
@@ -581,8 +581,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
-        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
-        # until the product has its own listing; swapping in the real address is optional.
+        # "ready": finished, with no claim about the store, so the pages are true before and after approval (Mark,
+        # 21 Dec 2026). Once it is listed, "status": "live" and "store": its address are optional extras.
         # Coming soon: page and manual up; no web demo (Mark, 23 Nov 2026: removed). On launch day set "status": "live"
         # and "store". Replaces the Hit Feedback and Footstep kits.
         "slug": "responsive-fx",
@@ -591,9 +591,9 @@ PRODUCTS = [
         "short": "Responsive FX",
         "the": "",
         "accent": "c-rfx",
-        "status": "live",
+        "status": "ready",
         "version": "1.0.0",
-        "store": PUBLISHER_URL,
+        "store": "",
         "summary": "Game feel for every hit, step and impact: sound, effects, marks, screen feedback and noise your AI "
                    "hears, tuned in one window and adjustable by your players. The Feedback Player gives every other "
                    "moment (a pickup, a jump, a button) its own list of feedbacks.",
@@ -661,8 +661,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
-        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
-        # until the product has its own listing; swapping in the real address is optional.
+        # "ready": finished, with no claim about the store, so the pages are true before and after approval (Mark,
+        # 21 Dec 2026). Once it is listed, "status": "live" and "store": its address are optional extras.
         # Coming soon: page and manual up so the store description's links work; no web demo (Mark, 23 Nov 2026).
         # Launch day: "status": "live", "store".
         "slug": "photoworthy",
@@ -671,9 +671,9 @@ PRODUCTS = [
         "short": "Photoworthy",
         "the": "",
         "accent": "c-photoworthy",
-        "status": "live",
+        "status": "ready",
         "version": "1.0.0",
-        "store": PUBLISHER_URL,
+        "store": "",
         "summary": "A photo mode and photography gameplay in one kit: the camera knows what is in every photo, scores it "
                    "with reasons players can read, and photos complete quests, fill a journal and an album.",
         "requirements": ["Unity 6000.0.85f1+", "Built-in, URP & HDRP", "No dependencies", "Full C# source"],
@@ -824,6 +824,8 @@ def lineup_order():
 def status_pill(p):
     if p["status"] == "live":
         return '<span class="pill pill-live">On the Asset Store</span>'
+    if p["status"] == "ready":
+        return f'<span class="pill">Version {p["version"]}</span>'
     return f'<span class="pill pill-dev">{html.escape(p["status"].capitalize())}</span>'
 
 
@@ -1065,7 +1067,6 @@ def page(root, active, title, description, body, path, scripts=""):
 def fill(text, root, slug=""):
     """Replaces {{name}} placeholders in a page fragment. slug: the kit the page is about, left out of {{more_from}}."""
     values = {
-        "store_page": next((p["store"] for p in PRODUCTS if p["slug"] == slug and p.get("store")), PUBLISHER_URL),
         "more_from": more_from(root, slug),
         "root": root, "store": STORE_URL, "store_shipready": SHIPREADY_STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
         "version": PREFAB_VERSION, "external": ICON_EXTERNAL,
@@ -1488,12 +1489,13 @@ def build_docs_hub():
     """docs/index.html: every kit's documentation in one place."""
     cards = []
     for p in current_products():
-        if p["status"] not in ("live", "coming soon"):
+        if p["status"] not in ("live", "ready", "coming soon"):
             continue
         if not (SITE / p["slug"] / "docs" / "index.html").exists():
             continue
         d = f"../{p['slug']}/docs/"
         pill = f'<span class="pill pill-live">v{p["version"]}</span>' if p["status"] == "live" else \
+            f'<span class="pill">v{p["version"]}</span>' if p["status"] == "ready" else \
             f'<span class="pill pill-dev">v{p["version"]}, coming soon to the Asset Store</span>'
         links = p.get("hub_links") or [
             ("index.html#quick-start", "Quick start", "From import to your first result in minutes"),
@@ -1770,7 +1772,7 @@ def docs_nav(groups, current):
 def docs_side(product, groups, current):
     links = docs_nav(groups, current)
     return f"""<aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">{html.escape(product['short'])} docs</a><span class="pill">v{product['version']}</span>{'' if product['status'] == 'live' else '<span class="pill pill-dev">Coming soon</span>'}</div>
+  <div class="docs-product"><a href="index.html">{html.escape(product['short'])} docs</a><span class="pill">v{product['version']}</span>{'' if product['status'] in ('live', 'ready') else '<span class="pill pill-dev">Coming soon</span>'}</div>
   <div class="docs-search" hidden>
     <label class="sr-only" for="docs-q">Search the documentation</label>
     <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
@@ -1859,6 +1861,8 @@ def build_docs(product, kit_root):
     folders = {}
     for _, src, out, title in pages:
         text = (docs_dir / src).read_text(encoding="utf-8")
+        if product["status"] == "ready":  # not listed yet: nowhere to leave a review
+            text = re.sub(r"(?m)^Enjoying [^\n]*review on the Asset Store[^\n]*\n?", "", text)
         rendered[out] = (title, text, descriptions.get(src, ""))
         folders[out] = posixpath.dirname(src)
     for out, title, text, desc in extras:
@@ -1955,7 +1959,7 @@ def docs_home(product, groups, rendered):
     return f"""<h1>{html.escape(product['name'])} documentation</h1>
 <p class="lead">{product['summary']}</p>
 <ul class="specs">{reqs}<li>Version {product['version']}</li></ul>
-{'' if product['status'] == 'live' else '<p class="dim">Free, coming soon to the Asset Store.</p>' if product.get('free') else '<p class="dim">Coming soon to the Asset Store.</p>'}
+{'' if product['status'] in ('live', 'ready') else '<p class="dim">Free, coming soon to the Asset Store.</p>' if product.get('free') else '<p class="dim">Coming soon to the Asset Store.</p>'}
 <div class="btn-row">
   <a class="btn" href="{"getting-started.html" if "getting-started.html" in rendered else "quick-start.html"}">Get started</a>
   {f'<a class="btn btn-ghost" href="{product["store"]}" rel="noopener">Asset Store {ICON_EXTERNAL}</a>' if product["store"] else ""}
