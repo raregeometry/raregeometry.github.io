@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0D1014">
 <title>Changelog | Rare Geometry</title>
 <meta name="description" content="Changelog: documentation for the Bearing for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/bearing/docs/changelog.html">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
 <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
+<body class="p-bearing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -38,7 +38,7 @@
 <main id="main">
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span><span class="pill pill-dev">Coming soon</span></div>
+  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
     <label class="sr-only" for="docs-q">Search the documentation</label>
     <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
@@ -56,6 +56,8 @@
 <h2 id="100---unreleased">[1.0.0] - Unreleased <a class="anchor" href="#100---unreleased" aria-label="Link to this section">#</a></h2>
 <h3 id="changed">Changed <a class="anchor" href="#changed" aria-label="Link to this section">#</a></h3>
 <ul>
+<li>Why Can't I See It? no longer warns about "2 Waypoint Maps" when one is a map area (a building or cave inside the world map); only two or more world maps compete for the radar.</li>
+<li>Route modes read "Prefer roads" and "Roads only" (roads include trails), so they fit a narrow Inspector.</li>
 <li>Help and Support shows the website (https://raregeometry.github.io/bearing/) and the bug tracker; the online manual link appears once the manual is on the website. Shared Core synced to 8d41ac2 (studio website, bug tracker and support email live).</li>
 <li>Shared Core synced to 5f55d5d (test-only: registry tests no longer depend on test order).</li>
 <li>Clean map floor pictures (a height band) are drawn flat, without relief shading, so floors read cleanly round furniture and walls.</li>
@@ -65,6 +67,7 @@
 </ul>
 <h3 id="added">Added <a class="anchor" href="#added" aria-label="Link to this section">#</a></h3>
 <ul>
+<li>A prefab for every demo model, in <code>Samples/Prefabs</code>.</li>
 <li>The minimap never ends in a hard line or shows the world past the map: its frame is solid wherever a map is shown, and past the map picture it carries on with the map's own edge (the sea round an island), smoothed, out past the frame's diagonal so a turning minimap is covered at every angle. Edge Mode on the Waypoint Map sets it for the minimap and the full map: Continue Edge Colour (default), Stop At Edge (the minimap's view stays inside the map and the arrow moves towards the edge instead) or Themed Surround (the look's frame colour). Range rings and the centre cross step back over a map picture.</li>
 <li>Fast travel lands with the place in full view: clear of it (by its size, so a tent, a cave or a tall stone fits the view), on open level ground, never inside anything, facing it with the camera tipped to its middle. Waypoint Travel Point has Arrival Gap and Arrival Max Distance and raises AnyArrived with the view pitch for your camera; TravelLanding.Find works out the spot for your own travel code; Make It A Travel Point places its Arrival the same way.</li>
 <li>The full-screen map, reworked: the map runs on to the frame's edge with no hard cut (its own edge, smoothed, carried out to the frame), Edge Mode on the Waypoint Map (Continue Edge Colour, Stop At Edge, Themed Surround) for the minimap and the full map alike, an Edge Vignette, one side panel with the map key and a count per kind (terrain folded away), names that never overlap (more important names win; others move above their icon or wait for a closer zoom), a round "+n" badge on merged pins, and a back button in the header for a building's map.</li>

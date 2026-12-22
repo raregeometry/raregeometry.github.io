@@ -3,8 +3,8 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="title-row">
-        <span class="pill pill-dev">Coming soon</span>
-        <span class="pill">Coming soon to the Unity Asset Store</span>
+        <span class="pill pill-live">On the Asset Store</span>
+        <span class="pill">v1.0.0</span>
       </div>
       <h1>Interactra</h1>
       <p class="lead">
@@ -12,7 +12,8 @@
         your own prefabs; runtime building with ghosts, blueprints and wiring; one save for all of it.
       </p>
       <div class="btn-row">
-        <a class="btn" href="#features">Features</a>
+        <a class="btn" href="{{store_page}}" rel="noopener">Get it on the Asset Store {{external}}</a>
+        <a class="btn btn-ghost" href="docs/index.html">Read the documentation</a>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -198,11 +199,18 @@
 <section class="section">
   <div class="wrap">
     <div class="cta-box">
-      <h2>Hear when it ships</h2>
-      <p>Interactra is coming soon to the Unity Asset Store. Join the Discord to hear the day it lands.</p>
+      <div>
+        <h2>Get Interactra</h2>
+        <p>On the Unity Asset Store now. Questions first? Ask on the Rare Geometry Discord.</p>
+      </div>
       <div class="btn-row">
-        <a class="btn" href="https://discord.gg/AmpBDxRAKu" rel="noopener">Join the Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+        <a class="btn" href="{{store_page}}" rel="noopener">Get it on the Asset Store {{external}}</a>
+        {{discord_button}}
       </div>
     </div>
   </div>
 </section>
+
+{{support}}
+
+{{more_from}}

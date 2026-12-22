@@ -3,8 +3,8 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="title-row">
-        <span class="pill pill-dev">Coming soon</span>
-        <span class="pill">Coming soon to the Unity Asset Store</span>
+        <span class="pill pill-live">On the Asset Store</span>
+        <span class="pill">v1.0.0</span>
       </div>
       <h1>Bearing</h1>
       <p class="lead">
@@ -12,8 +12,9 @@
         fast travel, fog of war and floors for buildings. Calm by default, styled your way.
       </p>
       <div class="btn-row">
-        <a class="btn" href="{{root}}bearing/demo/index.html">Try the live demo</a>
-        <a class="btn btn-ghost" href="#features">Features</a>
+        <a class="btn" href="{{store_page}}" rel="noopener">Get it on the Asset Store {{external}}</a>
+        <a class="btn btn-ghost" href="{{root}}bearing/demo/index.html">Try the live demo</a>
+        <a class="btn btn-ghost" href="docs/index.html">Read the documentation</a>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -182,7 +183,7 @@
       </ul>
       <h3>Status</h3>
       <ul>
-        <li>Bearing is submitted and waiting for Asset Store review. Its <a href="docs/index.html">documentation</a> is online now.</li>
+        <li>Version 1.0.0 is on the <a href="{{store_page}}" rel="noopener">Unity Asset Store</a>. The <a href="docs/index.html">documentation</a> is online.</li>
       </ul>
     </div>
   </div>
@@ -193,15 +194,17 @@
   <div class="wrap">
     <div class="cta-box">
       <div>
-        <h2>Hear the day it launches</h2>
-        <p>Join the Rare Geometry Discord for launch news, or ask a question about Bearing now.</p>
+        <h2>Get Bearing</h2>
+        <p>On the Unity Asset Store now. Questions first? Ask on the Rare Geometry Discord.</p>
       </div>
       <div class="btn-row">
+        <a class="btn" href="{{store_page}}" rel="noopener">Get it on the Asset Store {{external}}</a>
         {{discord_button}}
-        <a class="btn btn-ghost" href="../support/index.html">Get help</a>
       </div>
     </div>
   </div>
 </section>
+
+{{support}}
 
 {{more_from}}

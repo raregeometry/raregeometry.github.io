@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0D1014">
 <title>World scan and moving entities | Rare Geometry</title>
 <meta name="description" content="World scan and moving entities: documentation for the Bearing for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/bearing/docs/scan-and-entities.html">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
 <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
+<body class="p-bearing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -38,7 +38,7 @@
 <main id="main">
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span><span class="pill pill-dev">Coming soon</span></div>
+  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
     <label class="sr-only" for="docs-q">Search the documentation</label>
     <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
@@ -54,8 +54,6 @@
 <h1 id="world-scan-and-moving-entities">World scan and moving entities</h1>
 <h2 id="world-scan">World scan <a class="anchor" href="#world-scan" aria-label="Link to this section">#</a></h2>
 <figure class="doc-figure" data-site-figure><a href="../../assets/img/bearing/docs/09-world-scan.jpg"><img src="../../assets/img/bearing/docs/09-world-scan.jpg" alt="A world scan: the ring sweeps out and marks what it passes." width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>A world scan: the ring sweeps out and marks what it passes.</figcaption></figure>
-
-
 <p>Add a <strong>Waypoint World Scan</strong> (GameObject &gt; Bearing &gt; World Scan puts it on the HUD's player). A scan sends a pulse out
 from the player: places it reaches are found as the pulse passes them. Undiscovered places are discovered (and play
 their reveal animation); places already known play a highlight.</p>
@@ -103,8 +101,6 @@ the map (each can be off), its colour and size, and the highlight animation.</p>
 <code>scan.Found</code>, <code>scan.Started</code>, <code>WaypointWorldScan.PlaceFound (scan, place, discovered)</code>, <code>WaypointWorldScan.Current</code>.</p>
 <h2 id="moving-entities">Moving entities <a class="anchor" href="#moving-entities" aria-label="Link to this section">#</a></h2>
 <figure class="doc-figure" data-site-figure><a href="../../assets/img/bearing/docs/10-entities.jpg"><img src="../../assets/img/bearing/docs/10-entities.jpg" alt="Moving entities: two boats tracked in the world and on the minimap." width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>Moving entities: two boats tracked in the world and on the minimap.</figcaption></figure>
-
-
 <p>Add a <strong>Waypoint Entity</strong> to anything that moves: enemies, allies, vehicles, mounts, NPCs, other players
 (GameObject &gt; Bearing &gt; Moving Entity, with the object selected). It adds a Waypoint shown on the minimap and map only.</p>
 <div class="table-wrap"><table>

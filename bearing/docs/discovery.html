@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0D1014">
 <title>Fog of war and region discovery | Rare Geometry</title>
 <meta name="description" content="Fog of war and region discovery: documentation for the Bearing for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/bearing/docs/discovery.html">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
 <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
+<body class="p-bearing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -38,7 +38,7 @@
 <main id="main">
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span><span class="pill pill-dev">Coming soon</span></div>
+  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
     <label class="sr-only" for="docs-q">Search the documentation</label>
     <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
@@ -54,8 +54,6 @@
 <h1 id="fog-of-war-and-region-discovery">Fog of war and region discovery</h1>
 <h2 id="fog-of-war">Fog of war <a class="anchor" href="#fog-of-war" aria-label="Link to this section">#</a></h2>
 <figure class="doc-figure" data-site-figure><a href="../../assets/img/bearing/docs/06-lookout-reveal.jpg"><img src="../../assets/img/bearing/docs/06-lookout-reveal.jpg" alt="Fog of war: a lookout reveals the land around it." width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>Fog of war: a lookout reveals the land around it.</figcaption></figure>
-
-
 <p>Tick <strong>Fog of war</strong> on the Waypoint Map. The map starts covered and is uncovered round the player as they explore, on
 the minimap and the full-screen map.</p>
 <div class="table-wrap"><table>
@@ -87,8 +85,6 @@ the minimap and the full-screen map.</p>
 <p>From code: <code>map.Fog.RevealAll()</code>, <code>RevealCircle</code>, <code>RevealRect</code>, <code>Reset()</code>, <code>Uncovered</code> (0 to 1, for "map 45% explored").</p>
 <h2 id="regions">Regions <a class="anchor" href="#regions" aria-label="Link to this section">#</a></h2>
 <figure class="doc-figure" data-site-figure><a href="../../assets/img/bearing/docs/05-discovery.jpg"><img src="../../assets/img/bearing/docs/05-discovery.jpg" alt="Discovering a place: the banner, and its icon turning from a question mark." width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>Discovering a place: the banner, and its icon turning from a question mark.</figcaption></figure>
-
-
 <p>A <strong>Waypoint Map Region</strong> is a named area (a village, a forest, a district). Add one with <strong>GameObject &gt; Bearing &gt;
 Waypoint Map Region</strong> or the map's <strong>Add Region</strong> button, then size its box, or give it its own shape:</p>
 <ul>

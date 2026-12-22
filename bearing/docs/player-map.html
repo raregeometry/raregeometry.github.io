@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#0D1014">
 <title>Players on the map: pins, stamps, tracking and fast travel | Rare Geometry</title>
 <meta name="description" content="Players on the map: pins, stamps, tracking and fast travel: documentation for the Bearing for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/bearing/docs/player-map.html">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
 <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
+<body class="p-bearing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -38,7 +38,7 @@
 <main id="main">
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span><span class="pill pill-dev">Coming soon</span></div>
+  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
     <label class="sr-only" for="docs-q">Search the documentation</label>
     <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
@@ -86,8 +86,6 @@ unlocked travel points, any discovered place) and its confirm, seeing undiscover
 Players can never edit or delete your own places.</p>
 <h2 id="pins-and-stamps">Pins and stamps <a class="anchor" href="#pins-and-stamps" aria-label="Link to this section">#</a></h2>
 <figure class="doc-figure" data-site-figure><a href="../../assets/img/bearing/docs/map-pin-editor-explorer.jpg"><img src="../../assets/img/bearing/docs/map-pin-editor-explorer.jpg" alt="A player placing a pin: name, icon and colour." width="1280" height="720" loading="lazy" decoding="async"></a><figcaption>A player placing a pin: name, icon and colour.</figcaption></figure>
-
-
 <ul>
 <li><strong>Pins</strong> are few and show everywhere (screen, compass, minimap, map): for getting somewhere.</li>
 <li><strong>Stamps</strong> are many and show on the map only: for remembering things.</li>
@@ -105,8 +103,6 @@ places (pressing it again on a travel point asks to travel).</p>
 <code>hud.Untrack()</code>, <code>hud.TrackedPlace</code>, <code>hud.CanTrack(place)</code>.</p>
 <h2 id="fast-travel">Fast travel <a class="anchor" href="#fast-travel" aria-label="Link to this section">#</a></h2>
 <figure class="doc-figure" data-site-figure><a href="../../assets/img/bearing/docs/10-after-fast-travel.jpg"><img src="../../assets/img/bearing/docs/10-after-fast-travel.jpg" alt="Arriving at a camp after fast travel." width="1600" height="841" loading="lazy" decoding="async"></a><figcaption>Arriving at a camp after fast travel.</figcaption></figure>
-
-
 <p>The place card shows <strong>Fast travel</strong> with the reason when it can't be used now: "Discover it first", "Fast travel is
 off", or your game's own reason. Your check: <code>hud.FastTravelCheck = place =&gt; inCombat ? "Not while fighting" : null;</code>
 (costs and cooldowns work the same way). With <strong>Confirm Travel</strong> on, the button asks "Travel to Camp?" first. Your game

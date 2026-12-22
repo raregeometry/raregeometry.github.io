@@ -496,6 +496,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
+        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
+        # until the product has its own listing; swapping in the real address is optional.
         # Coming soon: page, manual and playable web demo up (Mark, 12 Nov: "push all five product pages, docs and web
         # demos"); on launch day set "status": "live" and "store".
         "slug": "bearing",
@@ -504,9 +506,9 @@ PRODUCTS = [
         "short": "Bearing",
         "the": "",
         "accent": "c-bearing",
-        "status": "coming soon",
+        "status": "live",
         "version": BEARING_VERSION,
-        "store": "",
+        "store": PUBLISHER_URL,
         "summary": "Compass, minimap, world markers and a full-screen map built from your level, with routes that follow "
                    "your roads, fast travel, fog of war and floors for buildings.",
         "requirements": ["Unity 6000.0+", "Built-in, URP & HDRP", "Both input systems", "Full C# source"],
@@ -551,6 +553,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
+        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
+        # until the product has its own listing; swapping in the real address is optional.
         # Coming soon: page up, no web demo (Mark, 23 Nov 2026: removed); on launch day set "status": "live" and "store".
         "slug": "interactra",
         "lineup": True,
@@ -558,9 +562,9 @@ PRODUCTS = [
         "short": "Interactra",
         "the": "",
         "accent": "c-interactra",
-        "status": "coming soon",
+        "status": "live",
         "version": "1.0.0",
-        "store": "",
+        "store": PUBLISHER_URL,
         "summary": "Make anything interactive, then let players build: doors, switches, keys and elevators from your "
                    "own prefabs, runtime building with ghosts, blueprints and wiring, and one save for all of it.",
         "requirements": ["Unity 6000.0+", "Built-in, URP & HDRP", "Both input systems", "Full C# source"],
@@ -577,6 +581,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
+        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
+        # until the product has its own listing; swapping in the real address is optional.
         # Coming soon: page and manual up; no web demo (Mark, 23 Nov 2026: removed). On launch day set "status": "live"
         # and "store". Replaces the Hit Feedback and Footstep kits.
         "slug": "responsive-fx",
@@ -585,9 +591,9 @@ PRODUCTS = [
         "short": "Responsive FX",
         "the": "",
         "accent": "c-rfx",
-        "status": "coming soon",
+        "status": "live",
         "version": "1.0.0",
-        "store": "",
+        "store": PUBLISHER_URL,
         "summary": "Game feel for every hit, step and impact: sound, effects, marks, screen feedback and noise your AI "
                    "hears, tuned in one window and adjustable by your players. The Feedback Player gives every other "
                    "moment (a pickup, a jump, a button) its own list of feedbacks.",
@@ -655,6 +661,8 @@ PRODUCTS = [
         "page_images": {},
     },
     {
+        # Written as on the store since 21 Dec 2026 (Mark: "assume all will be published"). "store" is the publisher page
+        # until the product has its own listing; swapping in the real address is optional.
         # Coming soon: page and manual up so the store description's links work; no web demo (Mark, 23 Nov 2026).
         # Launch day: "status": "live", "store".
         "slug": "photoworthy",
@@ -663,9 +671,9 @@ PRODUCTS = [
         "short": "Photoworthy",
         "the": "",
         "accent": "c-photoworthy",
-        "status": "coming soon",
+        "status": "live",
         "version": "1.0.0",
-        "store": "",
+        "store": PUBLISHER_URL,
         "summary": "A photo mode and photography gameplay in one kit: the camera knows what is in every photo, scores it "
                    "with reasons players can read, and photos complete quests, fill a journal and an album.",
         "requirements": ["Unity 6000.0.85f1+", "Built-in, URP & HDRP", "No dependencies", "Full C# source"],
@@ -1057,6 +1065,7 @@ def page(root, active, title, description, body, path, scripts=""):
 def fill(text, root, slug=""):
     """Replaces {{name}} placeholders in a page fragment. slug: the kit the page is about, left out of {{more_from}}."""
     values = {
+        "store_page": next((p["store"] for p in PRODUCTS if p["slug"] == slug and p.get("store")), PUBLISHER_URL),
         "more_from": more_from(root, slug),
         "root": root, "store": STORE_URL, "store_shipready": SHIPREADY_STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
         "version": PREFAB_VERSION, "external": ICON_EXTERNAL,
@@ -1383,7 +1392,7 @@ HAND_PAGES = [
     ("bearing.html", "bearing/index.html", "../", "bearing",
      "Bearing",
      "Compass, minimap, world markers and a full-screen map built from your level for Unity, with routes that follow "
-     "your roads, fast travel, fog of war and floors. Play the demo in your browser. Coming soon to the Unity Asset Store."),
+     "your roads, fast travel, fog of war and floors. Play the demo in your browser."),
     ("snapbuild.html", "snapbuild/index.html", "../", "",
      "Snapbuild: Prefab World Builder",
      "Build whole worlds in Unity from the prefabs you already own: stamp and paint them on a grid that snaps, draw roads "
@@ -1391,17 +1400,15 @@ HAND_PAGES = [
     ("interactra.html", "interactra/index.html", "../", "",
      "Interactra",
      "Make anything interactive, then let players build, for Unity: doors, switches, keys and elevators from your own "
-     "prefabs, runtime building with ghosts, blueprints and wiring. Coming soon to the Unity Asset Store."),
+     "prefabs, runtime building with ghosts, blueprints and wiring."),
     ("responsive-fx.html", "responsive-fx/index.html", "../", "rfx",
      "Responsive FX",
      "Game feel for every hit, step and impact in Unity: damage numbers, hitstop and shake, footsteps and footprints, "
-     "bullet marks, physics impacts and AI hearing, tuned in one window. Coming soon to "
-     "the Unity Asset Store."),
+     "bullet marks, physics impacts and AI hearing, tuned in one window."),
     ("photoworthy.html", "photoworthy/index.html", "../", "",
      "Photoworthy",
      "A photo mode and photography gameplay for Unity: the camera knows what is in every photo, scores it with "
-     "reasons players can read, and photos complete quests, fill a journal and an album. Built-in, URP and HDRP. "
-     "Coming soon to the Unity Asset Store."),
+     "reasons players can read, and photos complete quests, fill a journal and an album. Built-in, URP and HDRP."),
     ("support.html", "support/index.html", "../", "support",
      "Support",
      "Get help with Rare Geometry tools: documentation, bug reports, Discord and email."),
@@ -1918,7 +1925,7 @@ def support_markdown(product):
               "4. **Any red errors** from the Console (click one, then copy its full text).", ""]
     if product.get("store"):
         lines += ["## Reviews", "",
-                  f"If the {product['short']} saves you time, a short review on the [Asset Store]({product['store']}) "
+                  f"If {product.get('the', 'the ')}{product['short']} saves you time, a short review on the [Asset Store]({product['store']}) "
                   "helps a lot. Thank you!", ""]
     return "\n".join(lines)
 
@@ -1964,7 +1971,7 @@ def docs_home(product, groups, rendered):
   {f'<a class="doc-card" href="{DISCORD_URL}" rel="noopener"><strong>Discord</strong><span>Ask other users and the developer.</span></a>' if DISCORD_URL else ''}
   <a class="doc-card" href="support.html"><strong>Support</strong><span>Report a bug or email the developer.</span></a>
 </div>
-{f'<p class="muted">If the {html.escape(product["short"])} saves you time, a short review on the <a href="{product["store"]}" rel="noopener">Asset Store</a> helps a lot. Thank you!</p>' if product["store"] else ""}""", toc
+{f'<p class="muted">If {product.get("the", "the ")}{html.escape(product["short"])} saves you time, a short review on the <a href="{product["store"]}" rel="noopener">Asset Store</a> helps a lot. Thank you!</p>' if product["store"] else ""}""", toc
 
 
 if __name__ == "__main__":
