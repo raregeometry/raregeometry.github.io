@@ -51,7 +51,7 @@
       const at = u.x > 0.9 ? open : -1; items.forEach((_, i) => { more = step(w[i], at < 0 ? 1 / n : i === at ? wide0 : (1 - wide0) / (n - 1), dt, 120, 21) || more; });
       const sum = w.reduce((a, s) => a + s.x, 0); w.forEach((s) => (s.x /= sum)); draw(); last = more ? now : 0; if (more) raf = requestAnimationFrame(tick);
     };
-    const go = () => { if (calm.matches) { u.x = 1; const wide0 = Math.min((H * 2) / 3, W * 0.46) / W; w.forEach((s, i) => { s.x = open < 0 ? 1 / n : i === open ? wide0 : (1 - wide0) / (n - 1); s.v = 0; }); draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
+    const go = () => { if (!live) return; if (calm.matches) { u.x = 1; const wide0 = Math.min((H * 2) / 3, W * 0.46) / W; w.forEach((s, i) => { s.x = open < 0 ? 1 / n : i === open ? wide0 : (1 - wide0) / (n - 1); s.v = 0; }); draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
     const pick = (i) => { if (open === i) return; open = i; items.forEach((li, k) => li.classList.toggle("is-open", k === i)); if (live) go(); };
     const size = () => { const on = wide.matches; if (!on) { live = false; fan.classList.remove("is-live"); items.forEach((li) => { li.style.cssText = ""; }); return; } W = fan.clientWidth; H = fan.clientHeight; live = true; fan.classList.add("is-live"); draw(); go(); };
     items.forEach((li, i) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") pick(i); }); li.addEventListener("focusin", () => pick(i)); li.addEventListener("click", (e) => { if (live && open !== i) { e.preventDefault(); pick(i); } }); });
@@ -126,7 +126,7 @@
     // Bearing: turn on the spot by dragging the picture
     turn(stage, view) {
       const v = $("video", view), LEN = 7.5; let t = 0, x = 0, vel = 0, raf = 0, idle = 0, held = false, last = 0; v.muted = true; v.loop = true;
-      const load = () => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; v.load(); } }, needle = (s) => paper("compass", 0.62 - (s / LEN) * Math.PI * 2);
+      const load = () => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; v.load(); } }, needle = (s) => paper("compass", -(0.125 + s / LEN) * Math.PI * 2); // the recording starts facing north-east and turns clockwise; the paper needle keeps pointing north
       const mod = (s) => ((s % LEN) + LEN) % LEN; let turns = 0, before = 0;
       const seek = () => { if (!v.seeking && Math.abs(v.currentTime - mod(t)) > 0.008) v.currentTime = Math.min(LEN - 0.017, mod(t)); };
       const loop = (ms) => { raf = 0; const dt = Math.min(0.05, last ? (ms - last) / 1000 : 0.016); last = ms; if (!held) { t += vel * dt; vel *= Math.exp(-dt * 3.2); } seek(); needle(t); if (held || Math.abs(vel) > 0.02 || Math.abs(v.currentTime - mod(t)) > 0.02) raf = requestAnimationFrame(loop); else { last = 0; } };
@@ -143,13 +143,13 @@
     // Interactra: pull the lever
     lever(stage, view) {
       const r = reel(view), b = $(".spot", view), say = $("[data-say]", stage); let on = false, busy = false;
-      const pull = async () => { if (busy) return; busy = true; invite(view, false); on = !on; b.setAttribute("aria-pressed", String(on)); setTimeout(() => paper("lever", on), 120); await r.play(on ? "int-on" : "int-off"); if (say) say.textContent = on ? "Lamp on, door open." : "Lamp off, door shut."; busy = false; };
+      const pull = async () => { if (busy) return; busy = true; invite(view, false); on = !on; b.setAttribute("aria-pressed", String(on)); setTimeout(() => paper("lever", on), 40); await r.play(on ? "int-on" : "int-off"); if (say) say.textContent = on ? "Lamp on, door open." : "Lamp off, door shut."; busy = false; };
       near(view, r.load); b.addEventListener("click", pull); reached(view, () => { if (!on && !busy) pull().then(() => invite(view, true)); }, 900); if (thrifty || calm.matches) invite(view, true);
     },
 
     // Responsive FX: one swing, three surfaces
     strike(stage, view) {
-      const r = reel(view), row = $(".picks", stage), HIT = { wood: 0.42, armour: 0.42, glass: 0.42 }; const run = (what) => { press(row, what); setTimeout(() => paper("impact"), HIT[what] * 1000); r.play("rfx-" + what); };
+      const r = reel(view), row = $(".picks", stage), HIT = { wood: 0.28, armour: 0.24, glass: 0.24 }; const run = (what) => { press(row, what); setTimeout(() => paper("impact"), HIT[what] * 1000); r.play("rfx-" + what); };
       near(view, r.load); $$("button", row).forEach((b) => b.addEventListener("click", () => run(b.value))); reached(view, () => run("wood"), 900);
     },
 

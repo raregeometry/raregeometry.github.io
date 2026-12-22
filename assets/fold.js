@@ -128,13 +128,13 @@
   precision highp float; precision highp sampler2DArrayShadow;
   uniform sampler2DArrayShadow uMap; uniform vec4 uView; uniform float uTop; uniform vec4 uL[${n}]; uniform float uTexel;
   float vis(int i, vec3 p, float bias){
-    vec3 l = uL[i].xyz; vec2 q = (p.xy - p.z*l.xy/l.z - uView.xy)/uView.zw;
-    float d = 1. - clamp((p.z+bias)/uTop,0.,1.); vec2 e = uTexel*vec2(1.,uView.z/uView.w); float a = float(i)*2.4; vec2 r = vec2(cos(a),sin(a))*e*(i < KEYS ? 1.5 : 6.5), s = vec2(-r.y,r.x); float f = float(i);
+    vec3 l = uL[i].xyz; vec2 q = (p.xy - p.z/(1.+max(p.z,0.)/64.)*l.xy/l.z - uView.xy)/uView.zw;
+    float d = 1. - clamp((p.z+bias)/uTop,0.,1.); vec2 e = uTexel*vec2(1.,uView.z/uView.w); float a = float(i)*2.4 + 6.2832*fract(52.98292*fract(dot(gl_FragCoord.xy, vec2(.0671106,.0058372)))); vec2 r = vec2(cos(a),sin(a))*e*(i < KEYS ? 1.7 : 9.), s = vec2(-r.y,r.x); float f = float(i);
     return .25*(texture(uMap, vec4(q+r,f,d)) + texture(uMap, vec4(q-r,f,d)) + texture(uMap, vec4(q+s,f,d)) + texture(uMap, vec4(q-s,f,d)));
   }`;
   const VS_SHADOW = `#version 300 es
   layout(location=0) in vec3 p; uniform vec4 uView; uniform vec2 uShear; uniform float uTop;
-  void main(){ vec2 q = p.xy - p.z*uShear; q = (q - uView.xy)/uView.zw; gl_Position = vec4(q*2.-1., 1.-2.*clamp(p.z/uTop,0.,1.), 1.); }`;
+  void main(){ vec2 q = p.xy - p.z/(1.+max(p.z,0.)/64.)*uShear; q = (q - uView.xy)/uView.zw; gl_Position = vec4(q*2.-1., 1.-2.*clamp(p.z/uTop,0.,1.), 1.); }`;
   const VS = `#version 300 es
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec4 b; layout(location=4) in vec3 g;
   uniform vec4 uCam; uniform vec2 uEye; uniform float uDist; uniform vec2 uSize; uniform float uTop; out vec3 vp; out vec3 vn; out vec4 vc; out vec4 vb; out vec3 vg;
@@ -242,14 +242,14 @@
 
   // write one piece into the vertex buffer
   function emit(pc, buf, o) {
-    const still = pc.e >= 1 && pc.k >= 1 && !pc.move && (!pc.parent || pc.parent.still) && (!pc.child || pc.child.k >= 1 || pc.child.e <= 0 || !pc.child.parent);
+    const still = pc.e >= 1 && pc.k >= 1 && !pc.move && (!pc.parent || pc.parent.still);
     if (still && pc.cache) { pc.M = I; pc.still = true; buf.set(pc.cache, o); return o + pc.cache.length; }
     pc.still = still; const start = o;
     let M = pc.parent ? pc.parent.M : I; if (!M || (pc.e <= 0 && !(pc.parent && pc.parent.e > 0.02))) { pc.M = null; return o; }
     if (pc.move) M = mul(M, pc.move);
     if (pc.hinge && pc.e < 1) { const [x0, y0, x1, y1] = pc.hinge, L = Math.hypot(x1 - x0, y1 - y0) || 1; M = mul(M, hinge(x0, y0, (x1 - x0) / L, (y1 - y0) / L, 0.9 + pc.lift, (1 - swing(pc.e)) * (pc.span || 3.09) * pc.sign)); }
     pc.M = M;
-    const k = [Math.min(pc.k, pc.parent ? pc.parent.k : 1), Math.min(pc.k, pc.child ? pc.child.k : 1), pc.k], F = pc.front, B = pc.back, C = pc.page, q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    const k = [pc.k, pc.k, pc.k], F = pc.front, B = pc.back, C = pc.page, q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
     for (const t of pc.tris) {
       for (let i = 0; i < 3; i++) { const v = t[i], z = v[2] * k[v[3]] + pc.lift, w = q[i]; w[0] = M[0] * v[0] + M[1] * v[1] + M[2] * z + M[3]; w[1] = M[4] * v[0] + M[5] * v[1] + M[6] * z + M[7]; w[2] = M[8] * v[0] + M[9] * v[1] + M[10] * z + M[11]; }
       const [a, b, c] = q, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -273,7 +273,7 @@
     let eng = null; try { eng = Engine(canvas, low); } catch (e) { /* no strip then */ }
     if (!eng) { root.classList.add("no-fold"); return null; }
     stage.prepend(canvas);
-    const S = { groups: [], act: {}, eng }, opened = new Set();
+    const S = { groups: [], eng, quality: 1, fine: false };
     let W = 0, H = 0, vh = 0, view = null, sharp = 1, need = true, raf = 0, last = 0, begin = 0, dead = false, slow = 0;
     const light = { x: { x: -0.56, v: 0 }, y: { x: -0.6, v: 0 }, tx: -0.56, ty: -0.6 };
     const box = (el) => { const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height, r: a.right - b.left, b: a.bottom - b.top }; };
@@ -288,17 +288,18 @@
         const look = { tones: [IVORY, accent, SAND], back: () => accent, page };
         if (kind === "rg") {
           const s = r.w / 794.5, six = { tones: [IVORY], back: (k) => SIX[k % 6], page }, logo = sheet(RG, r.x, r.y, s, false, six);
-          logo.forEach((p, k) => { p.after = k < 9 ? k * 0.095 : 0.5 + (k - 9) * 0.13; p.dur = 0.56; p.lay = k >= 9 ? 0.5 * s : 0; }); g.parts = logo; g.lead = 0.05;
+          logo.forEach((p, k) => { p.after = k < 9 ? k * 0.095 : 0.5 + (k - 9) * 0.13; p.dur = 0.56; }); logo[9].span = 1.6; g.parts = logo; g.lead = 0.05;
           const to = find(el.dataset.to, el);
           if (to) {
-            const end = box(to).y + Math.min(120, box(to).h * 0.3), n = [[89.25, 634], [89.25, (end - r.y) / s]], tail = sheet(strip(n, 117.5, { h: 30, max: 300 }), r.x, r.y, s, false, { ...six, page });
+            const end = W > 900 ? box(to).y + Math.min(120, box(to).h * 0.3) : box(el.closest("section")).b, n = [[89.25, 634], [89.25, (end - r.y) / s]], tail = sheet(strip(n, 117.5, { h: 30, max: 300 }), r.x, r.y, s, false, { ...six, page });
             tail[0].parent = logo[10]; logo[10].child = tail[0]; g.chain = tail; g.wait = 0.86;
           }
-        } else if (kind === "run") {
-          const a = find(el.dataset.from, el), b = find(el.dataset.to, el), y0 = a ? box(a).b - 40 : r.y, y1 = b ? box(b).y + 40 : r.b, x = r.x + r.w / 2;
-          g.chain = sheet(strip([[0, 0], [0, y1 - y0]], r.w, { max: 132 }), x, y0, 1, false, { ...look, back: (k) => SIX[k % 6] });
+        } else if (kind === "rule") {
+          // the strip's last run: down from the last chapter, then across the page as the line above the list
+          const a = find(el.dataset.from, el), y0 = a ? box(a).b - 46 : r.y - 200, w = r.h, flip = W <= 900, x = flip ? r.r - w / 2 : r.x + w / 2;
+          g.chain = sheet(strip([[0, y0 - r.y - w / 2], [0, 0], [(flip ? r.r : W - r.x) + 30, 0]], w, { max: 150 }), x, r.y + w / 2, 1, flip, { ...look, back: (k) => SIX[k % 6] });
         } else {
-          const s = r.w / 360, flip = el.dataset.side === "right" && W > 900, ox = flip ? r.r : r.x, from = find(el.dataset.from, el), to = find(el.dataset.to, el);
+          const s = r.w / 360, flip = el.dataset.side === "right" || W <= 900, ox = flip ? r.r : r.x, from = find(el.dataset.from, el), to = find(el.dataset.to, el);
           const y0 = (from ? box(from).b - 46 : r.y - 200) - r.y, t = to ? box(to) : null, beside = t && (flip ? t.r < r.r - 40 : t.x > r.x + 40) && W > 900;
           const x1 = beside ? (flip ? r.r - t.r : t.x - r.x) + 90 : (flip ? r.r : W - r.x) + 24;
           g.chain = sheet(strip([[LINE / 2, y0 / s], [LINE / 2, GROUND], [x1 / s, GROUND]], LINE, { max: 124 }), ox, r.y, s, flip, look);
@@ -318,14 +319,14 @@
       const y = scrollY - (stage.getBoundingClientRect().top + scrollY), over = Math.round(vh * (low ? 0.4 : 0.6)), h = Math.min(H, vh + 2 * over);
       if (!force && view && view.h === h && view.w === W && (y - view.y > over * 0.3 || view.y <= 0) && (view.y + view.h - y - vh > over * 0.3 || view.y + view.h >= H - 1)) return;
       const top = clamp(Math.round(y - over), 0, Math.max(0, H - h)), cap = low ? 3.2e6 : 9e6;
-      sharp = Math.min(devicePixelRatio || 1, low ? 1.75 : 2, Math.sqrt(cap / (W * h))) * (S.quality || 1);
+      sharp = Math.min(Math.max(devicePixelRatio || 1, 1.5), low ? 1.75 : 2, Math.sqrt(cap / (W * h))) * (S.fine ? 1 : S.quality);
       view = { x: 0, y: top, w: W, h, dpr: sharp }; canvas.style.width = W + "px"; canvas.style.height = h + "px"; canvas.style.transform = `translate3d(0,${top}px,0)`; need = true;
     }
 
     // ---- what each model does when its product does something
     const MOVE = {
       lever(g, st, dt) { st.a = st.a || { x: -0.56, v: 0 }; const on = dt ? spring(st.a, st.on ? 0.56 : -0.56, dt, 260, 20) : false; arm(g, "arm", st.a.x); return on; },
-      compass(g, st, dt) { st.a = st.a || { x: 0.62, v: 0 }; const on = dt ? spring(st.a, st.to === undefined ? 0.62 : st.to, dt, 90, 12) : false; arm(g, "needle", st.a.x); return on; },
+      compass(g, st, dt) { st.a = st.a || { x: -0.785, v: 0 }; const on = dt ? spring(st.a, st.to === undefined ? -0.785 : st.to, dt, 90, 12) : false; arm(g, "needle", g.flip ? -st.a.x : st.a.x); return on; },
       impact(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt); g.parts.forEach((p, i) => { const u = t - Math.abs(i - 3) * 0.012, d = u < 0 ? 0 : u < 0.09 ? out(u / 0.09, 2) : 1 - smooth((u - 0.16) / 0.55), a = p.src.ray; p.cache = null; const m = (g.flip ? -1 : 1); p.move = d > 0.001 ? shift(Math.cos(a) * d * 30 * g.s * m, Math.sin(a) * d * 30 * g.s, d * 34 * g.s) : null; }); return t < 0.85; },
       sail(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt), d = Math.sin(Math.min(1, t / 0.9) * Math.PI * 3) * Math.exp(-t * 3.4) * 0.5; g.parts.forEach((p) => { if (p.tag !== "main" && p.tag !== "jib") return; p.cache = null; const x = g.ox + (g.flip ? -1 : 1) * (p.tag === "main" ? 212 : 198) * g.s; p.move = Math.abs(d) > 0.002 ? hinge(x, 0, 0, 1, 1, (p.tag === "main" ? -1 : 1) * Math.abs(d) * (g.flip ? -1 : 1)) : null; }); return t < 1.4; },
       house(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt); if (st.how) g.parts.forEach((p, i) => { p.cache = null; const u = clamp((t - 0.1 - (i === 0 ? 0 : i === 1 ? 0.34 : 0.17)) / (st.how === "drop" ? 0.42 : 0.5)); if (st.how === "rise") { p.move = null; p.e = t < 0.05 ? 0 : u; p.k = smooth((u - 0.5) / 0.5); } else if (st.how === "drop") { p.e = u > 0 ? 1 : 0; p.k = 1; const f = 1 - u * u; p.move = u < 1 ? shift(0, -70 * f * g.s, 190 * f * g.s) : null; if (p.parent && p.parent.e > 0) { p.e = 1; p.move = null; } } else { const q = u <= 0 ? 0 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2), cx = g.ox + (g.flip ? -1 : 1) * 195 * g.s, cy = g.oy + TOP * g.s; p.e = u > 0 ? 1 : 0; p.k = 1; p.move = u < 1 && !p.parent ? [q, 0, 0, cx - cx * q, 0, q, 0, cy - cy * q, 0, 0, Math.max(0.05, q), 0] : null; } }); if (t > 0.95) { st.how = null; g.parts.forEach((p) => { p.e = p.k = 1; p.move = null; p.cache = null; }); } return t < 1; },
@@ -336,7 +337,7 @@
 
     // ---- opening: a piece starts when its hinge has scrolled into view and the piece before it is on its way
     function open(g, now, line, above) {
-      let busy = false; const go = (p, t) => { if (p.t0 === undefined) p.t0 = t; const u = (now - p.t0) / p.dur; const e = clamp(u), k = clamp((u - 0.62) / 0.5); if (e !== p.e || k !== p.k) { p.e = e; p.k = smooth(k); p.cache = null; busy = true; if (u >= 1.13) p.k = 1; } };
+      let busy = false; const go = (p, t) => { if (p.t0 === undefined) p.t0 = t; const e = clamp((now - p.t0) / p.dur), c = p.child, at = c ? (c.t0 === undefined ? now + 9 : c.t0 + c.dur * 0.42) : p.t0 + p.dur * 0.6, k = smooth((now - at) / (p.dur * 0.55)); if (e !== p.e || k !== p.k) { p.e = e; p.k = k; p.cache = null; busy = true; } };
       if (g.kind === "rg") { if (!g.begun) { if (g.y0 > line) return false; g.begun = now + (g.first ? 0 : g.lead); } g.parts.forEach((p) => go(p, g.begun + p.after)); let t = g.begun + (g.wait || 0); g.chain.forEach((p) => { if (p.t0 === undefined && (now < t || p.y0 > line || (p.parent && p.parent.t0 === undefined))) { t = now + 0.11; if (now < t && p.y0 <= line) busy = true; return; } go(p, now); t = p.t0 + 0.13; }); return busy; }
       let t = 0, wait = false;
       g.chain.forEach((p) => { if (wait) return; if (p.t0 === undefined && (now < t || p.y0 > line)) { wait = true; if (p.y0 <= line) busy = true; return; } go(p, now); t = p.t0 + 0.105; });
@@ -356,12 +357,13 @@
         if (g.live && g.y1 > y - 200 && g.y0 < y + vh + 200) { if (g.parts.every((p) => p.e >= 1) || g.state.t !== undefined) { if (MOVE[g.kind](g, g.state, dt)) more = true; else g.live = false; need = true; } else more = true; }
       }
       const a = spring(light.x, light.tx, dt, 60, 15), b = spring(light.y, light.ty, dt, 60, 15); if (a || b) { more = true; need = true; eng.light = [light.x.x, light.y.x, 0.72]; }
+      if (S.quality < 1 && S.fine === more) { S.fine = !more; place(true); }
       if (need) {
         let o = 0; const y0 = view.y - 40, y1 = view.y + view.h + 40, buf = eng.data;
         for (const g of S.groups) { if (g.y1 < y0 || g.y0 > y1) continue; for (const p of g.all) { if (o > buf.length - 800) break; if ((p.y1 + p.reach < y0 || p.y0 - p.reach > y1) && p.e >= 1) { p.M = I; continue; } o = emit(p, buf, o); } }
         view.ex = W / 2; view.ey = y + vh / 2; eng.render(o / STRIDE, view); need = false;
         // if this computer cannot keep up, draw fewer pixels
-        if (more && last) { slow = slow * 0.92 + (now - last) * 0.08; if (slow > 0.03 && (S.quality || 1) > 0.5) { S.quality = (S.quality || 1) * 0.75; slow = 0.016; place(true); } }
+        if (more && last) { slow = slow * 0.92 + (now - last) * 0.08; if (slow > 0.026 && S.quality > 0.5) { S.quality *= 0.78; slow = 0.016; place(true); } }
       }
       last = more ? now : 0; if (more) raf = requestAnimationFrame(frame);
     }

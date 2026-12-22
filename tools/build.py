@@ -1121,6 +1121,7 @@ def page(root, active, title, description, body, path, scripts=""):
 <link rel="icon" href="{root}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="{root}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/favicon-180.png">
+<script>document.documentElement.className = "js"</script>
 <link rel="preload" href="{root}assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}styles.css">
