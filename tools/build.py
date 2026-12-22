@@ -17,6 +17,8 @@ Links are relative and point at index.html files, so every page also opens by do
 """
 
 import argparse
+import functools
+import hashlib
 import html
 import json
 import pathlib
@@ -27,6 +29,17 @@ import urllib.parse
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = pathlib.Path(__file__).resolve().parent / "pages"
+
+
+@functools.lru_cache(maxsize=None)
+def stamped(rel):
+    """The address of one of the site's own files, with a stamp of what is in it. Browsers and link previews keep files for a
+    while under their address: with the stamp, a new page never meets an old style sheet, script or share picture."""
+    data = (SITE / rel).read_bytes()
+    if not rel.endswith((".jpg", ".png", ".webp")):
+        data = data.replace(b"\r\n", b"\n")  # the same stamp whatever line endings Git gave this copy
+    return f"{rel}?v={hashlib.sha256(data).hexdigest()[:8]}"
+
 
 # ---- Facts used on several pages: change them here ----
 
@@ -712,7 +725,7 @@ def redirect_stub(root, target, label):
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{SITE_URL}/{target.replace('index.html', '')}">
 <meta http-equiv="refresh" content="0; url={url}">
-<link rel="stylesheet" href="{root}styles.css">
+<link rel="stylesheet" href="{root}{stamped('styles.css')}">
 </head>
 <body>
 <main id="main"><section class="section"><div class="wrap">
@@ -1233,8 +1246,8 @@ def sheet_colour(path):
 
 def site_scripts(root, body):
     """The site's own scripts. The paper (fold.js) only goes on pages that have a place for it."""
-    fold = f'<script src="{root}assets/fold.js" defer></script>\n' if "data-fold=" in body else ""
-    return f'{fold}<script src="{root}assets/site.js" defer></script>\n'
+    fold = f'<script src="{root}{stamped("assets/fold.js")}" defer></script>\n' if "data-fold=" in body else ""
+    return f'{fold}<script src="{root}{stamped("assets/site.js")}" defer></script>\n'
 
 
 def page(root, active, title, description, body, path, scripts=""):
@@ -1255,7 +1268,7 @@ def page(root, active, title, description, body, path, scripts=""):
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE_URL}/assets/img/{og_image(path)}">
+<meta property="og:image" content="{SITE_URL}/{stamped('assets/img/' + og_image(path))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1265,7 +1278,7 @@ def page(root, active, title, description, body, path, scripts=""):
 {HEAD_START}
 <link rel="preload" href="{root}assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}styles.css">
+<link rel="stylesheet" href="{root}{stamped('styles.css')}">
 </head>
 <body{body_class(path)}>
 {header(root, active)}
@@ -1869,7 +1882,7 @@ def build_docs_hub():
 {"".join(rows)}"""
     write("docs/index.html", page("../", "docs", "Documentation",
                                   "Documentation for every Rare Geometry Unity tool.", body, "docs/index.html",
-                                  '<script src="../assets/docs.js" defer></script>'))
+                                  f'<script src="../{stamped("assets/docs.js")}" defer></script>'))
 
 
 # ---- Docs: a kit's offline Documentation/*.md as a documentation site ----
@@ -2149,7 +2162,7 @@ def manual_page(product, out, title, description, links, article, toc):
 {toc}
 </div>
 </section>"""
-    scripts = '<script src="../../assets/docs.js" defer></script>'
+    scripts = f'<script src="../../{stamped("assets/docs.js")}" defer></script>'
     path = f"{product['slug']}/docs/{out}"
     return page("../../", "docs", title, description, body, path, scripts)
 
