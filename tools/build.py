@@ -189,12 +189,6 @@ PRODUCTS = [
         ],
         "pages": [],
         "shortcut_groups": {},
-        "hub_links": [
-            ("index.html#quick-start", "Quick start", "From import to your first interactive prefab"),
-            ("customizing.html", "Make it yours", "Themes, prompts, hold progress and the crosshair"),
-            ("troubleshooting.html", "Troubleshooting", "Common problems and their fixes"),
-            ("changelog.html", "Changelog", "What changed in each version"),
-        ],
         "page_images": {
             "getting-started.html": ("interaction-kit/04-three-steps.jpg", "Drag in your prefab, check what the wizard found, press Play."),
             "customizing.html": ("interaction-kit/02-make-it-yours.jpg", "The same prompt in the six ready-made themes."),
@@ -694,10 +688,6 @@ PRODUCTS = [
     },
 ]
 
-# Kits without docs yet, for the docs hub and "More from Rare Geometry": (name, accent, status, one line)
-COMING = []
-
-
 # ---- The lineup (Nov 2026): five products replace the ten kits. A product in the lineup has "lineup": True. An old
 # kit has "retired_to": the slug of the product it became; once that product's page is on the site, the old kit's
 # pages are written as redirects to it (the files stay, so links out in the world keep working). ----
@@ -820,22 +810,6 @@ LINEUP_ART = {
 def lineup_order():
     """Home page order: the lineup first, products on the Asset Store before the ones coming soon."""
     return sorted(current_products(), key=lambda q: (not q.get("lineup"), q["status"] != "live"))
-
-
-def status_pill(p):
-    if p["status"] == "live":
-        return '<span class="pill pill-live">On the Asset Store</span>'
-    if p["status"] == "ready":
-        return f'<span class="pill">Version {p["version"]}</span>'
-    return f'<span class="pill pill-dev">{html.escape(p["status"].capitalize())}</span>'
-
-
-def icon_img(root, slug, size):
-    """The product's own icon, or nothing when it has none on the site yet."""
-    if not (SITE / "assets" / "img" / slug / "icon.png").exists():
-        return ""
-    return (f'<img class="picon" src="{root}assets/img/{slug}/icon.png" width="{size}" height="{size}" alt="" '
-            f'loading="lazy" decoding="async">')
 
 
 def jpeg_size(path):
@@ -1580,6 +1554,7 @@ DOC_IMAGES = {
         "settings-accessibility.html": [("shot/shipready/access", "The Accessibility tab."), ("shot/shipready/captions", "A subtitle with the speaker's name in their own colour.", "subtitles")],
         "settings-audio.html": [("shot/shipready/settings", "The Audio tab.", "volumes")],
         "settings-controls-and-rebinding.html": [("shot/shipready/controls", "The Controls tab.")],
+        "save-guide.html": [("shot/shipready/save-style", "The Save Menu Style window: pick a style, change it, and see the menu beside it.", "the-save-and-load-menu")],
         "save-quick-start.html": [("shot/shipready/restarted+shot/shipready/restored", "The village after a restart, and after loading: the lamps the player lit are lit again.", "4-try-it")],
         "save-walkthroughs-save-menu.html": [
             ("shot/shipready/style-dark", "The finished menu in the demo game: a picture, the date, the playtime and the chapter on every slot.", "2-try-it"),

@@ -1,89 +1,95 @@
 # Rare Geometry website
 
-The Rare Geometry website: plain HTML and CSS, no framework, no web fonts, no trackers, cookies or analytics. The
-only script is the docs search (`assets/docs.js`), which is ours, runs offline and sends nothing anywhere. Published free with **GitHub Pages** at **https://raregeometry.github.io**.
+Plain HTML, CSS and a little JavaScript. No framework, nothing loaded from other sites, no trackers, cookies or
+analytics. Published free with **GitHub Pages** at **https://raregeometry.github.io**.
+
+One strip of folded paper runs through the site. It opens into the RG logo at the top of the home page, runs down
+beside the products and folds into a small model at each one, then folds back into the logo at the end.
 
 ```
-index.html                    home: the products, standards, help, about
-prefab-builder/index.html     the All In One Prefab Builder Kit's page
-prefab-builder/docs/          its documentation (made from what ships in the kit, see below)
-docs/index.html               every kit's documentation in one place
+index.html                    home: the six products, what is true of all of them, help, about
+shipready/  snapbuild/  bearing/  interactra/  responsive-fx/  photoworthy/
+  index.html                  the product's page
+  docs/                       its manual (made from what ships in the package, see below)
+  demo/                       a playable demo (Shipready and Bearing only)
+docs/index.html               every manual in one place, with one search over all of them
 support/index.html            how to get help and report a bug
 404.html                      "page not found"
-styles.css                    all the looks (colours at the top)
-assets/                       logo, favicon and images (assets/img/)
-tools/build.py                makes every page above from tools/pages/ and the kit's docs
+styles.css                    all the looks (colours and the logo at the top)
+assets/fold.js                the paper strip: WebGL, our own code. Without WebGL the flat logo shows instead
+assets/site.js                what answers to the visitor: the demos, switchers, sliders and the picture viewer
+assets/docs.js                the manuals: search, "on this page", copy buttons
+assets/font/                  the two typefaces, cut from Mona Sans (licence: OFL.txt)
+assets/art/                   the folded paper pictures, one per product
+assets/clip/                  short silent recordings of the products (MP4) with a still (WebP)
+assets/shot/<product>/        clean captures of games and editor windows
+assets/ui/                    the pages of the menu that works on the home page
+assets/img/                   icons, the pictures shown when a link is shared (social.jpg, og-image.jpg), older pictures
+tools/build.py                makes every page from tools/pages/ and the products' manuals
 tools/pages/                  the words of each hand-written page
 .nojekyll                     tells GitHub Pages to serve the files as they are
 ```
 
+The other folders (`save-kit`, `footstep-kit` and so on) hold old addresses that send visitors to the right page. Keep
+them: they are linked from the Asset Store and from inside shipped packages.
+
 ## See it on your computer
 
-Double-click `index.html`; it opens in your browser. Every link works offline too.
+Double-click `index.html`; it opens in your browser and everything works.
 
 ## Change the words
 
-Edit the page in `tools/pages/` (`home.html`, `prefab-builder.html`, `support.html`), then run:
+Edit the page in `tools/pages/`, then run:
 
 ```
 python tools/build.py
 ```
 
-That writes the finished pages with the shared header and footer. (Editing `index.html` and the other finished pages
-directly also works, but the next build overwrites it.)
+That writes the finished pages with the shared header, footer and picture sizes, and puts manual pages in the current
+look. (Editing `index.html` and the other finished pages directly also works, but the next build overwrites it.)
 
-**Facts used on several pages** sit at the top of `tools/build.py`: the Asset Store link, the email address, the
-Prefab Builder's version, and the **Discord** and **bug tracker** links. While `DISCORD_URL` or `ISSUES_URL` is empty
-the pages say "soon"; paste the link in and rebuild, and every page links to it.
+Facts used on several pages sit at the top of `tools/build.py`: links, the email address, versions, and each product's
+status. `"status": "live"` means it can be bought on the Asset Store today; anything else says nothing about the store.
 
-## Update the docs
+The build prints a warning for a long dash. Write a comma, a colon or "3 to 5" instead.
 
-Each kit's docs are made from what ships in its package, so they always match the product:
+## Pictures
 
-- `Documentation/*.md`: the pages. `Documentation/docs.json`, if the kit has one, sets their order and sidebar groups.
+- Everything that shows a product is a real capture or recording. The paper art is for the studio's look only.
+- A capture is a WebP in `assets/shot/<product>/`. A whole screen is up to 1600 wide and also has a `-960.webp` copy.
+  An editor window stands alone at its own size. Look for file paths and names in it before publishing.
+- In a page: `{{shot:name|what it shows|caption}}`, `{{window:name|what it shows|caption}}`,
+  `{{compare:before|after|Before|After|what it shows}}`, `{{scrub:one two three|what it shows|label}}`.
+- In a manual: add a line to `DOC_IMAGES` in `tools/build.py`. Names joined with `+` stand side by side.
+
+## Update a manual
+
+Each manual is made from what ships in the package, so it always matches the product:
+
+- `Documentation/*.md`: the pages. `Documentation/docs.json`, if there, sets their order and sidebar groups.
 - `Documentation/Images/`: pictures the pages use (`![caption](Images/name.png)` in the .md).
 - `CHANGELOG.md`: the Changelog page.
-- The `[Shortcut]` attributes and the `MouseControls` list in the kit's editor code: the Keyboard shortcuts page.
-
-Every docs page gets the sidebar, search, "On this page" links, previous/next and a "tell us" link to the bug tracker.
-After changing the kit's docs:
+- The `[Shortcut]` attributes and the `MouseControls` list in the editor code: the Keyboard shortcuts page.
 
 ```
 pip install markdown          (once)
-python tools/build.py --docs prefab-builder="C:\AllInOneWorldBuilderKit\Assets\AllInOnePrefabBuilderKit"
+python tools/build.py --docs snapbuild="<the product's folder in its Unity project>"
 ```
 
-**A new kit:** add an entry to `PRODUCTS` at the top of `tools/build.py` (name, version, summary, quick start), give the
-kit a `Documentation/docs.json`, and build with `--docs <its-slug>=<its product folder>`. It gets `<slug>/docs/` and a
-card on the docs hub.
+**A new product:** add an entry to `PRODUCTS` and one to `LINEUP_ART` in `tools/build.py`, its page to `tools/pages/`,
+its colours to `styles.css` (`--accent` and `--deep`), and build with `--docs <its-slug>=<its product folder>`.
 
-## Images
+## Motion
 
-Each kit's pictures come from Mark's `Pictures\<Kit>Pictures` folder (for the Prefab Builder,
-`PrefabBuilderPictures`: the 12 store gallery images and the cover). They live in `assets/img/<kit>/` as JPG: the full
-1920 × 1080 picture, plus a 960 × 540 `-sm` copy for the gallery grid (keep each under ~300 KB). The docs pages show
-some of them (`page_images` in `tools/build.py`). `assets/img/og-image.jpg` (1200 × 630, cut from the cover) is the
-picture shown when someone shares a link to the site.
+- Scrolling is the browser's own. Nothing moves the page for the visitor.
+- With "reduce motion" switched on in the system, pictures change without moving and recordings wait for a press.
+- The strip stops drawing when nothing moves, when the tab is hidden and when it is off screen.
+- Keep the first visit to the home page under 700 KB. Recordings load when the visitor gets near them.
 
 ## Publish
 
-GitHub Pages serves the `main` branch: push to `main` and the site updates within a minute or two.
+GitHub Pages serves the `main` branch of `raregeometry/raregeometry.github.io`: push to `main` and the site updates
+within a minute or two. Settings > Pages: Source **Deploy from a branch**, branch **main**, folder **/ (root)**.
 
-**The address.** GitHub serves https://raregeometry.github.io from the repository named exactly
-`raregeometry.github.io` in the `romanoassets` organization (moved from marklromano/marklromano.github.io). In
-Settings > Pages: Source **Deploy from a branch**, branch **main**, folder **/ (root)**.
-
-**The old address.** https://marklromano.github.io is now a separate small repo,
-[marklromano/marklromano.github.io](https://github.com/marklromano/marklromano.github.io), that forwards every old
-link (including deep links) to the same page here. Keep it and its GitHub Pages site switched on: version 0.8.0 of the
-Prefab Builder Kit has the old address built in.
-
-**Your own domain (optional).** Buy a domain (e.g. `romanoassets.com`), enter it in Settings > Pages > Custom domain,
-add the DNS records GitHub shows at your registrar, and tick **Enforce HTTPS** once it's offered. Then change
-`SITE_URL` in `tools/build.py` and rebuild.
-
-## Keep it fast and private
-
-- No scripts from other sites, analytics snippets, embedded videos or social widgets: each loads things from other
-  companies and can track visitors. Link to a video instead of embedding it.
-- Keep images small (see above).
+**The old address.** https://marklromano.github.io is a separate small repository that forwards every old link to the
+same page here. Keep it and its GitHub Pages site switched on: an early version of a package has it built in.
