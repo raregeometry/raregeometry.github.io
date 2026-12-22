@@ -235,6 +235,15 @@
   };
   $$("[data-demo]").forEach((stage) => { const view = $(".view", stage), run = DEMOS[stage.dataset.demo]; if (view && run) run(stage, view); });
 
+  // ---------- between a chapter and its product's page, the picture and the name travel with you
+  const travel = (e, url) => {
+    if (!e.viewTransition || calm.matches || !url) return; const slug = new URL(url).pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop() || "", home = doc.getElementById(slug), part = $(".product-hero") || (home && home.classList.contains("chapter") ? home : null); if (!part) return;
+    const list = [[$(".view", part), "product-view"], [$(".wordmark", part), "product-name"]].filter(([el]) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }); list.forEach(([el, name]) => (el.style.viewTransitionName = name));
+    e.viewTransition.finished.finally(() => list.forEach(([el]) => (el.style.viewTransitionName = "")));
+  };
+  addEventListener("pageswap", (e) => travel(e, e.activation && e.activation.entry && e.activation.entry.url));
+  addEventListener("pagereveal", (e) => travel(e, window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url));
+
   // ---------- short recordings that loop while they are on screen
   $$("video[data-loop]").forEach((v) => { v.muted = true; if (calm.matches || thrifty || !("IntersectionObserver" in window)) { v.controls = true; return; } new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.35 }).observe(v); });
 

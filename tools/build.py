@@ -959,11 +959,11 @@ def capture(root, slug, name, alt, sizes="(max-width: 760px) 100vw, 46vw", cls="
             f'{' loading="lazy" decoding="async"' if lazy and not late else ""}>')
 
 
-TILE = {"": "(max-width: 760px) 100vw, 32vw", "half": "(max-width: 760px) 100vw, 46vw", "big": "(max-width: 760px) 100vw, 62vw"}
+TILE = {"": "(max-width: 760px) 100vw, 32vw", "half": "(max-width: 760px) 100vw, 46vw", "big": "(max-width: 760px) 100vw, 62vw", "full": "100vw"}
 
 
 def shot(root, slug, name, alt, caption="", size=""):
-    """A capture that opens full size (assets/site.js turns the link into a viewer). size: half or big in a gallery."""
+    """A capture that opens full size (assets/site.js turns the link into a viewer). size: half, big or full in a gallery."""
     return (f'<figure class="shot{" " + size if size else ""}"><a href="{root}assets/shot/{slug}/{name}.webp" data-view="{html.escape(caption or alt)}">'
             f'{capture(root, slug, name, alt, TILE[size])}</a>{f"<figcaption>{caption}</figcaption>" if caption else ""}</figure>')
 
@@ -1776,7 +1776,7 @@ def build_docs_hub():
 </section>""")
     body = f"""<section class="section hub-top" data-sheet>
   <div class="wrap over">
-    <h1>Every product, tool by tool</h1>
+    <h1>Six manuals, one search</h1>
     <p class="lead">Step-by-step guides, a page for every feature, and the full shortcut list, kept in step with what ships in each package.</p>
     {docs_search("Search all six manuals", " ".join(slugs))}
   </div>
