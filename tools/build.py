@@ -31,7 +31,8 @@ PAGES = pathlib.Path(__file__).resolve().parent / "pages"
 # ---- Facts used on several pages: change them here ----
 
 SITE_URL = "https://raregeometry.github.io"
-STORE_URL = "https://assetstore.unity.com/packages/tools/level-design/all-in-one-prefab-builder-kit-411146"
+STORE_URL = "https://assetstore.unity.com/packages/tools/level-design/snapbuild-prefab-world-builder-411146"
+SHIPREADY_STORE_URL = "https://assetstore.unity.com/packages/templates/systems/shipready-menus-settings-saves-and-playtest-tools-428550"
 PUBLISHER_URL = "https://assetstore.unity.com/publishers/160196"
 EMAIL = "raregeometrysupport@gmail.com"
 # Empty until they exist: the pages then show "soon" instead of a link.
@@ -465,17 +466,19 @@ PRODUCTS = [
         "page_images": {},
     },
     {
-        # Coming soon: page, docs (five manuals in one: --docs shipready=<stage made by Shipready's DevTools>) and the
-        # web demo (shipready/demo/) are up so the store description's links work. Launch day: "status": "live", "store".
+        # Live on the Asset Store since 8 Dec 2026. Docs are five manuals in one (--docs shipready=<stage made by
+        # Shipready's DevTools>); the web demo is shipready/demo/.
         "slug": "shipready",
         "lineup": True,
         "name": "Shipready",
         "short": "Shipready",
         "the": "",
         "accent": "c-shipready",
-        "status": "coming soon",
+        "status": "live",
         "version": "1.0.0",
-        "store": "",
+        "store": SHIPREADY_STORE_URL,
+        "troubleshooting": [("settings-troubleshooting.html", "Menus and settings"), ("save-troubleshooting.html", "Saves"),
+                            ("tutorials-troubleshooting.html", "Tutorials"), ("playtest-troubleshooting.html", "Playtest reports")],
         "summary": "Menus, settings, saves, tutorials and playtest tools in one connected package: the title screen, the "
                    "settings players expect, saves that survive crashes, first-time tours and bug reports with steps.",
         "requirements": ["Unity 6000.0.85f1+", "Built-in, URP & HDRP", "Unity UI + TextMesh Pro", "Full C# source"],
@@ -1055,7 +1058,7 @@ def fill(text, root, slug=""):
     """Replaces {{name}} placeholders in a page fragment. slug: the kit the page is about, left out of {{more_from}}."""
     values = {
         "more_from": more_from(root, slug),
-        "root": root, "store": STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
+        "root": root, "store": STORE_URL, "store_shipready": SHIPREADY_STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
         "version": PREFAB_VERSION, "external": ICON_EXTERNAL,
         "discord_tile": discord_tile(), "issues_tile": issues_tile(root), "discord_button": discord_button(),
         "support": support_section(root, slug),
@@ -1376,7 +1379,7 @@ HAND_PAGES = [
     ("shipready.html", "shipready/index.html", "../", "",
      "Shipready",
      "Menus, settings, saves, tutorials and playtest tools for Unity in one connected package: title screen, 92 player "
-     "settings, crash-safe saves, first-time tours and bug reports with steps. Try the web demo. Coming soon to the Asset Store."),
+     "settings, crash-safe saves, first-time tours and bug reports with steps. Try the web demo."),
     ("bearing.html", "bearing/index.html", "../", "bearing",
      "Bearing",
      "Compass, minimap, world markers and a full-screen map built from your level for Unity, with routes that follow "
@@ -1458,6 +1461,22 @@ def write(out, text):
     print("wrote", out)
 
 
+def start_page(product):
+    """The first page of a manual (not every manual calls it getting-started.html)."""
+    docs = SITE / product["slug"] / "docs"
+    return "getting-started.html" if (docs / "getting-started.html").exists() else "quick-start.html"
+
+
+def troubleshooting_cards(product):
+    """One Troubleshooting card, or one per part for a manual that has several (Shipready)."""
+    parts = product.get("troubleshooting")
+    if not parts:
+        return ('<a class="doc-card" href="troubleshooting.html"><strong>Troubleshooting</strong>'
+                '<span>Answers to the most common problems.</span></a>')
+    return "\n  ".join(f'<a class="doc-card" href="{out}"><strong>Troubleshooting: {part.lower()}</strong>'
+                       f'<span>Answers to the most common problems.</span></a>' for out, part in parts)
+
+
 def build_docs_hub():
     """docs/index.html: every kit's documentation in one place."""
     cards = []
@@ -1485,7 +1504,7 @@ def build_docs_hub():
     <p>{p['summary']}</p>
     <div class="btn-row">
       <a class="btn" href="{d}index.html">Open the documentation</a>
-      <a class="btn btn-ghost" href="{d}getting-started.html">Getting started</a>
+      <a class="btn btn-ghost" href="{d}{start_page(p)}">Getting started</a>
     </div>
   </div>
   <ul class="doc-links">
@@ -1931,7 +1950,7 @@ def docs_home(product, groups, rendered):
 <ul class="specs">{reqs}<li>Version {product['version']}</li></ul>
 {'' if product['status'] == 'live' else '<p class="dim">Free, coming soon to the Asset Store.</p>' if product.get('free') else '<p class="dim">Coming soon to the Asset Store.</p>'}
 <div class="btn-row">
-  <a class="btn" href="getting-started.html">Get started</a>
+  <a class="btn" href="{"getting-started.html" if "getting-started.html" in rendered else "quick-start.html"}">Get started</a>
   {f'<a class="btn btn-ghost" href="{product["store"]}" rel="noopener">Asset Store {ICON_EXTERNAL}</a>' if product["store"] else ""}
 </div>
 <div class="callout" id="quick-start">
@@ -1941,7 +1960,7 @@ def docs_home(product, groups, rendered):
 {"".join(sections_html)}
 <h2 id="help">Need help?</h2>
 <div class="doc-cards">
-  <a class="doc-card" href="troubleshooting.html"><strong>Troubleshooting</strong><span>Answers to the most common problems.</span></a>
+  {troubleshooting_cards(product)}
   {f'<a class="doc-card" href="{DISCORD_URL}" rel="noopener"><strong>Discord</strong><span>Ask other users and the developer.</span></a>' if DISCORD_URL else ''}
   <a class="doc-card" href="support.html"><strong>Support</strong><span>Report a bug or email the developer.</span></a>
 </div>
