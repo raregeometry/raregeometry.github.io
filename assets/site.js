@@ -250,6 +250,7 @@
 
   // ---------- between a chapter and its product's page, the picture and the name travel with you
   const travel = (e, url) => {
+    if (e.viewTransition) e.viewTransition.ready.catch(() => {}); // a browser may drop the journey; the page is there either way
     if (!e.viewTransition || calm.matches || !url) return; const slug = new URL(url).pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop() || "", part = doc.getElementById(slug); if (!part || !part.classList.contains("chapter")) return; // the product page names its own parts in styles.css
     const list = [[$(".view", part), "product-view"], [$(".wordmark", part), "product-name"]].filter(([el]) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }); list.forEach(([el, name]) => (el.style.viewTransitionName = name));
     const clear = () => list.forEach(([el]) => (el.style.viewTransitionName = "")); e.viewTransition.finished.then(clear, clear);
@@ -271,7 +272,7 @@
       img.alt = t.alt; img.src = t.currentSrc || t.src; words.textContent = a.dataset.view; count.textContent = `${at + 1} of ${set.length}`; const full = new Image(); full.src = a.href; full.decode().then(() => { if (me === id) img.src = a.href; }, () => {});
       if (dir && !calm.matches) img.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(0.22,1,0.36,1)" });
     };
-    const morph = (from, to, run) => { if (calm.matches || !doc.startViewTransition || !from) return run(); from.style.viewTransitionName = "shot"; doc.startViewTransition(() => { from.style.viewTransitionName = ""; run(); if (to) to.style.viewTransitionName = "shot"; }).finished.finally(() => { if (to) to.style.viewTransitionName = ""; }); };
+    const morph = (from, to, run) => { if (calm.matches || !doc.startViewTransition || !from) return run(); from.style.viewTransitionName = "shot"; const t = doc.startViewTransition(() => { from.style.viewTransitionName = ""; run(); if (to) to.style.viewTransitionName = "shot"; }); t.ready.catch(() => {}); t.finished.finally(() => { if (to) to.style.viewTransitionName = ""; }); };
     const open = (a) => { const home = a.closest(".section") || doc; set = pictures.filter((p) => home.contains(p)); const thumb = $("img", a); morph(thumb, img, () => { fill(set.indexOf(a)); box.showModal(); box.focus(); }); };
     const close = () => { const a = set[at], thumb = $("img", a), r = thumb.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 40) a.scrollIntoView({ block: "center", behavior: "instant" }); morph(img, thumb, () => { box.close(); a.focus({ preventScroll: true }); }); };
     pictures.forEach((a) => a.addEventListener("click", (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); open(a); }));

@@ -1219,6 +1219,12 @@ def body_class(path):
     return f' class="p-{slug}"' if "/" in path and slug in LINEUP_ART else ""
 
 
+# A page is shown as soon as it can be, often before any other script runs. The browser asks right then whether pictures may
+# travel here from the page before, and only knows the answer once styles have been worked out: so this is said, and read, first.
+HEAD_START = """<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<script>document.documentElement.className = "js"; getComputedStyle(document.documentElement).color</script>"""
+
+
 def sheet_colour(path):
     """The colour of the page's first sheet. Phones paint their own bar with it, and assets/site.js keeps it in step."""
     slug = path.split("/")[0].replace("prefab-builder", "snapbuild")
@@ -1256,7 +1262,7 @@ def page(root, active, title, description, body, path, scripts=""):
 <link rel="icon" href="{root}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="{root}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/favicon-180.png">
-<script>document.documentElement.className = "js"</script>
+{HEAD_START}
 <link rel="preload" href="{root}assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}styles.css">

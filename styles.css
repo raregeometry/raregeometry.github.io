@@ -934,7 +934,7 @@ html:not(.js) .docs-search { display: none; }
 
 /* ---------- Moving between pages ---------- */
 
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+/* the switch that lets pages glide into each other is in every page's own head: see HEAD_START in tools/build.py */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 ::view-transition-group(product-view), ::view-transition-group(product-name) { animation-duration: 0.46s; animation-timing-function: var(--ease); } /* the picture travels with you to the product's page and back */
 ::view-transition-old(product-view), ::view-transition-new(product-view) { height: 100%; object-fit: cover; }
