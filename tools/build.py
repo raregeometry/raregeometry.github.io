@@ -890,14 +890,17 @@ def posters(root, skip=""):
     return "\n      ".join(items)
 
 
+CLIP_SIZE = {"bearing": (1600, 800)}  # every other recording is 1600 x 900
+
+
 def clip(root, name, first=False, hero=False):
     """One silent recording. first: it has a still picture, which shows until it plays. assets/site.js fetches the still,
     and then the recording, as the visitor gets near; hero: the still is on the first screen and is fetched at once."""
-    still = f'{root}assets/clip/{name}.webp'
+    still, (width, height) = f'{root}assets/clip/{name}.webp', CLIP_SIZE.get(name, (1600, 900))
     look = (f'poster="{still}"' if hero else f'data-poster="{still}"') if first else 'style="visibility:hidden"'
-    without = f'<noscript><img src="{still}" width="1600" height="900" alt=""></noscript>' if first and not hero else ""
+    without = f'<noscript><img src="{still}" width="{width}" height="{height}" alt=""></noscript>' if first and not hero else ""
     return (f'<video data-clip="{name}" data-src="{root}assets/clip/{name}.mp4" {look} '
-            f'width="1600" height="900" muted playsinline preload="none"></video>{without}')
+            f'width="{width}" height="{height}" muted playsinline preload="none"></video>{without}')
 
 
 def picks(label, choices, pressed=""):

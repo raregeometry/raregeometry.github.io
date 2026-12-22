@@ -319,7 +319,8 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
 }
 
 /* the headings printed on the strip */
-.tape { --ink-on: #20252E; position: relative; align-self: end; height: calc(var(--pw) / 12); margin-inline: calc(var(--gutter) * -1); overflow: clip; color: var(--ink-on); pointer-events: none; }
+.tape { --ink-on: #20252E; position: relative; align-self: end; height: calc(var(--pw) / 12); margin-inline: calc(var(--gutter) * -1); overflow: clip; color: var(--ink-on); cursor: grab; touch-action: pan-y; user-select: none; }
+.tape.is-dragging { cursor: grabbing; }
 .no-fold .tape { background: linear-gradient(#F3F0E8 50%, #D9D3C6 50%); }
 .roll { position: absolute; left: 50%; top: 0; width: calc(var(--ppd) * 720px); height: 100%; margin-left: calc(var(--ppd) * -180px); }
 .roll::before { content: ""; position: absolute; inset: 0 0 auto; height: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2320252E' fill-opacity='.72'%3E%3Crect x='13.333%25' width='1' height='24%25'/%3E%3Crect x='20.000%25' width='1' height='24%25'/%3E%3Crect x='26.667%25' width='1' height='24%25'/%3E%3Crect x='33.333%25' width='1.5' height='46%25'/%3E%3Crect x='40.000%25' width='1' height='24%25'/%3E%3Crect x='46.667%25' width='1' height='24%25'/%3E%3Crect x='53.333%25' width='1' height='24%25'/%3E%3Crect x='60.000%25' width='1' height='24%25'/%3E%3Crect x='66.667%25' width='1.5' height='46%25'/%3E%3Crect x='73.333%25' width='1' height='24%25'/%3E%3Crect x='80.000%25' width='1' height='24%25'/%3E%3Crect x='86.667%25' width='1' height='24%25'/%3E%3C/svg%3E") 0 0 / calc(var(--ppd) * 15px) 100% repeat-x; } /* one tile is 15 degrees; the numbers stand where a tile begins */
@@ -366,6 +367,7 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
 
 /* a real capture, held by two paper corners */
 .view { position: relative; aspect-ratio: 16 / 9; background: color-mix(in srgb, var(--deep, #14181F) 62%, #0A0D12); box-shadow: 0 34px 60px -26px rgba(4, 6, 10, 0.62), 0 3px 10px rgba(4, 6, 10, 0.24); }
+[data-demo="turn"] .view { aspect-ratio: 2; }
 .view > img, .view > video, .view > canvas, .view noscript img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .view::before, .view::after { content: ""; position: absolute; z-index: 6; width: 46px; height: 46px; pointer-events: none; background: linear-gradient(135deg, var(--accent) 50%, transparent 50.6%); filter: drop-shadow(1px 2px 2px rgba(4, 6, 10, 0.35)); }
 .view::before { left: -7px; top: -7px; }

@@ -144,7 +144,7 @@
         const roll = doc.createElement("div"), mark = doc.createElement("i"), NAMES = { 0: "N", 45: "NE", 90: "E", 135: "SE", 180: "S", 225: "SW", 270: "W", 315: "NW" }; let ppd = 12, at = 0; roll.className = "roll"; mark.className = "tape-mark";
         for (let d = -180; d < 540; d += 15) { const k = (d + 360) % 360, m = doc.createElement(NAMES[k] ? "b" : "span"); m.textContent = NAMES[k] || k; m.style.setProperty("--d", d); roll.append(m); }
         tape.append(roll, mark); slide = (s) => { at = s; roll.style.transform = `translate3d(${(-ppd * ((((s / 7.5) * 360) % 360 + 360) % 360)).toFixed(2)}px,0,0)`; };
-        new ResizeObserver(() => { ppd = (view.clientWidth / 1600) * 15; roll.style.setProperty("--ppd", ppd); slide(at); }).observe(view); // one degree on the strip is one degree in the picture
+        new ResizeObserver(() => { ppd = view.clientWidth / 120; roll.style.setProperty("--ppd", ppd); slide(at); }).observe(view); // one degree on the strip is one degree in the picture
       }
       const v = $("video", view), LEN = 7.5; let t = 0, x = 0, vel = 0, raf = 0, idle = 0, held = false, last = 0; v.muted = true; v.loop = true;
       const load = () => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; v.load(); } }, needle = (s) => { paper("compass", -(s / LEN) * Math.PI * 2); slide(s); }; // the recording starts facing north and turns clockwise; the paper needle keeps pointing north
@@ -154,9 +154,12 @@
       const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
       const stopAuto = () => { if (idle) { idle = 0; v.pause(); t = v.currentTime + turns * LEN; } };
       const auto = () => { if (calm.matches || idle) return; load(); idle = 1; turns = 0; before = mod(t); v.playbackRate = 0.72; if (Math.abs(v.currentTime - before) > 0.03) v.currentTime = before; v.play().catch(() => {}); const start = before; const follow = () => { if (!idle) return; if (v.currentTime + 0.5 < before) turns++; before = v.currentTime; needle(before + turns * LEN); if (turns * LEN + before - start >= LEN - 0.05) { stopAuto(); return; } requestAnimationFrame(follow); }; follow(); };
-      view.addEventListener("pointerdown", (e) => { if (e.button) return; load(); stopAuto(); held = true; x = e.clientX; vel = 0; view.setPointerCapture(e.pointerId); view.classList.add("is-dragging"); invite(view, false); wake(); });
-      view.addEventListener("pointermove", (e) => { if (!held) return; const d = ((x - e.clientX) / view.clientWidth) * LEN * 0.42; x = e.clientX; t += d; vel = vel * 0.6 + (d / 0.016) * 0.4; wake(); });
-      const drop = () => { if (!held) return; held = false; vel = clamp(vel, -4, 4); view.classList.remove("is-dragging"); wake(); }; view.addEventListener("pointerup", drop); view.addEventListener("pointercancel", drop);
+      const drop = () => { if (!held) return; held = false; vel = clamp(vel, -4, 4); for (const el of [view, tape]) if (el) el.classList.remove("is-dragging"); wake(); };
+      for (const el of [view, tape]) if (el) { // take hold of the picture or of the strip: both stay under the finger
+        el.addEventListener("pointerdown", (e) => { if (e.button) return; load(); stopAuto(); held = true; x = e.clientX; vel = 0; el.setPointerCapture(e.pointerId); el.classList.add("is-dragging"); invite(view, false); wake(); });
+        el.addEventListener("pointermove", (e) => { if (!held) return; const d = ((x - e.clientX) / view.clientWidth) * (LEN / 3); x = e.clientX; t += d; vel = vel * 0.6 + (d / 0.016) * 0.4; wake(); });
+        el.addEventListener("pointerup", drop); el.addEventListener("pointercancel", drop);
+      }
       view.addEventListener("keydown", (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; e.preventDefault(); load(); stopAuto(); if (calm.matches) { t += k * 0.25; vel = 0; } else vel = clamp(vel + k * 0.9, -3, 3); wake(); });
       const hand = nudge(stage); let grip = 0; const angle = (e) => { const r = hand.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height * 0.5, e.clientX - r.left - r.width * (wide.matches ? 0.542 : 0.458)); };
       if (hand) {
