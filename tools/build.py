@@ -1046,6 +1046,8 @@ def page(root, active, title, description, body, path, scripts=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE_URL}/assets/img/{og_image(path)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="{root}assets/logo.svg" type="image/svg+xml">
