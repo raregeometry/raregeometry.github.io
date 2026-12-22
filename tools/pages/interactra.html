@@ -1,18 +1,25 @@
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <h1>Interactra</h1>
-      <p class="lead">
-        Make anything interactive, then let players build. Doors, drawers, switches, keys, keypads and elevators from
-        your own prefabs; runtime building with ghosts, blueprints and wiring; one save for all of it.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      {{paper}}
+      <h1 class="over">{{wordmark}}</h1>
+      <p class="tagline over">{{tagline}}</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="{{publisher}}" rel="noopener">Rare Geometry on the Asset Store {{external}}</a>
+      </div>
+    </div>
+    {{stage}}
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Make anything interactive, then let players build. Doors, drawers, switches, keys, keypads and elevators from
+      your own prefabs; runtime building with ghosts, blueprints and wiring; one save for all of it.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -21,24 +28,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Interactra</div>
-      <div class="shot-frame">
-        <img src="{{root}}assets/img/interactra/01-hero.jpg" width="1200" height="675"
-             alt="A powered sliding door standing open, its motor light green, wired to a lever and a lit wall lamp on a cottage porch">
-      </div>
-      <figcaption>The puzzle house demo: a lever wired to a powered door and a lamp. Real captures of the demo.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">Place it. Connect it. Use it.</h2>
     </div>
+    {{rule}}
     <ol class="steps">
       <li><h3>Make it interactive</h3><p>The Setup Wizard turns your own prefab into a door, drawer, switch or pickup in a few steps, with the prompt already working.</p></li>
       <li><h3>Let players build</h3><p>Players place pieces on sockets and a grid, with a ghost that says why a spot is refused, blueprints to finish and debris when they knock something down.</p></li>
@@ -47,141 +46,117 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Save it. Clear it. Load it back.</h2>
+      <p>One save holds the objects and everything players built around them.</p>
+    </div>
+    {{swap}}
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything in the box</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card">
-        <div class="tab-name"><h3>Your own prefabs</h3><span class="label">Setup Wizard</span></div>
-        <p>Pick a prefab, pick what it does, and it works: doors, drawers, lids, switches, pickups, seats, ladders and more, with no code.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Doors that do more</h3></div>
-        <p>Hinged, sliding, roll-up and physics doors; tap to open, hold to lock; keys, keypads, combination dials and powered doors that open from a lever.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Runtime building</h3><span class="label">Ghosts and sockets</span></div>
-        <p>Place, move, paint, upgrade and copy pieces. Snap to sockets or a grid, reach into the ground on slopes, and see the reason when a spot is refused.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Blueprints and build feel</h3></div>
-        <p>Place a blueprint and hold Build to finish it. Pieces grow, rise, drop or assemble into place, and break into debris when removed.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Power and wiring</h3></div>
-        <p>Levers, buttons and pressure plates power doors, lamps and gates. Players wire them in play; wires run along walls, hang loose or hide.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Hands-on objects</h3></div>
-        <p>Carry and throw with a landing arc, valves to turn or drag, crates that break apart, elevators with sliding doors and call buttons that light up, notes, signs and inspectable items.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Make it yours</h3><span class="label">Four looks</span></div>
-        <p>Clean, Industrial, Fantasy and Sci-Fi looks for every prompt and screen, or your own colours, fonts and sounds.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Players have options</h3></div>
-        <p>Prompt size, press instead of hold, captions, reduced motion and wire visibility, chosen by your players within the rules you set.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Easy to own</h3><span class="label">Workbench, saving, multiplayer</span></div>
-        <p>One Workbench window to set up, inspect and test; a debugger that says why something can't be used; save and load; optional multiplayer with Netcode for GameObjects.</p>
-      </div>
-
+    <div class="plates">
+      <article class="plate plate-half">
+        {{shot:prefab|A cabinet made interactive in the editor: its drawer and door are outlined and labelled beside the setup window}}
+        <div class="plate-text">
+          <h3>Your own prefabs</h3>
+          <p>Pick a prefab, pick what it does, and it works: doors, drawers, lids, switches, pickups, seats, ladders and more, with no code.</p>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{shot:locked|A locked door with two actions on its prompt: Unlock and Open, or hold to unlock}}
+        <div class="plate-text">
+          <h3>Doors that do more</h3>
+          <p>Hinged, sliding, roll-up and physics doors; tap to open, hold to lock; keys, keypads, combination dials and powered doors that open from a lever.</p>
+        </div>
+      </article>
+      <article class="plate plate-wide">
+        {{shot:building|A wall's green ghost snapping into the gap in a house, with the build bar and its pieces below}}
+        <div class="plate-text">
+          <h3>Runtime building</h3>
+          <p>Place, move, paint, upgrade and copy pieces. Snap to sockets or a grid, reach into the ground on slopes, and see the reason when a spot is refused.</p>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{shot:blueprint|A blueprint wall filling in while Build is held}}
+        <div class="plate-text">
+          <h3>Blueprints and build feel</h3>
+          <p>Place a blueprint and hold Build to finish it. Pieces grow, rise, drop or assemble into place, and break into debris when removed.</p>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{compare:wires-tidy|wires-loose|Tidy|Loose|Wires from a lever to a lamp and a door motor, run along the wall or left hanging}}
+        <div class="plate-text">
+          <h3>Power and wiring</h3>
+          <p>Levers, buttons and pressure plates power doors, lamps and gates. Players wire them in play; wires run along walls, hang loose or hide.</p>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:throw|A crate about to be thrown, with an arc that shows where it lands}}
+        <div class="plate-text">
+          <h3>Hands-on objects</h3>
+          <p>Carry and throw with a landing arc, valves to turn or drag, crates that break apart, elevators with sliding doors and call buttons that light up, notes, signs and inspectable items.</p>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:scifi|The Sci-Fi look on the building screen, with its cyan grid and build bar}}
+        <div class="plate-text">
+          <h3>Make it yours</h3>
+          <p>Clean, Industrial, Fantasy and Sci-Fi looks for every prompt and screen, or your own colours, fonts and sounds.</p>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:options|The player options: prompt size, press instead of hold, captions, reduced motion, rumble and wires}}
+        <div class="plate-text">
+          <h3>Players have options</h3>
+          <p>Prompt size, press instead of hold, captions, reduced motion and wire visibility, chosen by your players within the rules you set.</p>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        {{window:w-start|The Workbench window on its Start tab|w-test|The Workbench window on its Test tab}}
+        <div class="plate-text">
+          <h3>Easy to own</h3>
+          <p class="plate-note">Workbench, saving, multiplayer</p>
+          <p>One Workbench window to set up, inspect and test; a debugger that says why something can't be used; save and load; optional multiplayer with Netcode for GameObjects.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">From the demo scenes</p>
       <h2 id="gallery-title">See it working</h2>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/02-build.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The wall's ghost snapping into the gap in the cottage's front"></div>
-        <figcaption>Repair the house: the wall's ghost snaps into place.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/03-wire.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Wiring a lever to the powered door"></div>
-        <figcaption>Wire a lever to the powered door.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/04-blueprint.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A blueprint wall filling in as Build is held"></div>
-        <figcaption>Blueprints fill in as you hold Build.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/05-debris.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A removed wall breaking into slabs"></div>
-        <figcaption>Removed pieces break into debris.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/06-refused.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A foundation refused on the path, with its reason"></div>
-        <figcaption>Every refused spot says why.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/07-menu.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The build menu with its categories and costs"></div>
-        <figcaption>A complete build menu, ready to play.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/08-locked.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The locked door's prompt: Unlock and Open, Hold to Unlock"></div>
-        <figcaption>Locks and keys, with actions on the prompt.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/13-door-room.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A physics door swinging open onto a furnished room"></div>
-        <figcaption>Physics, tween, locked and hold doors.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/14-valve.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A red valve wheel with its Turn Valve prompt"></div>
-        <figcaption>Valves, elevators, ladders and more.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/12-wires-loose.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Loose wires hanging between the lever, lamp and door motor"></div>
-        <figcaption>Wires tidy along the wall, loose or hidden.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/10-look-scifi.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Sci-Fi look on the building screen"></div>
-        <figcaption>Four looks for every screen.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/interactra/09-options.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The player options screen with changed values marked"></div>
-        <figcaption>Options your players choose.</figcaption>
-      </figure>
-
+    <div class="mosaic">
+      {{shot:menu|The build menu with its categories, pieces and costs|A complete build menu|big}}
+      {{shot:refused|A foundation refused on the path, with its reason|Every refused spot says why}}
+      {{shot:debris|A removed wall breaking into slabs|Removed pieces break into debris}}
+      {{shot:elevator|An elevator with its doors open and its call button lit|Elevators}}
+      {{shot:valve|A red valve wheel with its prompt|Valves to turn or drag}}
+      {{shot:crate|A crate breaking apart|Crates that break}}
+      {{shot:keypad|A keypad with a code half entered|Keypads}}
+      {{shot:dial|A combination dial on a lock|Combination dials}}
+      {{shot:house|The house and its porch in a meadow, with a wall to repair|The house players repair|big}}
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
-  <div class="wrap">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
+  <div class="wrap spec-split">
+    <h2 id="specs-title">Built for real projects</h2>
     <div class="notes">
-      <p class="label">Technical details</p>
-      <h2 id="specs-title">Built for real projects</h2>
       <table class="spec-table">
         <tr><th>Unity</th><td>6000.0.85f1 and newer</td></tr>
         <tr><th>Render pipelines</th><td>Built-in, URP and HDRP</td></tr>
@@ -195,9 +170,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      {{poster}}
       <div>
         <h2>Questions about Interactra?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>

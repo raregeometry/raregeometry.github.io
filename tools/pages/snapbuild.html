@@ -1,20 +1,27 @@
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      {{paper}}
+      <h1 class="over">{{wordmark}}</h1>
+      <p class="tagline over">{{tagline}}</p>
+      <div class="btn-row over">
+        <a class="btn" href="{{store}}" rel="noopener">Get it on the Asset Store {{external}}</a>
+        <a class="btn btn-ghost" href="docs/index.html">Quick start</a>
+      </div>
+    </div>
+    {{stage}}
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Build whole worlds from the prefabs you already own. Stamp and paint them on a grid that snaps, draw roads that
+      join themselves, dress streets in one click and drag out whole buildings. A see-through ghost shows everything
+      before it goes down, and your pack's own files are never changed.
+    </p>
+    <div class="hero-facts">
       <div class="title-row">
         <span class="pill pill-live">On the Asset Store</span>
         <span class="pill">v2.0.0</span>
-      </div>
-      <h1>Snapbuild</h1>
-      <p class="lead">
-        Build whole worlds from the prefabs you already own. Stamp and paint them on a grid that snaps, draw roads that
-        join themselves, dress streets in one click and drag out whole buildings. A see-through ghost shows everything
-        before it goes down, and your pack's own files are never changed.
-      </p>
-      <div class="btn-row">
-        <a class="btn" href="{{store}}" rel="noopener">Get it on the Asset Store {{external}}</a>
-        <a class="btn btn-ghost" href="docs/index.html">Quick start</a>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0.85f1+</li>
@@ -23,42 +30,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Snapbuild &gt; Level Builder</div>
-      <a class="shot-frame" href="../assets/img/snapbuild/01-build-worlds.jpg">
-        <img src="../assets/img/snapbuild/01-build-worlds.jpg" width="1920" height="1080"
-             alt="A whole town made with Snapbuild from one prefab pack: homes, shops, towers, a park, woods and roads">
-      </a>
-    </figure>
-  </div>
-</section>
-
-<!-- RISE CLIP -->
-<section class="section" aria-labelledby="rise-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">See it build</p>
-      <h2 id="rise-title">Drag. Let go. Watch it rise.</h2>
-      <p>The ghost shows the whole building while you drag. Let go and every piece rises into place (or drops, or pops, or simply appears: your choice in every tool that places pieces).</p>
-    </div>
-    <figure class="shot">
-      <div class="shot-frame">
-        <video autoplay loop muted playsinline width="1920" height="1054" poster="../assets/img/snapbuild/16-watch-it-rise-sm.jpg">
-          <source src="../assets/img/snapbuild/rise.webm" type="video/webm">
-          <source src="../assets/img/snapbuild/rise.mp4" type="video/mp4">
-        </video>
-      </div>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section section-band" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">From a prefab pack to a town in three steps</h2>
     </div>
+    {{rule}}
     <ol class="steps">
       <li>
         <h3>Add your pack</h3>
@@ -76,165 +57,121 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Twelve tools, one town</h2>
+      <p>Every picture is the tool in use, with its window beside it.</p>
+    </div>
+    {{swap}}
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Five tabs, one window</h2>
       <p>Everything lives in the Level Builder, in the order you build: Kit, Build, Dress, Arrange, Check. Every control has a tooltip, every action is one Undo, and every shortcut can be rebound.</p>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Build</h3><span class="label">Rooms &middot; Stamp &middot; Roads &middot; Brush &middot; Fill &middot; Row &middot; Spline</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        <figure class="shot"><div class="view"><video data-loop muted loop playsinline preload="none" width="1920" height="1054" poster="../assets/shot/snapbuild/rise.webp" aria-label="A building outlined with a drag, then rising into place piece by piece"><source src="../assets/img/snapbuild/rise.webm" type="video/webm"><source src="../assets/img/snapbuild/rise.mp4" type="video/mp4"></video></div></figure>
+        <div class="plate-text">
+          <h3>Drag. Let go. Watch it rise.</h3>
+          <p>The ghost shows the whole building while you drag. Let go and every piece rises into place (or drops, or pops, or simply appears: your choice in every tool that places pieces).</p>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        {{compare:road-ghost|road|The ghost|Laid|A road drawn across a field, first as a ghost, then laid and joined to the street}}
+        <div class="plate-text">
+          <h3>Build</h3>
+          <p class="plate-note">Rooms &middot; Stamp &middot; Roads &middot; Brush &middot; Fill &middot; Row &middot; Spline</p>
+          <ul>
           <li><strong>Rooms:</strong> whole buildings from one drag: walls, corners, floors, roof, door and windows. Rooms stay rooms: resize them, add stories, make any wall a window, door, gap or steps, add stairs, save blueprints.</li>
           <li><strong>Roads:</strong> straights, corners, T-junctions and crossroads picked and joined as you draw. Shift-drag takes a road up.</li>
           <li><strong>Brush, Fill, Row and Spline:</strong> paint woods, tile an area, lay rows, paths and fences along your lines.</li>
           <li><strong>Build effect:</strong> new pieces rise, drop or pop into place.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Kit</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{window:w-review|The review screen after adding a pack: every piece measured, sorted and pictured}}
+        <div class="plate-text">
+          <h3>Kit</h3>
+          <ul>
           <li>Add any modular pack: prefabs, FBX, OBJ, .zip</li>
           <li>Roles: which piece is a wall, corner or roof</li>
           <li>Build Catalog for in-game build menus</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Dress</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{compare:vary-before|vary-after|Eight the same|After Vary|A row of eight identical houses, then the same row after Vary}}
+        <div class="plate-text">
+          <h3>Dress</h3>
+          <ul>
           <li>Street furniture down both sides of a road</li>
           <li>Signs with your own text, road markings</li>
           <li>Power lines and bunting that sag</li>
           <li>Fences, road closures, Vary</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Arrange</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{compare:arrange-before|arrange-after|Scattered|Lined up|Scattered containers, then the same containers side by side in one row}}
+        <div class="plate-text">
+          <h3>Arrange</h3>
+          <ul>
           <li>Drop and throw with real physics</li>
           <li>Line, arc, circle and grid</li>
           <li>Mirror, extrude and radial copies</li>
           <li>Move, rotate and scale with snapping</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Check</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{compare:ground-before|ground-after|Floating|Set down|Props floating above the ground, then standing on it}}
+        <div class="plate-text">
+          <h3>Check</h3>
+          <ul>
           <li>Clipping, floating, sunken, doubles</li>
           <li>Validate against your rules, measure</li>
           <li>Level ground, combine meshes</li>
           <li>Play from here; playable marks</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section section-band" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Gallery</p>
       <h2 id="gallery-title">See it in the editor</h2>
       <p>Every picture is made in Unity with Snapbuild's own tools and the sample kits that come with it, from Kenney's free (CC0) City Kits and Modular Buildings. Click a picture to see it full size.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/01-build-worlds.jpg"><img src="../assets/img/snapbuild/01-build-worlds-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A whole town made with Snapbuild: homes, shops, towers, a fenced park, a solar field, windmills and woods round a grid of roads"></a>
-        <figcaption>Build whole worlds from your own prefabs</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/02-prefabs.jpg"><img src="../assets/img/snapbuild/02-prefabs-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A house shown as a see-through ghost about to be stamped into a street, the Stamp tool and its palette beside it"></a>
-        <figcaption>Pick a prefab, click, it snaps</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/03-your-pack.jpg"><img src="../assets/img/snapbuild/03-your-pack-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The Add Pack review screen"></a>
-        <figcaption>Use your own pack</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/04-roads.jpg"><img src="../assets/img/snapbuild/04-roads-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A road being drawn and then laid, joining the street at a T-junction"></a>
-        <figcaption>Roads join as you draw</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/05-dress-the-street.jpg"><img src="../assets/img/snapbuild/05-dress-the-street-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Street lights and bins lining both sides of a new road"></a>
-        <figcaption>Dress the street in one click</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/06-brush.jpg"><img src="../assets/img/snapbuild/06-brush-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Trees painted with the brush, its circle on the last dab"></a>
-        <figcaption>Paint woods with a brush</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/07-fill.jpg"><img src="../assets/img/snapbuild/07-fill-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A solar farm laid edge to edge by Fill"></a>
-        <figcaption>Fill any area in one drag</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/08-paths-fences.jpg"><img src="../assets/img/snapbuild/08-paths-fences-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A stone path laid along a curve inside a fenced park"></a>
-        <figcaption>Paths and fences follow your lines</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/09-physics.jpg"><img src="../assets/img/snapbuild/09-physics-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Traffic cones dropped and settled against each other"></a>
-        <figcaption>Drop it with real physics</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/10-signs.jpg"><img src="../assets/img/snapbuild/10-signs-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Shop signs on walls and arrows painted on the road"></a>
-        <figcaption>Signs and road marks in a click</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/11-cables.jpg"><img src="../assets/img/snapbuild/11-cables-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Cables hanging with a natural sag between telegraph poles along a road"></a>
-        <figcaption>Power lines, pole to pole</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/12-vary.jpg"><img src="../assets/img/snapbuild/12-vary-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Eight identical houses, then the same row after Vary"></a>
-        <figcaption>No copy-paste look: vary it</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/13-line-it-up.jpg"><img src="../assets/img/snapbuild/13-line-it-up-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Scattered containers, then lined up side by side"></a>
-        <figcaption>Line it up in one click</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/14-repeat.jpg"><img src="../assets/img/snapbuild/14-repeat-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Parasols copied in a ring round a planter"></a>
-        <figcaption>Repeat it: mirror, row or ring</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/15-rooms.jpg"><img src="../assets/img/snapbuild/15-rooms-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Rooms: a building made from modular pieces, with insets of it rising, a wall made a door and a roof on an odd shape"></a>
-        <figcaption>Drag a room, get a building</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/16-watch-it-rise.jpg"><img src="../assets/img/snapbuild/16-watch-it-rise-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Build effect: a building rising piece by piece, then finished"></a>
-        <figcaption>Let go, watch it rise</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/17-ground.jpg"><img src="../assets/img/snapbuild/17-ground-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Props floating above the ground, then set down in one click"></a>
-        <figcaption>Nothing floats, nothing sinks</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/18-find-problems.jpg"><img src="../assets/img/snapbuild/18-find-problems-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Pieces clipping into a wall, outlined in red and listed"></a>
-        <figcaption>Find problems, fix them fast</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/19-ready-to-play.jpg"><img src="../assets/img/snapbuild/19-ready-to-play-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Map pins and door tags marked for your game"></a>
-        <figcaption>Ready to play: marked for your game</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/20-level-builder.jpg"><img src="../assets/img/snapbuild/20-level-builder-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The Level Builder window and its five tabs"></a>
-        <figcaption>Meet the Level Builder</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/21-build-menus.jpg"><img src="../assets/img/snapbuild/21-build-menus-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A build catalog with names, pictures and categories"></a>
-        <figcaption>Build menus for your players</figcaption>
-      </figure>
+    <div class="mosaic">
+      {{shot:world|A whole town made with Snapbuild: homes, shops, towers, a fenced park and woods round a grid of roads|Build whole worlds from your own prefabs|big}}
+      {{shot:park|A park with a stone path inside an orange fence, between streets|A fence, a path and trees}}
+      {{shot:homes|Houses with green roofs along a street|Homes along a street}}
+      {{shot:roof|A roof on a building with an odd outline|A roof on any outline}}
+      {{shot:resize|A building being made longer by dragging its side|Rooms stay rooms: resize them}}
+      {{shot:wall|A wall with arched windows, square windows and a door|Any wall: a window, a door or a gap}}
+      {{shot:built|A finished corner building on a street|A finished building}}
+      {{shot:playable|Map pins and door tags marked on buildings|Marked for your game}}
+      {{shot:low|The town seen from low over its park|The same town, from the park|big}}
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Compatibility</p>
       <h2 id="specs-title">What it runs on, as tested</h2>
       <table class="spec-table compat">
         <tbody>
@@ -256,7 +193,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Updating from the Prefab Builder Kit 1.0</h3>
       <ul>
         <li>Snapbuild is a free update on the same Asset Store page. Your kits, rule sets, palettes, presets, scenes and keys carry over.</li>
@@ -273,9 +209,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section section-band">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      {{poster}}
       <div>
         <h2>Build your next level in an afternoon</h2>
         <p>Get Snapbuild on the Unity Asset Store, then follow the quick start.</p>

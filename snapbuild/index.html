@@ -37,25 +37,32 @@
     </nav>
   </div>
 </header>
-<div>
+<div data-fold-stage>
 <main id="main">
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="house" data-side="left" data-accent="#FFD34F" data-page="#1A3C86" data-to=".stage"></div>
+      <h1 class="over"><img class="wordmark" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt="Snapbuild"></h1>
+      <p class="tagline over">Build worlds from the prefabs you own.</p>
+      <div class="btn-row over">
+        <a class="btn" href="https://assetstore.unity.com/packages/tools/level-design/snapbuild-prefab-world-builder-411146" rel="noopener">Get it on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+        <a class="btn btn-ghost" href="docs/index.html">Quick start</a>
+      </div>
+    </div>
+    <figure class="stage over" data-demo="street"><div class="view"><video data-clip="snap-rise" data-src="../assets/clip/snap-rise.mp4" poster="../assets/clip/snap-rise.webp" width="1600" height="900" muted playsinline preload="none"></video><video data-clip="snap-drop" data-src="../assets/clip/snap-drop.mp4" poster="../assets/clip/snap-drop.webp" width="1600" height="900" muted playsinline preload="none" style="z-index:0"></video><video data-clip="snap-pop" data-src="../assets/clip/snap-pop.mp4" poster="../assets/clip/snap-pop.webp" width="1600" height="900" muted playsinline preload="none" style="z-index:0"></video></div><figcaption class="stage-bar"><div class="picks" role="group" aria-label="How the street arrives"><button type="button" value="rise" aria-pressed="true">Rise</button><button type="button" value="drop" aria-pressed="false">Drop</button><button type="button" value="pop" aria-pressed="false">Pop</button></div><p>One street, three ways to put it up.</p></figcaption></figure>
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Build whole worlds from the prefabs you already own. Stamp and paint them on a grid that snaps, draw roads that
+      join themselves, dress streets in one click and drag out whole buildings. A see-through ghost shows everything
+      before it goes down, and your pack's own files are never changed.
+    </p>
+    <div class="hero-facts">
       <div class="title-row">
         <span class="pill pill-live">On the Asset Store</span>
         <span class="pill">v2.0.0</span>
-      </div>
-      <div class="product-title"><img class="picon" src="../assets/img/snapbuild/icon.png" width="72" height="72" alt=""><h1>Snapbuild</h1></div>
-      <p class="lead">
-        Build whole worlds from the prefabs you already own. Stamp and paint them on a grid that snaps, draw roads that
-        join themselves, dress streets in one click and drag out whole buildings. A see-through ghost shows everything
-        before it goes down, and your pack's own files are never changed.
-      </p>
-      <div class="btn-row">
-        <a class="btn" href="https://assetstore.unity.com/packages/tools/level-design/snapbuild-prefab-world-builder-411146" rel="noopener">Get it on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-        <a class="btn btn-ghost" href="docs/index.html">Quick start</a>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0.85f1+</li>
@@ -64,42 +71,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Snapbuild &gt; Level Builder</div>
-      <a class="shot-frame" href="../assets/img/snapbuild/01-build-worlds.jpg">
-        <img src="../assets/img/snapbuild/01-build-worlds.jpg" width="1920" height="1080"
-             alt="A whole town made with Snapbuild from one prefab pack: homes, shops, towers, a park, woods and roads">
-      </a>
-    </figure>
-  </div>
-</section>
-
-<!-- RISE CLIP -->
-<section class="section" aria-labelledby="rise-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">See it build</p>
-      <h2 id="rise-title">Drag. Let go. Watch it rise.</h2>
-      <p>The ghost shows the whole building while you drag. Let go and every piece rises into place (or drops, or pops, or simply appears: your choice in every tool that places pieces).</p>
-    </div>
-    <figure class="shot">
-      <div class="shot-frame">
-        <video autoplay loop muted playsinline width="1920" height="1054" poster="../assets/img/snapbuild/16-watch-it-rise-sm.jpg">
-          <source src="../assets/img/snapbuild/rise.webm" type="video/webm">
-          <source src="../assets/img/snapbuild/rise.mp4" type="video/mp4">
-        </video>
-      </div>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section section-band" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">From a prefab pack to a town in three steps</h2>
     </div>
+    <div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="#FFD34F" data-page="#F3F0E8" data-from=".product-hero .view"></div>
     <ol class="steps">
       <li>
         <h3>Add your pack</h3>
@@ -117,165 +98,121 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Twelve tools, one town</h2>
+      <p>Every picture is the tool in use, with its window beside it.</p>
+    </div>
+    <figure class="swap swap-side" data-demo="swap"><div class="picks" role="group" aria-label="Tool"><button type="button" value="stamp" aria-pressed="true">Stamp</button><button type="button" value="rooms" aria-pressed="false">Rooms</button><button type="button" value="road-ghost" aria-pressed="false">Roads</button><button type="button" value="brush" aria-pressed="false">Brush</button><button type="button" value="fill" aria-pressed="false">Fill</button><button type="button" value="spline" aria-pressed="false">Spline</button><button type="button" value="street" aria-pressed="false">Street</button><button type="button" value="signs" aria-pressed="false">Signs</button><button type="button" value="cables" aria-pressed="false">Cables</button><button type="button" value="gravity" aria-pressed="false">Physics</button><button type="button" value="radial" aria-pressed="false">Repeat</button><button type="button" value="clipping" aria-pressed="false">Clipping</button></div><div class="view"><div class="leaf is-on" data-leaf="stamp" data-line="Pick a prefab, click, and it snaps to the grid and its neighbours."><img src="../assets/shot/snapbuild/stamp-960.webp" srcset="../assets/shot/snapbuild/stamp-960.webp 960w, ../assets/shot/snapbuild/stamp.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A house shown as a see-through ghost about to be stamped into a street" loading="lazy" decoding="async"><img class="side" src="../assets/shot/snapbuild/w-stamp.webp" width="400" height="786" alt="" loading="lazy" decoding="async"></div><div class="leaf" data-leaf="rooms" data-line="Drag a rectangle and a whole building goes down."><img data-src="../assets/shot/snapbuild/rooms-960.webp" data-srcset="../assets/shot/snapbuild/rooms-960.webp 960w, ../assets/shot/snapbuild/rooms.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A whole building shown as a ghost while its outline is dragged"><img class="side" data-src="../assets/shot/snapbuild/w-rooms.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="road-ghost" data-line="Drag along the grid: straights, corners and junctions join themselves."><img data-src="../assets/shot/snapbuild/road-ghost-960.webp" data-srcset="../assets/shot/snapbuild/road-ghost-960.webp 960w, ../assets/shot/snapbuild/road-ghost.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A road being drawn along the grid, joining the street"><img class="side" data-src="../assets/shot/snapbuild/w-roads.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="brush" data-line="Paint woods, bushes or rocks."><img data-src="../assets/shot/snapbuild/brush-960.webp" data-srcset="../assets/shot/snapbuild/brush-960.webp 960w, ../assets/shot/snapbuild/brush.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Trees painted with the brush, its circle on the last dab"><img class="side" data-src="../assets/shot/snapbuild/w-brush.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="fill" data-line="Tile an area in one drag."><img data-src="../assets/shot/snapbuild/fill-960.webp" data-srcset="../assets/shot/snapbuild/fill-960.webp 960w, ../assets/shot/snapbuild/fill.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A solar farm laid edge to edge"><img class="side" data-src="../assets/shot/snapbuild/w-fill.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="spline" data-line="Paths and fences follow your lines."><img data-src="../assets/shot/snapbuild/spline-960.webp" data-srcset="../assets/shot/snapbuild/spline-960.webp 960w, ../assets/shot/snapbuild/spline.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A stone path laid along a curve inside a fenced park"><img class="side" data-src="../assets/shot/snapbuild/w-spline.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="street" data-line="Lights, bins and benches down both sides of a road."><img data-src="../assets/shot/snapbuild/street-960.webp" data-srcset="../assets/shot/snapbuild/street-960.webp 960w, ../assets/shot/snapbuild/street.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Street lights and bins along both sides of a road"><img class="side" data-src="../assets/shot/snapbuild/w-street.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="signs" data-line="Signs with your own text, and road markings."><img data-src="../assets/shot/snapbuild/signs-960.webp" data-srcset="../assets/shot/snapbuild/signs-960.webp 960w, ../assets/shot/snapbuild/signs.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Shop signs on walls and arrows painted on the road"><img class="side" data-src="../assets/shot/snapbuild/w-signs.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="cables" data-line="Power lines and bunting that sag."><img data-src="../assets/shot/snapbuild/cables-960.webp" data-srcset="../assets/shot/snapbuild/cables-960.webp 960w, ../assets/shot/snapbuild/cables.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Cables sagging between telegraph poles along a road"><img class="side" data-src="../assets/shot/snapbuild/w-cables.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="gravity" data-line="Drop pieces and let them settle."><img data-src="../assets/shot/snapbuild/gravity-960.webp" data-srcset="../assets/shot/snapbuild/gravity-960.webp 960w, ../assets/shot/snapbuild/gravity.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Traffic cones dropped and settled against each other"><img class="side" data-src="../assets/shot/snapbuild/w-gravity.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="radial" data-line="Mirror, row or ring."><img data-src="../assets/shot/snapbuild/radial-960.webp" data-srcset="../assets/shot/snapbuild/radial-960.webp 960w, ../assets/shot/snapbuild/radial.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Parasols copied in a ring round a planter"><img class="side" data-src="../assets/shot/snapbuild/w-radial.webp" width="420" height="926" alt=""></div><div class="leaf" data-leaf="clipping" data-line="Find pieces that clip, and jump to each one."><img data-src="../assets/shot/snapbuild/clipping-960.webp" data-srcset="../assets/shot/snapbuild/clipping-960.webp 960w, ../assets/shot/snapbuild/clipping.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="Pieces clipping into a wall, outlined and listed"><img class="side" data-src="../assets/shot/snapbuild/w-clipping.webp" width="420" height="926" alt=""></div><i class="crease" aria-hidden="true"></i></div><figcaption data-say aria-live="polite">Pick a prefab, click, and it snaps to the grid and its neighbours.</figcaption></figure>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Five tabs, one window</h2>
       <p>Everything lives in the Level Builder, in the order you build: Kit, Build, Dress, Arrange, Check. Every control has a tooltip, every action is one Undo, and every shortcut can be rebound.</p>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Build</h3><span class="label">Rooms &middot; Stamp &middot; Roads &middot; Brush &middot; Fill &middot; Row &middot; Spline</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        <figure class="shot"><div class="view"><video data-loop muted loop playsinline preload="none" width="1920" height="1054" poster="../assets/shot/snapbuild/rise.webp" aria-label="A building outlined with a drag, then rising into place piece by piece"><source src="../assets/img/snapbuild/rise.webm" type="video/webm"><source src="../assets/img/snapbuild/rise.mp4" type="video/mp4"></video></div></figure>
+        <div class="plate-text">
+          <h3>Drag. Let go. Watch it rise.</h3>
+          <p>The ghost shows the whole building while you drag. Let go and every piece rises into place (or drops, or pops, or simply appears: your choice in every tool that places pieces).</p>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/snapbuild/road-960.webp" srcset="../assets/shot/snapbuild/road-960.webp 960w, ../assets/shot/snapbuild/road.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="A road drawn across a field, first as a ghost, then laid and joined to the street" loading="lazy" decoding="async"><img class="before" src="../assets/shot/snapbuild/road-ghost-960.webp" srcset="../assets/shot/snapbuild/road-ghost-960.webp 960w, ../assets/shot/snapbuild/road-ghost.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">The ghost</span><span class="tag tag-b" aria-hidden="true">Laid</span><input type="range" min="0" max="100" value="50" aria-label="The ghost or Laid: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Build</h3>
+          <p class="plate-note">Rooms &middot; Stamp &middot; Roads &middot; Brush &middot; Fill &middot; Row &middot; Spline</p>
+          <ul>
           <li><strong>Rooms:</strong> whole buildings from one drag: walls, corners, floors, roof, door and windows. Rooms stay rooms: resize them, add stories, make any wall a window, door, gap or steps, add stairs, save blueprints.</li>
           <li><strong>Roads:</strong> straights, corners, T-junctions and crossroads picked and joined as you draw. Shift-drag takes a road up.</li>
           <li><strong>Brush, Fill, Row and Spline:</strong> paint woods, tile an area, lay rows, paths and fences along your lines.</li>
           <li><strong>Build effect:</strong> new pieces rise, drop or pop into place.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Kit</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><div class="desk desk-1"><a href="../assets/shot/snapbuild/w-review.webp" data-view="The review screen after adding a pack: every piece measured, sorted and pictured"><img src="../assets/shot/snapbuild/w-review.webp" width="720" height="786" alt="The review screen after adding a pack: every piece measured, sorted and pictured" loading="lazy" decoding="async"></a></div></figure>
+        <div class="plate-text">
+          <h3>Kit</h3>
+          <ul>
           <li>Add any modular pack: prefabs, FBX, OBJ, .zip</li>
           <li>Roles: which piece is a wall, corner or roof</li>
           <li>Build Catalog for in-game build menus</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Dress</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/snapbuild/vary-after-960.webp" srcset="../assets/shot/snapbuild/vary-after-960.webp 960w, ../assets/shot/snapbuild/vary-after.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="A row of eight identical houses, then the same row after Vary" loading="lazy" decoding="async"><img class="before" src="../assets/shot/snapbuild/vary-before-960.webp" srcset="../assets/shot/snapbuild/vary-before-960.webp 960w, ../assets/shot/snapbuild/vary-before.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">Eight the same</span><span class="tag tag-b" aria-hidden="true">After Vary</span><input type="range" min="0" max="100" value="50" aria-label="Eight the same or After Vary: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Dress</h3>
+          <ul>
           <li>Street furniture down both sides of a road</li>
           <li>Signs with your own text, road markings</li>
           <li>Power lines and bunting that sag</li>
           <li>Fences, road closures, Vary</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Arrange</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/snapbuild/arrange-after-960.webp" srcset="../assets/shot/snapbuild/arrange-after-960.webp 960w, ../assets/shot/snapbuild/arrange-after.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="Scattered containers, then the same containers side by side in one row" loading="lazy" decoding="async"><img class="before" src="../assets/shot/snapbuild/arrange-before-960.webp" srcset="../assets/shot/snapbuild/arrange-before-960.webp 960w, ../assets/shot/snapbuild/arrange-before.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">Scattered</span><span class="tag tag-b" aria-hidden="true">Lined up</span><input type="range" min="0" max="100" value="50" aria-label="Scattered or Lined up: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Arrange</h3>
+          <ul>
           <li>Drop and throw with real physics</li>
           <li>Line, arc, circle and grid</li>
           <li>Mirror, extrude and radial copies</li>
           <li>Move, rotate and scale with snapping</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Check</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/snapbuild/ground-after-960.webp" srcset="../assets/shot/snapbuild/ground-after-960.webp 960w, ../assets/shot/snapbuild/ground-after.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="Props floating above the ground, then standing on it" loading="lazy" decoding="async"><img class="before" src="../assets/shot/snapbuild/ground-before-960.webp" srcset="../assets/shot/snapbuild/ground-before-960.webp 960w, ../assets/shot/snapbuild/ground-before.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">Floating</span><span class="tag tag-b" aria-hidden="true">Set down</span><input type="range" min="0" max="100" value="50" aria-label="Floating or Set down: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Check</h3>
+          <ul>
           <li>Clipping, floating, sunken, doubles</li>
           <li>Validate against your rules, measure</li>
           <li>Level ground, combine meshes</li>
           <li>Play from here; playable marks</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section section-band" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Gallery</p>
       <h2 id="gallery-title">See it in the editor</h2>
       <p>Every picture is made in Unity with Snapbuild's own tools and the sample kits that come with it, from Kenney's free (CC0) City Kits and Modular Buildings. Click a picture to see it full size.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/01-build-worlds.jpg"><img src="../assets/img/snapbuild/01-build-worlds-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A whole town made with Snapbuild: homes, shops, towers, a fenced park, a solar field, windmills and woods round a grid of roads"></a>
-        <figcaption>Build whole worlds from your own prefabs</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/02-prefabs.jpg"><img src="../assets/img/snapbuild/02-prefabs-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A house shown as a see-through ghost about to be stamped into a street, the Stamp tool and its palette beside it"></a>
-        <figcaption>Pick a prefab, click, it snaps</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/03-your-pack.jpg"><img src="../assets/img/snapbuild/03-your-pack-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The Add Pack review screen"></a>
-        <figcaption>Use your own pack</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/04-roads.jpg"><img src="../assets/img/snapbuild/04-roads-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A road being drawn and then laid, joining the street at a T-junction"></a>
-        <figcaption>Roads join as you draw</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/05-dress-the-street.jpg"><img src="../assets/img/snapbuild/05-dress-the-street-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Street lights and bins lining both sides of a new road"></a>
-        <figcaption>Dress the street in one click</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/06-brush.jpg"><img src="../assets/img/snapbuild/06-brush-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Trees painted with the brush, its circle on the last dab"></a>
-        <figcaption>Paint woods with a brush</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/07-fill.jpg"><img src="../assets/img/snapbuild/07-fill-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A solar farm laid edge to edge by Fill"></a>
-        <figcaption>Fill any area in one drag</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/08-paths-fences.jpg"><img src="../assets/img/snapbuild/08-paths-fences-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A stone path laid along a curve inside a fenced park"></a>
-        <figcaption>Paths and fences follow your lines</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/09-physics.jpg"><img src="../assets/img/snapbuild/09-physics-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Traffic cones dropped and settled against each other"></a>
-        <figcaption>Drop it with real physics</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/10-signs.jpg"><img src="../assets/img/snapbuild/10-signs-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Shop signs on walls and arrows painted on the road"></a>
-        <figcaption>Signs and road marks in a click</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/11-cables.jpg"><img src="../assets/img/snapbuild/11-cables-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Cables hanging with a natural sag between telegraph poles along a road"></a>
-        <figcaption>Power lines, pole to pole</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/12-vary.jpg"><img src="../assets/img/snapbuild/12-vary-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Eight identical houses, then the same row after Vary"></a>
-        <figcaption>No copy-paste look: vary it</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/13-line-it-up.jpg"><img src="../assets/img/snapbuild/13-line-it-up-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Scattered containers, then lined up side by side"></a>
-        <figcaption>Line it up in one click</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/14-repeat.jpg"><img src="../assets/img/snapbuild/14-repeat-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Parasols copied in a ring round a planter"></a>
-        <figcaption>Repeat it: mirror, row or ring</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/15-rooms.jpg"><img src="../assets/img/snapbuild/15-rooms-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Rooms: a building made from modular pieces, with insets of it rising, a wall made a door and a roof on an odd shape"></a>
-        <figcaption>Drag a room, get a building</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/16-watch-it-rise.jpg"><img src="../assets/img/snapbuild/16-watch-it-rise-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Build effect: a building rising piece by piece, then finished"></a>
-        <figcaption>Let go, watch it rise</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/17-ground.jpg"><img src="../assets/img/snapbuild/17-ground-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Props floating above the ground, then set down in one click"></a>
-        <figcaption>Nothing floats, nothing sinks</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/18-find-problems.jpg"><img src="../assets/img/snapbuild/18-find-problems-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Pieces clipping into a wall, outlined in red and listed"></a>
-        <figcaption>Find problems, fix them fast</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/19-ready-to-play.jpg"><img src="../assets/img/snapbuild/19-ready-to-play-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Map pins and door tags marked for your game"></a>
-        <figcaption>Ready to play: marked for your game</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/20-level-builder.jpg"><img src="../assets/img/snapbuild/20-level-builder-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The Level Builder window and its five tabs"></a>
-        <figcaption>Meet the Level Builder</figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="shot-frame" href="../assets/img/snapbuild/21-build-menus.jpg"><img src="../assets/img/snapbuild/21-build-menus-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A build catalog with names, pictures and categories"></a>
-        <figcaption>Build menus for your players</figcaption>
-      </figure>
+    <div class="mosaic">
+      <figure class="shot big"><a href="../assets/shot/snapbuild/world.webp" data-view="Build whole worlds from your own prefabs"><img src="../assets/shot/snapbuild/world-960.webp" srcset="../assets/shot/snapbuild/world-960.webp 960w, ../assets/shot/snapbuild/world.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="A whole town made with Snapbuild: homes, shops, towers, a fenced park and woods round a grid of roads" loading="lazy" decoding="async"></a><figcaption>Build whole worlds from your own prefabs</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/park.webp" data-view="A fence, a path and trees"><img src="../assets/shot/snapbuild/park-960.webp" srcset="../assets/shot/snapbuild/park-960.webp 960w, ../assets/shot/snapbuild/park.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A park with a stone path inside an orange fence, between streets" loading="lazy" decoding="async"></a><figcaption>A fence, a path and trees</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/homes.webp" data-view="Homes along a street"><img src="../assets/shot/snapbuild/homes-960.webp" srcset="../assets/shot/snapbuild/homes-960.webp 960w, ../assets/shot/snapbuild/homes.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="Houses with green roofs along a street" loading="lazy" decoding="async"></a><figcaption>Homes along a street</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/roof.webp" data-view="A roof on any outline"><img src="../assets/shot/snapbuild/roof-960.webp" srcset="../assets/shot/snapbuild/roof-960.webp 960w, ../assets/shot/snapbuild/roof.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A roof on a building with an odd outline" loading="lazy" decoding="async"></a><figcaption>A roof on any outline</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/resize.webp" data-view="Rooms stay rooms: resize them"><img src="../assets/shot/snapbuild/resize-960.webp" srcset="../assets/shot/snapbuild/resize-960.webp 960w, ../assets/shot/snapbuild/resize.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A building being made longer by dragging its side" loading="lazy" decoding="async"></a><figcaption>Rooms stay rooms: resize them</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/wall.webp" data-view="Any wall: a window, a door or a gap"><img src="../assets/shot/snapbuild/wall-960.webp" srcset="../assets/shot/snapbuild/wall-960.webp 960w, ../assets/shot/snapbuild/wall.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A wall with arched windows, square windows and a door" loading="lazy" decoding="async"></a><figcaption>Any wall: a window, a door or a gap</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/built.webp" data-view="A finished building"><img src="../assets/shot/snapbuild/built-960.webp" srcset="../assets/shot/snapbuild/built-960.webp 960w, ../assets/shot/snapbuild/built.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A finished corner building on a street" loading="lazy" decoding="async"></a><figcaption>A finished building</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/snapbuild/playable.webp" data-view="Marked for your game"><img src="../assets/shot/snapbuild/playable-960.webp" srcset="../assets/shot/snapbuild/playable-960.webp 960w, ../assets/shot/snapbuild/playable.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="Map pins and door tags marked on buildings" loading="lazy" decoding="async"></a><figcaption>Marked for your game</figcaption></figure>
+      <figure class="shot big"><a href="../assets/shot/snapbuild/low.webp" data-view="The same town, from the park"><img src="../assets/shot/snapbuild/low-960.webp" srcset="../assets/shot/snapbuild/low-960.webp 960w, ../assets/shot/snapbuild/low.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="The town seen from low over its park" loading="lazy" decoding="async"></a><figcaption>The same town, from the park</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Compatibility</p>
       <h2 id="specs-title">What it runs on, as tested</h2>
       <table class="spec-table compat">
         <tbody>
@@ -297,7 +234,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Updating from the Prefab Builder Kit 1.0</h3>
       <ul>
         <li>Snapbuild is a free update on the same Asset Store page. Your kits, rule sets, palettes, presets, scenes and keys carry over.</li>
@@ -314,9 +250,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section section-band">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      <img class="cta-art" src="../assets/art/snapbuild-1024.webp" srcset="../assets/art/snapbuild-640.webp 640w, ../assets/art/snapbuild-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <div>
         <h2>Build your next level in an afternoon</h2>
         <p>Get Snapbuild on the Unity Asset Store, then follow the quick start.</p>
@@ -329,70 +266,49 @@
   </div>
 </section>
 
-<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with Snapbuild</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="../snapbuild/docs/support.html"><span class="label">Docs</span><h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>
-      <a class="tile" href="https://discord.gg/AmpBDxRAKu" rel="noopener"><span class="label">Community</span><h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>
-      <a class="tile" href="https://github.com/raregeometry/Support/issues" rel="noopener"><span class="label">Bugs</span><h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>
-      <a class="tile" href="mailto:raregeometrysupport@gmail.com?subject=Snapbuild%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>raregeometrysupport@gmail.com</p></a>
-    </div>
+    <ul class="doors"><li><a href="../snapbuild/docs/support.html"><strong>Help and troubleshooting</strong><span>Common problems and their fixes, and what to include when you ask.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://discord.gg/AmpBDxRAKu" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://github.com/raregeometry/Support/issues" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="mailto:raregeometrysupport@gmail.com?subject=Snapbuild%20support"><strong>Email</strong><span>raregeometrysupport@gmail.com</span><i class="go" aria-hidden="true"></i></a></li></ul>
   </div>
 </section>
 
-<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-5"><article class="pcard p-shipready">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/shipready-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/shipready/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../shipready/index.html">Shipready</a></h3>
-          <p>Menus, settings, saves and playtest tools</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-bearing">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/bearing-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/bearing/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../bearing/index.html">Bearing</a></h3>
-          <p>Minimap, compass, waypoints and world map</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-interactra">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/interactra-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/interactra/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../interactra/index.html">Interactra</a></h3>
-          <p>Interaction and runtime building</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-responsive-fx">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/responsive-fx-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/responsive-fx/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../responsive-fx/index.html">Responsive FX</a></h3>
-          <p>Hit feedback, footsteps and surface impacts</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-photoworthy">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/photoworthy-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/photoworthy/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../photoworthy/index.html">Photoworthy</a></h3>
-          <p>Photo mode, photography gameplay and photo quests</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article></div>
+    <ol class="fan" aria-label="More products">
+      <li class="p-shipready"><a href="../shipready/index.html" aria-label="Shipready: Menus, settings, saves and playtest tools">
+        <img class="art" src="../assets/art/shipready-1024.webp" srcset="../assets/art/shipready-640.webp 640w, ../assets/art/shipready-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/shipready.svg" width="1612" height="354" alt="">
+        <span class="face"><img class="" src="../assets/brand/shipready.svg" width="1612" height="354" alt=""><span>Menus, settings, saves and playtest tools<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-bearing"><a href="../bearing/index.html" aria-label="Bearing: Minimap, compass, waypoints and world map">
+        <img class="art" src="../assets/art/bearing-1024.webp" srcset="../assets/art/bearing-640.webp 640w, ../assets/art/bearing-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/bearing.svg" width="946" height="253" alt="">
+        <span class="face"><img class="" src="../assets/brand/bearing.svg" width="946" height="253" alt=""><span>Minimap, compass, waypoints and world map<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-interactra"><a href="../interactra/index.html" aria-label="Interactra: Interaction and runtime building">
+        <img class="art" src="../assets/art/interactra-1024.webp" srcset="../assets/art/interactra-640.webp 640w, ../assets/art/interactra-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/interactra.svg" width="1120" height="164" alt="">
+        <span class="face"><img class="" src="../assets/brand/interactra.svg" width="1120" height="164" alt=""><span>Interaction and runtime building<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-responsive-fx"><a href="../responsive-fx/index.html" aria-label="Responsive FX: Hit feedback, footsteps and surface impacts">
+        <img class="art" src="../assets/art/responsive-fx-1024.webp" srcset="../assets/art/responsive-fx-640.webp 640w, ../assets/art/responsive-fx-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt="">
+        <span class="face"><img class="" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt=""><span>Hit feedback, footsteps and surface impacts<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-photoworthy"><a href="../photoworthy/index.html" aria-label="Photoworthy: Photo mode, photography gameplay and photo quests">
+        <img class="art" src="../assets/art/photoworthy-1024.webp" srcset="../assets/art/photoworthy-640.webp 640w, ../assets/art/photoworthy-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt="">
+        <span class="face"><img class="" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt=""><span>Photo mode, photography gameplay and photo quests<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+    </ol>
   </div>
 </section>
 
@@ -441,6 +357,7 @@
   </div>
 </footer>
 </div>
+<script src="../assets/fold.js" defer></script>
 <script src="../assets/site.js" defer></script>
 
 </body>

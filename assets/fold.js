@@ -296,8 +296,8 @@
           }
         } else if (kind === "rule") {
           // the strip's last run: down from the last chapter, then across the page as the line above the list
-          const a = find(el.dataset.from, el), y0 = a ? box(a).b - 46 : r.y - 200, w = r.h, flip = W <= 900, x = flip ? r.r - w / 2 : r.x + w / 2;
-          g.chain = sheet(strip([[0, y0 - r.y - w / 2], [0, 0], [(flip ? r.r : W - r.x) + 30, 0]], w, { max: 150 }), x, r.y + w / 2, 1, flip, { ...look, back: (k) => SIX[k % 6] });
+          const a = find(el.dataset.from, el), top = !a && W > 900, y0 = a ? box(a).b - 46 : -60, w = r.h, flip = !top && (W <= 900 || el.dataset.side === "right"), x = flip ? r.r - w / 2 : top ? Math.max(w * 0.7, r.x - w * 1.35) : r.x + w / 2, back = el.dataset.accent ? look.back : (k) => SIX[k % 6];
+          g.chain = a || top ? sheet(strip([[0, y0 - r.y - w / 2], [0, 0], [(flip ? r.r : W - r.x) + 90, 0]], w, { max: 150 }), x, r.y + w / 2, 1, flip, { ...look, back }) : sheet(strip([[-60, 0], [W + 60, 0]], w, { max: 150 }), 0, r.y + w / 2, 1, false, { ...look, back });
         } else {
           const s = r.w / 360, flip = el.dataset.side === "right" || W <= 900, ox = flip ? r.r : r.x, from = find(el.dataset.from, el), to = find(el.dataset.to, el);
           const y0 = (from ? box(from).b - 46 : r.y - 200) - r.y, t = to ? box(to) : null, beside = t && (flip ? t.r < r.r - 40 : t.x > r.x + 40) && W > 900;

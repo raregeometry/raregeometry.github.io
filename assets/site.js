@@ -12,7 +12,11 @@
   // ---------- things below the first screen arrive as they are reached
   if (!calm.matches && "IntersectionObserver" in window) {
     const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -9% 0px" });
-    $$("[data-in]").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.96) { el.classList.add("will-in"); seen.observe(el); } });
+    const wait = (el, how) => { if (el.getBoundingClientRect().top > innerHeight * 0.96) { el.classList.add(how); seen.observe(el); } };
+    $$("[data-in], .features .section-head > *, .versions .section-head > *, .shots .section-head > *, .plate-text, .steps > li, .spec-grid > *").forEach((el) => wait(el, "will-in"));
+    $$(".steps > li").forEach((li, i) => li.style.setProperty("--i", i * 1.6));
+    // pictures unroll from the top, then the clipping goes away so shadows and paper corners show
+    const open = $$(".plate > figure, .mosaic > figure, .plate > .spread"); open.forEach((el) => { wait(el, "will-open"); el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "clip-path") el.classList.remove("will-open", "is-in"); }); });
   }
 
   // ---------- the header takes the colour of the sheet under it
@@ -159,6 +163,64 @@
       const snap = async (whole) => { if (busy) return; busy = true; invite(view, false); const [name, from, hold, words] = SHOTS[k++ % 2]; if (say) say.textContent = "Developing."; setTimeout(() => paper("frame"), whole ? 700 : 140); await r.play(name, whole ? 0 : from, hold); if (say) say.textContent = words; busy = false; };
       near(view, r.load); b.addEventListener("click", () => snap(false)); reached(view, () => { if (!k) snap(true).then(() => invite(view, true)); }, 800); if (thrifty || calm.matches) invite(view, true);
     },
+
+    // One view in several versions: each new one is wiped in behind a paper edge
+    swap(stage, view) {
+      const leaves = $$(".leaf", view), row = $(".picks", stage), buttons = $$("button", row), say = $("[data-say]", stage), edge = $(".crease", view), LEAN = 6, W = 0.7; let at = 0, turn = 0;
+      const mark = () => { const b = buttons[at]; row.style.cssText = `--x:${b.offsetLeft}px;--y:${b.offsetTop}px;--w:${b.offsetWidth}px;--h:${b.offsetHeight}px`; };
+      const load = (leaf) => Promise.all($$("img", leaf).map((i) => { if (i.dataset.src) { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; } return i.decode().catch(() => {}); }));
+      const show = async (k) => {
+        if (k === at) return; const id = ++turn, back = k < at, old = leaves[at], leaf = leaves[k]; at = k; press(row, leaf.dataset.leaf); mark(); if (say) say.textContent = leaf.dataset.line;
+        await load(leaf); if (id !== turn) return;
+        leaves.forEach((l) => (l.style.zIndex = l === leaf ? 2 : l === old ? 1 : 0)); leaf.classList.add("is-on");
+        const rest = () => { if (id === turn) leaves.forEach((l) => l.classList.toggle("is-on", l === leaf)); };
+        if (calm.matches) return rest();
+        const from = back ? -LEAN - W : 100 + LEAN + W, to = back ? 100 + LEAN + W : -LEAN - W, time = { duration: 620, easing: "cubic-bezier(0.3,0.85,0.3,1)" };
+        const cut = (x) => (back ? `polygon(-40% 0, ${x + LEAN}% 0, ${x - LEAN}% 100%, -40% 100%)` : `polygon(${x + LEAN}% 0, 140% 0, 140% 100%, ${x - LEAN}% 100%)`), strip = (x) => `polygon(${x + LEAN - W}% 0, ${x + LEAN + W}% 0, ${x - LEAN + W}% 100%, ${x - LEAN - W}% 100%)`;
+        edge.animate([{ clipPath: strip(from), opacity: 1 }, { clipPath: strip(to), opacity: 1 }], time); leaf.animate([{ clipPath: cut(from) }, { clipPath: cut(to) }], time).finished.then(rest, () => {});
+      };
+      buttons.forEach((b, k) => b.addEventListener("click", () => show(k)));
+      row.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (buttons.indexOf(doc.activeElement) + d + buttons.length) % buttons.length; buttons[k].focus({ preventScroll: true }); show(k); });
+      new ResizeObserver(mark).observe(row); mark(); requestAnimationFrame(() => row.classList.add("is-live")); if (!thrifty) near(view, () => leaves.forEach(load), "60% 0px");
+    },
+
+    // Two captures of one view: the fold between them follows the pointer, a finger or the arrow keys
+    compare(stage, view) {
+      const r = $("input", view), set = (v) => stage.style.setProperty("--at", v); r.addEventListener("input", () => { stage.classList.remove("is-easing"); set(r.value); });
+      if (calm.matches || thrifty) return; set(100); let touched = false; r.addEventListener("input", () => (touched = true), { once: true });
+      new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); setTimeout(() => { if (!touched) { stage.classList.add("is-easing"); set(r.defaultValue); } }, 420); } }, { threshold: 0.6 }).observe(view);
+    },
+
+    // One moment, picture by picture
+    scrub(stage, view) {
+      const r = $("input", stage), pics = $$("img", view), set = (k) => { pics.forEach((p, i) => p.classList.toggle("is-on", i === k)); stage.style.setProperty("--at", (k / (pics.length - 1)) * 100); }; let run = 0;
+      r.addEventListener("input", () => { clearInterval(run); set(+r.value); }); set(0);
+      reached(view, () => { let k = 0; run = setInterval(() => { r.value = ++k; set(k); if (k >= pics.length - 1) clearInterval(run); }, 190); }, 500);
+    },
   };
   $$("[data-demo]").forEach((stage) => { const view = $(".view", stage), run = DEMOS[stage.dataset.demo]; if (view && run) run(stage, view); });
+
+  // ---------- short recordings that loop while they are on screen
+  $$("video[data-loop]").forEach((v) => { v.muted = true; if (calm.matches || thrifty || !("IntersectionObserver" in window)) { v.controls = true; return; } new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.35 }).observe(v); });
+
+  // ---------- real captures open full size
+  const pictures = $$("a[data-view]");
+  if (pictures.length && window.HTMLDialogElement) (function () {
+    const box = doc.createElement("dialog"), button = (cls, label) => `<button type="button" class="${cls}" aria-label="${label}"><i></i></button>`; box.className = "viewer"; box.setAttribute("aria-label", "Pictures");
+    box.innerHTML = `<div class="viewer-stage"><img alt=""></div><div class="viewer-bar"><p aria-live="polite"></p><span></span>${button("viewer-prev", "Previous picture")}${button("viewer-next", "Next picture")}${button("viewer-close", "Close")}</div>`; doc.body.append(box);
+    const img = $("img", box), words = $("p", box), count = $("span", box); let set = [], at = 0, id = 0;
+    const fill = (k, dir) => {
+      at = (k + set.length) % set.length; const a = set[at], t = $("img", a), me = ++id, w = +t.getAttribute("width"), h = +t.getAttribute("height"); img.style.setProperty("--ratio", w / h); img.style.maxWidth = Math.min(w, 1920) + "px"; img.style.aspectRatio = `${w} / ${h}`;
+      img.alt = t.alt; img.src = t.currentSrc || t.src; words.textContent = a.dataset.view; count.textContent = `${at + 1} of ${set.length}`; const full = new Image(); full.src = a.href; full.decode().then(() => { if (me === id) img.src = a.href; }, () => {});
+      if (dir && !calm.matches) img.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(0.22,1,0.36,1)" });
+    };
+    const morph = (from, to, run) => { if (calm.matches || !doc.startViewTransition || !from) return run(); from.style.viewTransitionName = "shot"; doc.startViewTransition(() => { from.style.viewTransitionName = ""; run(); if (to) to.style.viewTransitionName = "shot"; }).finished.finally(() => { if (to) to.style.viewTransitionName = ""; }); };
+    const open = (a) => { const home = a.closest(".section") || doc; set = pictures.filter((p) => home.contains(p)); const thumb = $("img", a); morph(thumb, img, () => { fill(set.indexOf(a)); box.showModal(); }); };
+    const close = () => { const a = set[at], thumb = $("img", a), r = thumb.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 40) a.scrollIntoView({ block: "center", behavior: "instant" }); morph(img, thumb, () => { box.close(); a.focus({ preventScroll: true }); }); };
+    pictures.forEach((a) => a.addEventListener("click", (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); open(a); }));
+    $(".viewer-prev", box).addEventListener("click", () => fill(at - 1, -1)); $(".viewer-next", box).addEventListener("click", () => fill(at + 1, 1)); $(".viewer-close", box).addEventListener("click", close);
+    box.addEventListener("cancel", (e) => { e.preventDefault(); close(); }); box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("viewer-stage")) close(); });
+    box.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); fill(at + d, d); } }); box.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+    let x = null; box.addEventListener("pointerdown", (e) => { x = e.pointerType === "mouse" ? null : e.clientX; }); box.addEventListener("pointerup", (e) => { if (x === null) return; const d = e.clientX - x; x = null; if (Math.abs(d) > 44) fill(at + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
+  })();
 })();

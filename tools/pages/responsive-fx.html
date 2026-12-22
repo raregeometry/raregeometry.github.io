@@ -1,20 +1,27 @@
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <h1>Responsive FX</h1>
-      <p class="lead">
-        Game feel for every hit, step and impact. A sword on armour sparks, rings and shakes the camera; a bullet through
-        glass leaves shards and a crack; boots crunch on gravel and go quiet on grass, and the guard down the hall hears
-        them. One system runs it all: a contact lands on a surface, and the surface answers with a sound, an effect, a
-        mark, screen feedback and a noise your AI can hear.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      {{paper}}
+      <h1 class="over">{{wordmark}}</h1>
+      <p class="tagline over">{{tagline}}</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="{{publisher}}" rel="noopener">Rare Geometry on the Asset Store {{external}}</a>
+      </div>
+    </div>
+    {{stage}}
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Game feel for every hit, step and impact. A sword on armour sparks, rings and shakes the camera; a bullet through
+      glass leaves shards and a crack; boots crunch on gravel and go quiet on grass, and the guard down the hall hears
+      them. One system runs it all: a contact lands on a surface, and the surface answers with a sound, an effect, a
+      mark, screen feedback and a noise your AI can hear.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -23,24 +30,16 @@
         <li>No dependencies</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Responsive FX</div>
-      <div class="shot-frame">
-        <img src="{{root}}assets/img/responsive-fx/volley.jpg" width="1200" height="675"
-             alt="One volley hits a wooden dummy, an armoured dummy and a pane of glass: splinters, sparks and shards">
-      </div>
-      <figcaption>One volley, three answers: wood splinters, armour sparks, glass shatters.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">A contact lands. The surface answers.</h2>
     </div>
+    {{rule}}
     <ol class="steps">
       <li>
         <h3>Tag your surfaces</h3>
@@ -58,131 +57,147 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">One hit, four looks</h2>
+      <p>Numbers, bars, flash and sparks change together.</p>
+    </div>
+    {{swap}}
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything that touches anything</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Hit feedback</h3><span class="label">The headline</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        {{shot:duel|A knight striking a suit of armour: a damage number, sparks, a health bar and a guard turning at the noise}}
+        <div class="plate-text">
+          <h3>Hit feedback</h3>
+          <ul>
           <li><strong>The whole hit:</strong> damage numbers, flash, hitstop, shake, knockback, squash, health and boss bars, sparks and the kill moment.</li>
           <li><strong>Four looks</strong> restyle numbers, bars, flash and sparks together; genre presets, a Juice slider and the Recipe Studio timeline (Impact first, Heavy blow, Final blow).</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Footsteps</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{shot:snow|A trail of footprints across fresh snow}}
+        <div class="plate-text">
+          <h3>Footsteps</h3>
+          <ul>
           <li>2D and 3D, any controller, any animation or none</li>
           <li>Footprints that stay; effects per surface</li>
           <li>Weather and footwear change the answer</li>
           <li>Character types: two legs, four legs, hopping, many legs, wheels, slithering and hovering</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Feedback Player</h3><span class="label">Any other moment</span></div>
-        <ul>
-          <li>A list of feedbacks for a pickup, a jump, a button or a blast: 31 kinds, from camera shake and freeze frames to punches, particles and vibration</li>
-          <li>8 ready moments; play a list from code, a UnityEvent or a no-code trigger</li>
-          <li>Save a list once: hits, surfaces and the Response Graph can play it</li>
-        </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Surface impacts</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{scrub:glass-1 glass-2 glass-3 glass-4 glass-5|A sword strikes a pane of glass: it cracks, clouds over and shatters|Drag to strike the glass}}
+        <div class="plate-text">
+          <h3>Surface impacts</h3>
+          <ul>
           <li>Bullets in one line; marks that stay on what they hit</li>
           <li>Physics objects answer their own bumps, slides and rolls</li>
           <li>Breakables crack, cloud and shatter</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>AI hearing</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:shrine|A knight at a shrine with the words LEVEL UP in a golden ring}}
+        <div class="plate-text">
+          <h3>Feedback Player</h3>
+          <ul>
+          <li>A list of feedbacks for a pickup, a jump, a button or a blast: 31 kinds, from camera shake and freeze frames to punches, particles and vibration</li>
+          <li>8 ready moments; play a list from code, a UnityEvent or a no-code trigger</li>
+          <li>Save a list once: hits, surfaces and the Response Graph can play it</li>
+        </ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:heard|A guard turning with an alert mark after hearing steps on a metal grate}}
+        <div class="plate-text">
+          <h3>AI hearing</h3>
+          <ul>
           <li>Listeners hear steps and impacts by loudness and distance</li>
           <li>Sound passes through open doors, not walls</li>
           <li>Trails AI can follow</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>The player's side</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:ring|The Sound Ring around the knight: arcs and icons that show where sounds came from}}
+        <div class="plate-text">
+          <h3>The player's side</h3>
+          <ul>
           <li>The Sound Ring: where sounds came from</li>
           <li>Damage direction, low-health cue, captions, a noise meter</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Impact Lab</h3><span class="label">One window</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{window:lab|Impact Lab: a grid of surfaces against kinds of contact, with the parts of the chosen square below}}
+        <div class="plate-text">
+          <h3>Impact Lab</h3>
+          <ul>
           <li>Every surface against every contact, colour-coded parts</li>
           <li>The Event Trace and the Response Graph for special cases</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Why no feedback?</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{shot:panel|The in-game footsteps panel listing each step, what it played and why}}
+        <div class="plate-text">
+          <h3>Why no feedback?</h3>
+          <ul>
           <li>Every part of every hit and step: played or skipped, and why</li>
           <li>An in-game panel for footsteps (F4)</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Players get their own options</h3><span class="label">You decide</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        {{shot:options|The players' options screen: presets, camera shake, flashes, effects, marks and vibration}}
+        <div class="plate-text">
+          <h3>Players get their own options</h3>
+          <ul>
           <li><strong>A ready options screen:</strong> shake, flashes, numbers, volumes, captions, vibration and presets such as Reduced motion.</li>
           <li><strong>Gated by you:</strong> you choose what players may change. Options never change damage, timing or what AI hears.</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Included demos</p>
       <h2 id="gallery-title">Try it before you add it to your game</h2>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/glass.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A pane of glass cracking and shattering under a sword strike"></div>
-        <figcaption>Glass cracks, clouds over, then shatters</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/snow.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A trail of footprints across fresh snow"></div>
-        <figcaption>Every step leaves a mark</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/heard.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A guard turning with an alert mark after hearing footsteps on a metal grate"></div>
-        <figcaption>Your steps. They hear.</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/impact-lab.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Impact Lab: a grid of surfaces against kinds of contact, each square showing sound, effect, mark and AI hearing in its own colour"></div>
-        <figcaption>Impact Lab: every surface, every contact</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/feedback-player.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A knight walks up to a shrine and the words LEVEL UP rise above him"></div>
-        <figcaption>Feedback Player: a shrine that rewards you, with no code</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/campfire.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A knight steps into a campfire: it flares, he glows red and the word Hot rises"></div>
-        <figcaption>One list: sparks, a light pulse, a flinch and a word</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/responsive-fx/character-types.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Seven lanes across snow: a knight, a horse, a frog, a spider, a tractor, a snake and a wasp, each leaving its own tracks"></div>
-        <figcaption>Character types: two legs, four legs, hopping, many legs, wheels, slither, hover</figcaption>
-      </figure>
+    <div class="mosaic">
+      {{shot:types|Seven lanes across snow, each with its own kind of tracks|Two legs, four legs, hopping, many legs, wheels, slithering, hovering|big}}
+      {{shot:campfire|A knight stepping into a campfire, glowing red, with the word Hot|One list: sparks, light, a flinch and a word}}
+      {{shot:kill|A small slime taking the last hit in front of the Grand Gloop|The boss bar and the last hit}}
+      {{shot:physics|Crates bumping into each other, with arcs for their sounds|Physics objects answer their own bumps}}
+      {{shot:caption|A caption at the bottom of a duel: Hit (metal)|Captions for sounds}}
+      {{shot:hurt|A red arc and red edges showing where a hit came from|Where the hit came from}}
+      {{shot:three|A wooden dummy, a suit of armour and a pane of glass in a row|Wood, armour and glass}}
+      {{shot:hits-2d|A 2D hit with its number and flash|The same in 2D}}
+      {{window:studio|The Recipe Studio timeline of a heavy blow|The Recipe Studio|big}}
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to be dependable</h2>
       <table class="spec-table">
         <tbody>
@@ -197,7 +212,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>Responsive FX shows and sounds contacts; it doesn't decide them. No weapons, AI behaviour or stats (a basic Health component is included).</li>
@@ -212,9 +226,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      {{poster}}
       <div>
         <h2>Questions about Responsive FX?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>

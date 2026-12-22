@@ -37,26 +37,33 @@
     </nav>
   </div>
 </header>
-<div>
+<div data-fold-stage>
 <main id="main">
-<!-- HERO -->
-<section class="product-hero blueprint c-shipready">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill pill-live">On the Asset Store</span>
-        <span class="pill">v1.0.0</span>
-      </div>
-      <div class="product-title"><img class="picon" src="../assets/img/shipready/icon.png" width="72" height="72" alt=""><h1>Shipready</h1></div>
-      <p class="lead">
-        Menus, settings, saves, tutorials and playtest tools for Unity, in one connected package. From first launch to
-        final save: the title screen, the settings players expect, saving that survives crashes, a first-time tour, and
-        bug reports with the steps attached.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="sail" data-side="left" data-accent="#69BAEE" data-page="#17466A" data-to=".stage"></div>
+      <h1 class="over"><img class="wordmark" src="../assets/brand/shipready.svg" width="1612" height="354" alt="Shipready"></h1>
+      <p class="tagline over">From first launch to final save.</p>
+      <div class="btn-row over">
         <a class="btn" href="https://assetstore.unity.com/packages/templates/systems/shipready-menus-settings-saves-and-playtest-tools-428550" rel="noopener">Get it on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
         <a class="btn btn-ghost" href="demo/index.html">Try the demo in your browser</a>
         <a class="btn btn-ghost" href="docs/index.html">Read the documentation</a>
+      </div>
+    </div>
+    <figure class="stage over" data-demo="menu"><div class="view" role="group" aria-label="A game menu made with Shipready" data-pages="../assets/ui/shipready/"><img src="../assets/ui/shipready/menu-1.webp" srcset="../assets/ui/shipready/menu-1-800.webp 800w, ../assets/ui/shipready/menu-1.webp 1600w" sizes="(max-width: 900px) 100vw, 64vw" width="1600" height="900" alt="The main menu of Lighthouse Bay, the demo game: Continue, New Game, Load Game, Settings and Credits over a lighthouse island" loading="lazy" decoding="async"></div><figcaption class="stage-bar"><p data-say aria-live="polite">The main menu. Pick anything.</p></figcaption></figure>
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Menus, settings, saves, tutorials and playtest tools for Unity, in one connected package. From first launch to
+      final save: the title screen, the settings players expect, saving that survives crashes, a first-time tour, and
+      bug reports with the steps attached.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill pill-live">On the Asset Store</span>
+        <span class="pill">v1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0.85f1+</li>
@@ -65,24 +72,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Shipready &gt; Launch Desk</div>
-      <div class="shot-frame">
-        <img src="../assets/img/shipready/hero-main-menu.jpg" width="1200" height="675"
-             alt="The Lighthouse Bay main menu made with Shipready: Continue, New Game, Load Game, Settings, Credits and Quit, with a lighthouse behind">
-      </div>
-      <figcaption>The Lighthouse Bay showcase. <a href="demo/index.html">Play it in your browser</a>.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">Connect the game you already built</h2>
     </div>
+    <div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="#69BAEE" data-page="#F3F0E8" data-from=".product-hero .view"></div>
     <ol class="steps">
       <li>
         <h3>Open the Launch Desk</h3>
@@ -100,110 +99,138 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Six styles, the same three saves</h2>
+      <p>Pick a save menu, or set your own colours, words and layout.</p>
+    </div>
+    <figure class="swap" data-demo="swap"><div class="picks" role="group" aria-label="Save menu style"><button type="button" value="style-dark" aria-pressed="true">Dark</button><button type="button" value="style-light" aria-pressed="false">Light</button><button type="button" value="style-fantasy" aria-pressed="false">Fantasy</button><button type="button" value="style-sci-fi" aria-pressed="false">Sci-fi</button><button type="button" value="style-cozy" aria-pressed="false">Cozy</button><button type="button" value="style-minimal" aria-pressed="false">Minimal</button></div><div class="view"><div class="leaf is-on" data-leaf="style-dark" data-line="Dark, the one to start from."><img src="../assets/shot/shipready/style-dark-960.webp" srcset="../assets/shot/shipready/style-dark-960.webp 960w, ../assets/shot/shipready/style-dark.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The Load Game menu in the Dark style: three saves, each with a picture, a place and the play time" loading="lazy" decoding="async"></div><div class="leaf" data-leaf="style-light" data-line="Light."><img data-src="../assets/shot/shipready/style-light-960.webp" data-srcset="../assets/shot/shipready/style-light-960.webp 960w, ../assets/shot/shipready/style-light.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same Load Game menu in the Light style"></div><div class="leaf" data-leaf="style-fantasy" data-line="Fantasy, on parchment."><img data-src="../assets/shot/shipready/style-fantasy-960.webp" data-srcset="../assets/shot/shipready/style-fantasy-960.webp 960w, ../assets/shot/shipready/style-fantasy.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same Load Game menu in the Fantasy style, on parchment"></div><div class="leaf" data-leaf="style-sci-fi" data-line="Sci-fi."><img data-src="../assets/shot/shipready/style-sci-fi-960.webp" data-srcset="../assets/shot/shipready/style-sci-fi-960.webp 960w, ../assets/shot/shipready/style-sci-fi.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same Load Game menu in the Sci-fi style, dark with cyan lines"></div><div class="leaf" data-leaf="style-cozy" data-line="Cozy, in soft pastels."><img data-src="../assets/shot/shipready/style-cozy-960.webp" data-srcset="../assets/shot/shipready/style-cozy-960.webp 960w, ../assets/shot/shipready/style-cozy.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same Load Game menu in the Cozy style, in soft pastels"></div><div class="leaf" data-leaf="style-minimal" data-line="Minimal."><img data-src="../assets/shot/shipready/style-minimal-960.webp" data-srcset="../assets/shot/shipready/style-minimal-960.webp 960w, ../assets/shot/shipready/style-minimal.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same Load Game menu in the Minimal style, black with thin lines"></div><i class="crease" aria-hidden="true"></i></div><figcaption data-say aria-live="polite">Dark, the one to start from.</figcaption></figure>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything players touch before, between and after playing</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Save. Quit. Continue.</h3><span class="label">Saves</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/shipready/restored-960.webp" srcset="../assets/shot/shipready/restored-960.webp 960w, ../assets/shot/shipready/restored.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="A row of houses by a lighthouse. After loading, two of the street lamps are lit again" loading="lazy" decoding="async"><img class="before" src="../assets/shot/shipready/restarted-960.webp" srcset="../assets/shot/shipready/restarted-960.webp 960w, ../assets/shot/shipready/restarted.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">After a restart</span><span class="tag tag-b" aria-hidden="true">After loading</span><input type="range" min="0" max="100" value="50" aria-label="After a restart or After loading: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Save. Quit. Continue.</h3>
+          <ul>
           <li><strong>Slots, autosaves and quicksaves that survive crashes,</strong> with a picture, place, chapter and play time on every card.</li>
           <li><strong>Objects remember their state with one component;</strong> the world loads back exactly as the player left it.</li>
           <li>Six save menu styles, or your own colours, words and layout. Backups and automatic recovery from damaged saves.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Player settings</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/shipready/controls.webp" data-view="The Controls tab of the settings menu, with sensitivity, vibration and key bindings for keyboard, mouse and controller"><img src="../assets/shot/shipready/controls-960.webp" srcset="../assets/shot/shipready/controls-960.webp 960w, ../assets/shot/shipready/controls.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The Controls tab of the settings menu, with sensitivity, vibration and key bindings for keyboard, mouse and controller" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Player settings</h3>
+          <ul>
           <li>92 ready-made settings: display, graphics, audio, controls and accessibility</li>
           <li>Key and button rebinding for keyboard, mouse and gamepad</li>
           <li>Display changes that undo themselves unless kept</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Accessible</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/shipready/access.webp" data-view="The Accessibility tab: presets, menu and text size, high contrast, reduced motion and focus outline"><img src="../assets/shot/shipready/access-960.webp" srcset="../assets/shot/shipready/access-960.webp 960w, ../assets/shot/shipready/access.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The Accessibility tab: presets, menu and text size, high contrast, reduced motion and focus outline" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Accessible</h3>
+          <ul>
           <li>Five accessibility presets</li>
           <li>Text and menu size, high contrast, reduced motion</li>
           <li>Subtitles with speaker names and sound captions</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>One look, every screen</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/shipready/parchment-960.webp" srcset="../assets/shot/shipready/parchment-960.webp 960w, ../assets/shot/shipready/parchment.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="The same settings menu in two Game Looks" loading="lazy" decoding="async"><img class="before" src="../assets/shot/shipready/midnight-960.webp" srcset="../assets/shot/shipready/midnight-960.webp 960w, ../assets/shot/shipready/midnight.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">Midnight</span><span class="tag tag-b" aria-hidden="true">Parchment</span><input type="range" min="0" max="100" value="50" aria-label="Midnight or Parchment: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>One look, every screen</h3>
+          <ul>
           <li>Six Game Look presets, or your own colours and fonts</li>
           <li>Menus, settings, saves, tours and reports all follow it</li>
           <li>Readable by design: every text colour is checked</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>A complete front end</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/shipready/pause.webp" data-view="The pause menu over the game: Resume, Save Game, Settings, Main Menu and Quit"><img src="../assets/shot/shipready/pause-960.webp" srcset="../assets/shot/shipready/pause-960.webp 960w, ../assets/shot/shipready/pause.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The pause menu over the game: Resume, Save Game, Settings, Main Menu and Quit" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>A complete front end</h3>
+          <ul>
           <li>Title, main menu, pause, confirmation, loading and credits screens</li>
           <li>Mouse, keyboard and gamepad everywhere</li>
           <li>Continue loads the latest save</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Help players find their way</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/shipready/tour.webp" data-view="A coach mark pointing at the New Game button of the main menu"><img src="../assets/shot/shipready/tour-960.webp" srcset="../assets/shot/shipready/tour-960.webp 960w, ../assets/shot/shipready/tour.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A coach mark pointing at the New Game button of the main menu" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Help players find their way</h3>
+          <ul>
           <li>Coach marks, hints and step-by-step tours</li>
           <li>They point at the real button and finish when the player does the thing</li>
           <li>Skip and Next built in</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Playtest with context</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/shipready/report.webp" data-view="The in-game bug report: what happened, the steps before it, a category and a screenshot"><img src="../assets/shot/shipready/report-960.webp" srcset="../assets/shot/shipready/report-960.webp 960w, ../assets/shot/shipready/report.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The in-game bug report: what happened, the steps before it, a category and a screenshot" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Playtest with context</h3>
+          <ul>
           <li>Testers press one key: their words, a screenshot and their recent steps in one report</li>
           <li>A Report Inbox in the editor and a debug overlay with your own buttons</li>
           <li>Reports to Discord, Slack or your server</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Catch problems before players do</h3><span class="label">Readiness</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        <figure class="shot"><div class="desk desk-1"><a href="../assets/shot/shipready/readiness.webp" data-view="Readiness results in the Launch Desk: one blocker, two warnings and twenty checks passed, each with its fix"><img src="../assets/shot/shipready/readiness.webp" width="1100" height="886" alt="Readiness results in the Launch Desk: one blocker, two warnings and twenty checks passed, each with its fix" loading="lazy" decoding="async"></a></div></figure>
+        <div class="plate-text">
+          <h3>Catch problems before players do</h3>
+          <ul>
           <li><strong>One click checks</strong> your build list, names, input and every part of Shipready, and says what to fix first.</li>
           <li><strong>Fixes in one click:</strong> remove a missing scene or open the right setting straight from the result.</li>
           <li><strong>Player Options:</strong> one asset decides which settings, saves and tester tools each build allows.</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Gallery</p>
       <h2 id="gallery-title">Real screens from the package</h2>
       <p>Every picture is a real capture of Shipready, from the Lighthouse Bay showcase and the editor.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/04-save-quit-continue.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The Load Game menu with three saved slots, each with a picture, place, chapter and play time"></div><figcaption>A ready save menu with a picture on every slot</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/05-come-back-where-you-left-off.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three steps: saved with four lamps lit, loaded from slot 2, restored with four of six lamps lit"></div><figcaption>The world loads back the way the player saved it</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/06-player-settings-ready.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The settings menu on the Audio tab"></div><figcaption>92 ready-made settings</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/07-one-look-every-screen.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The same settings menu in the Midnight and Parchment looks"></div><figcaption>One Game Look across every screen</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/09-accessible-to-every-player.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The Accessibility tab with presets, menu and text size, high contrast and reduced motion"></div><figcaption>Accessibility presets and options</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/12-six-save-menu-styles.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Six Load Game menus: Dark, Light, Fantasy, Sci-fi, Cozy and Minimal"></div><figcaption>Six save menu styles</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/03-connect-the-game-you-built.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The Launch Desk connecting a game, every step ticked"></div><figcaption>The Launch Desk connects your game</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/08-catch-problems-early.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Readiness results in the Launch Desk, blockers first"></div><figcaption>Readiness says what to fix first</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/15-help-players-find-their-way.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A coach mark pointing at the New Game button"></div><figcaption>Tours that point at the real button</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/18-bug-reports-with-steps.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The in-game bug report form and the Report Inbox in the editor"></div><figcaption>Bug reports with the steps attached</figcaption></figure>
+    <div class="mosaic">
+      <figure class="shot big"><a href="../assets/shot/shipready/title.webp" data-view="The title screen"><img src="../assets/shot/shipready/title-960.webp" srcset="../assets/shot/shipready/title-960.webp 960w, ../assets/shot/shipready/title.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="The title screen of Lighthouse Bay, the showcase game" loading="lazy" decoding="async"></a><figcaption>The title screen</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/shipready/captions.webp" data-view="Subtitles with speaker names"><img src="../assets/shot/shipready/captions-960.webp" srcset="../assets/shot/shipready/captions-960.webp 960w, ../assets/shot/shipready/captions.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A subtitle with the speaker&#x27;s name in colour" loading="lazy" decoding="async"></a><figcaption>Subtitles with speaker names</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/shipready/debug.webp" data-view="The debug overlay, with your own buttons"><img src="../assets/shot/shipready/debug-960.webp" srcset="../assets/shot/shipready/debug-960.webp 960w, ../assets/shot/shipready/debug.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The debug overlay with buttons that light every lamp or start the harbour over" loading="lazy" decoding="async"></a><figcaption>The debug overlay, with your own buttons</figcaption></figure>
+      <figure class="shot"><div class="desk desk-1"><a href="../assets/shot/shipready/desk.webp" data-view="The Launch Desk connects your game"><img src="../assets/shot/shipready/desk.webp" width="1100" height="886" alt="The Launch Desk after connecting a game, every step ticked" loading="lazy" decoding="async"></a></div><figcaption>The Launch Desk connects your game</figcaption></figure>
+      <figure class="shot"><div class="desk desk-1"><a href="../assets/shot/shipready/look.webp" data-view="One Game Look for every screen"><img src="../assets/shot/shipready/look.webp" width="1100" height="886" alt="The Look tab: one preview, six presets and every colour" loading="lazy" decoding="async"></a></div><figcaption>One Game Look for every screen</figcaption></figure>
+      <figure class="shot"><div class="desk desk-1"><a href="../assets/shot/shipready/options.webp" data-view="What each build allows, in one asset"><img src="../assets/shot/shipready/options.webp" width="1100" height="886" alt="Player Options: every setting and who may change it" loading="lazy" decoding="async"></a></div><figcaption>What each build allows, in one asset</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to be dependable</h2>
       <table class="spec-table">
         <tbody>
@@ -219,7 +246,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>Screen readers are not supported: Unity UI has no screen reader support.</li>
@@ -235,9 +261,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      <img class="cta-art" src="../assets/art/shipready-1024.webp" srcset="../assets/art/shipready-640.webp 640w, ../assets/art/shipready-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <div>
         <h2>Get Shipready</h2>
         <p>On the Unity Asset Store now. Questions first? Ask on the Rare Geometry Discord.</p>
@@ -250,70 +277,49 @@
   </div>
 </section>
 
-<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with Shipready</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="../shipready/docs/support.html"><span class="label">Docs</span><h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>
-      <a class="tile" href="https://discord.gg/AmpBDxRAKu" rel="noopener"><span class="label">Community</span><h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>
-      <a class="tile" href="https://github.com/raregeometry/Support/issues" rel="noopener"><span class="label">Bugs</span><h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>
-      <a class="tile" href="mailto:raregeometrysupport@gmail.com?subject=Shipready%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>raregeometrysupport@gmail.com</p></a>
-    </div>
+    <ul class="doors"><li><a href="../shipready/docs/support.html"><strong>Help and troubleshooting</strong><span>Common problems and their fixes, and what to include when you ask.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://discord.gg/AmpBDxRAKu" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://github.com/raregeometry/Support/issues" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="mailto:raregeometrysupport@gmail.com?subject=Shipready%20support"><strong>Email</strong><span>raregeometrysupport@gmail.com</span><i class="go" aria-hidden="true"></i></a></li></ul>
   </div>
 </section>
 
-<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-5"><article class="pcard p-snapbuild">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/snapbuild-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/snapbuild/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../snapbuild/index.html">Snapbuild</a></h3>
-          <p>World building from your own prefabs</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-bearing">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/bearing-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/bearing/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../bearing/index.html">Bearing</a></h3>
-          <p>Minimap, compass, waypoints and world map</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-interactra">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/interactra-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/interactra/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../interactra/index.html">Interactra</a></h3>
-          <p>Interaction and runtime building</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-responsive-fx">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/responsive-fx-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/responsive-fx/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../responsive-fx/index.html">Responsive FX</a></h3>
-          <p>Hit feedback, footsteps and surface impacts</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-photoworthy">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/photoworthy-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/photoworthy/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../photoworthy/index.html">Photoworthy</a></h3>
-          <p>Photo mode, photography gameplay and photo quests</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article></div>
+    <ol class="fan" aria-label="More products">
+      <li class="p-snapbuild"><a href="../snapbuild/index.html" aria-label="Snapbuild: World building from your own prefabs">
+        <img class="art" src="../assets/art/snapbuild-1024.webp" srcset="../assets/art/snapbuild-640.webp 640w, ../assets/art/snapbuild-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt="">
+        <span class="face"><img class="" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt=""><span>World building from your own prefabs<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-bearing"><a href="../bearing/index.html" aria-label="Bearing: Minimap, compass, waypoints and world map">
+        <img class="art" src="../assets/art/bearing-1024.webp" srcset="../assets/art/bearing-640.webp 640w, ../assets/art/bearing-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/bearing.svg" width="946" height="253" alt="">
+        <span class="face"><img class="" src="../assets/brand/bearing.svg" width="946" height="253" alt=""><span>Minimap, compass, waypoints and world map<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-interactra"><a href="../interactra/index.html" aria-label="Interactra: Interaction and runtime building">
+        <img class="art" src="../assets/art/interactra-1024.webp" srcset="../assets/art/interactra-640.webp 640w, ../assets/art/interactra-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/interactra.svg" width="1120" height="164" alt="">
+        <span class="face"><img class="" src="../assets/brand/interactra.svg" width="1120" height="164" alt=""><span>Interaction and runtime building<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-responsive-fx"><a href="../responsive-fx/index.html" aria-label="Responsive FX: Hit feedback, footsteps and surface impacts">
+        <img class="art" src="../assets/art/responsive-fx-1024.webp" srcset="../assets/art/responsive-fx-640.webp 640w, ../assets/art/responsive-fx-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt="">
+        <span class="face"><img class="" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt=""><span>Hit feedback, footsteps and surface impacts<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-photoworthy"><a href="../photoworthy/index.html" aria-label="Photoworthy: Photo mode, photography gameplay and photo quests">
+        <img class="art" src="../assets/art/photoworthy-1024.webp" srcset="../assets/art/photoworthy-640.webp 640w, ../assets/art/photoworthy-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt="">
+        <span class="face"><img class="" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt=""><span>Photo mode, photography gameplay and photo quests<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+    </ol>
   </div>
 </section>
 
@@ -362,6 +368,7 @@
   </div>
 </footer>
 </div>
+<script src="../assets/fold.js" defer></script>
 <script src="../assets/site.js" defer></script>
 
 </body>

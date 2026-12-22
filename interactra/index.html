@@ -37,23 +37,30 @@
     </nav>
   </div>
 </header>
-<div>
+<div data-fold-stage>
 <main id="main">
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <div class="product-title"><img class="picon" src="../assets/img/interactra/icon.png" width="72" height="72" alt=""><h1>Interactra</h1></div>
-      <p class="lead">
-        Make anything interactive, then let players build. Doors, drawers, switches, keys, keypads and elevators from
-        your own prefabs; runtime building with ghosts, blueprints and wiring; one save for all of it.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="lever" data-side="left" data-accent="#FF9B54" data-page="#9A5226" data-to=".stage"></div>
+      <h1 class="over"><img class="wordmark" src="../assets/brand/interactra.svg" width="1120" height="164" alt="Interactra"></h1>
+      <p class="tagline over">Build worlds you can use.</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="https://assetstore.unity.com/publishers/160196" rel="noopener">Rare Geometry on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+      </div>
+    </div>
+    <figure class="stage over" data-demo="lever"><div class="view"><video data-clip="int-on" data-src="../assets/clip/int-on.mp4" poster="../assets/clip/int-on.webp" width="1600" height="900" muted playsinline preload="none"></video><video data-clip="int-off" data-src="../assets/clip/int-off.mp4" poster="../assets/clip/int-off.webp" width="1600" height="900" muted playsinline preload="none" style="z-index:0"></video><button class="spot" type="button" aria-label="Pull the lever" style="left:46.4375%;top:44.4444%;width:8.125%;height:16.6667%"><i></i></button></div><figcaption class="stage-bar"><p data-say aria-live="polite">Pull the lever. It is wired to the lamp and the door.</p></figcaption></figure>
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Make anything interactive, then let players build. Doors, drawers, switches, keys, keypads and elevators from
+      your own prefabs; runtime building with ghosts, blueprints and wiring; one save for all of it.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -62,24 +69,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Interactra</div>
-      <div class="shot-frame">
-        <img src="../assets/img/interactra/01-hero.jpg" width="1200" height="675"
-             alt="A powered sliding door standing open, its motor light green, wired to a lever and a lit wall lamp on a cottage porch">
-      </div>
-      <figcaption>The puzzle house demo: a lever wired to a powered door and a lamp. Real captures of the demo.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">Place it. Connect it. Use it.</h2>
     </div>
+    <div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="#FF9B54" data-page="#F3F0E8" data-from=".product-hero .view"></div>
     <ol class="steps">
       <li><h3>Make it interactive</h3><p>The Setup Wizard turns your own prefab into a door, drawer, switch or pickup in a few steps, with the prompt already working.</p></li>
       <li><h3>Let players build</h3><p>Players place pieces on sockets and a grid, with a ghost that says why a spot is refused, blueprints to finish and debris when they knock something down.</p></li>
@@ -88,141 +87,117 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Save it. Clear it. Load it back.</h2>
+      <p>One save holds the objects and everything players built around them.</p>
+    </div>
+    <figure class="swap" data-demo="swap"><div class="picks" role="group" aria-label="Moment"><button type="button" value="saved" aria-pressed="true">Before saving</button><button type="button" value="cleared" aria-pressed="false">Cleared</button><button type="button" value="loaded" aria-pressed="false">After loading</button></div><div class="view"><div class="leaf is-on" data-leaf="saved" data-line="Built by a player: walls, a powered door, its lever and a lamp."><img src="../assets/shot/interactra/saved-960.webp" srcset="../assets/shot/interactra/saved-960.webp 960w, ../assets/shot/interactra/saved.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A house with a powered door, a lever, a lamp and furniture, before saving" loading="lazy" decoding="async"></div><div class="leaf" data-leaf="cleared" data-line="The same place, with everything that was built taken away."><img data-src="../assets/shot/interactra/cleared-960.webp" data-srcset="../assets/shot/interactra/cleared-960.webp 960w, ../assets/shot/interactra/cleared.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same place with everything that was built gone"></div><div class="leaf" data-leaf="loaded" data-line="One load, and it is all back."><img data-src="../assets/shot/interactra/loaded-960.webp" data-srcset="../assets/shot/interactra/loaded-960.webp 960w, ../assets/shot/interactra/loaded.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same house again after loading"></div><i class="crease" aria-hidden="true"></i></div><figcaption data-say aria-live="polite">Built by a player: walls, a powered door, its lever and a lamp.</figcaption></figure>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything in the box</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card">
-        <div class="tab-name"><h3>Your own prefabs</h3><span class="label">Setup Wizard</span></div>
-        <p>Pick a prefab, pick what it does, and it works: doors, drawers, lids, switches, pickups, seats, ladders and more, with no code.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Doors that do more</h3></div>
-        <p>Hinged, sliding, roll-up and physics doors; tap to open, hold to lock; keys, keypads, combination dials and powered doors that open from a lever.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Runtime building</h3><span class="label">Ghosts and sockets</span></div>
-        <p>Place, move, paint, upgrade and copy pieces. Snap to sockets or a grid, reach into the ground on slopes, and see the reason when a spot is refused.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Blueprints and build feel</h3></div>
-        <p>Place a blueprint and hold Build to finish it. Pieces grow, rise, drop or assemble into place, and break into debris when removed.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Power and wiring</h3></div>
-        <p>Levers, buttons and pressure plates power doors, lamps and gates. Players wire them in play; wires run along walls, hang loose or hide.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Hands-on objects</h3></div>
-        <p>Carry and throw with a landing arc, valves to turn or drag, crates that break apart, elevators with sliding doors and call buttons that light up, notes, signs and inspectable items.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Make it yours</h3><span class="label">Four looks</span></div>
-        <p>Clean, Industrial, Fantasy and Sci-Fi looks for every prompt and screen, or your own colours, fonts and sounds.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Players have options</h3></div>
-        <p>Prompt size, press instead of hold, captions, reduced motion and wire visibility, chosen by your players within the rules you set.</p>
-      </div>
-
-      <div class="tab-card">
-        <div class="tab-name"><h3>Easy to own</h3><span class="label">Workbench, saving, multiplayer</span></div>
-        <p>One Workbench window to set up, inspect and test; a debugger that says why something can't be used; save and load; optional multiplayer with Netcode for GameObjects.</p>
-      </div>
-
+    <div class="plates">
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/interactra/prefab.webp" data-view="A cabinet made interactive in the editor: its drawer and door are outlined and labelled beside the setup window"><img src="../assets/shot/interactra/prefab-960.webp" srcset="../assets/shot/interactra/prefab-960.webp 960w, ../assets/shot/interactra/prefab.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A cabinet made interactive in the editor: its drawer and door are outlined and labelled beside the setup window" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Your own prefabs</h3>
+          <p>Pick a prefab, pick what it does, and it works: doors, drawers, lids, switches, pickups, seats, ladders and more, with no code.</p>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/interactra/locked.webp" data-view="A locked door with two actions on its prompt: Unlock and Open, or hold to unlock"><img src="../assets/shot/interactra/locked-960.webp" srcset="../assets/shot/interactra/locked-960.webp 960w, ../assets/shot/interactra/locked.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A locked door with two actions on its prompt: Unlock and Open, or hold to unlock" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Doors that do more</h3>
+          <p>Hinged, sliding, roll-up and physics doors; tap to open, hold to lock; keys, keypads, combination dials and powered doors that open from a lever.</p>
+        </div>
+      </article>
+      <article class="plate plate-wide">
+        <figure class="shot"><a href="../assets/shot/interactra/building.webp" data-view="A wall&#x27;s green ghost snapping into the gap in a house, with the build bar and its pieces below"><img src="../assets/shot/interactra/building-960.webp" srcset="../assets/shot/interactra/building-960.webp 960w, ../assets/shot/interactra/building.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A wall&#x27;s green ghost snapping into the gap in a house, with the build bar and its pieces below" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Runtime building</h3>
+          <p>Place, move, paint, upgrade and copy pieces. Snap to sockets or a grid, reach into the ground on slopes, and see the reason when a spot is refused.</p>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/interactra/blueprint.webp" data-view="A blueprint wall filling in while Build is held"><img src="../assets/shot/interactra/blueprint-960.webp" srcset="../assets/shot/interactra/blueprint-960.webp 960w, ../assets/shot/interactra/blueprint.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A blueprint wall filling in while Build is held" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Blueprints and build feel</h3>
+          <p>Place a blueprint and hold Build to finish it. Pieces grow, rise, drop or assemble into place, and break into debris when removed.</p>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/interactra/wires-loose-960.webp" srcset="../assets/shot/interactra/wires-loose-960.webp 960w, ../assets/shot/interactra/wires-loose.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="Wires from a lever to a lamp and a door motor, run along the wall or left hanging" loading="lazy" decoding="async"><img class="before" src="../assets/shot/interactra/wires-tidy-960.webp" srcset="../assets/shot/interactra/wires-tidy-960.webp 960w, ../assets/shot/interactra/wires-tidy.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">Tidy</span><span class="tag tag-b" aria-hidden="true">Loose</span><input type="range" min="0" max="100" value="50" aria-label="Tidy or Loose: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Power and wiring</h3>
+          <p>Levers, buttons and pressure plates power doors, lamps and gates. Players wire them in play; wires run along walls, hang loose or hide.</p>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/interactra/throw.webp" data-view="A crate about to be thrown, with an arc that shows where it lands"><img src="../assets/shot/interactra/throw-960.webp" srcset="../assets/shot/interactra/throw-960.webp 960w, ../assets/shot/interactra/throw.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A crate about to be thrown, with an arc that shows where it lands" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Hands-on objects</h3>
+          <p>Carry and throw with a landing arc, valves to turn or drag, crates that break apart, elevators with sliding doors and call buttons that light up, notes, signs and inspectable items.</p>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/interactra/scifi.webp" data-view="The Sci-Fi look on the building screen, with its cyan grid and build bar"><img src="../assets/shot/interactra/scifi-960.webp" srcset="../assets/shot/interactra/scifi-960.webp 960w, ../assets/shot/interactra/scifi.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The Sci-Fi look on the building screen, with its cyan grid and build bar" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Make it yours</h3>
+          <p>Clean, Industrial, Fantasy and Sci-Fi looks for every prompt and screen, or your own colours, fonts and sounds.</p>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/interactra/options.webp" data-view="The player options: prompt size, press instead of hold, captions, reduced motion, rumble and wires"><img src="../assets/shot/interactra/options-960.webp" srcset="../assets/shot/interactra/options-960.webp 960w, ../assets/shot/interactra/options.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The player options: prompt size, press instead of hold, captions, reduced motion, rumble and wires" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Players have options</h3>
+          <p>Prompt size, press instead of hold, captions, reduced motion and wire visibility, chosen by your players within the rules you set.</p>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        <figure class="shot"><div class="desk desk-2"><a href="../assets/shot/interactra/w-start.webp" data-view="The Workbench window on its Start tab"><img src="../assets/shot/interactra/w-start.webp" width="420" height="760" alt="The Workbench window on its Start tab" loading="lazy" decoding="async"></a><a href="../assets/shot/interactra/w-test.webp" data-view="The Workbench window on its Test tab"><img src="../assets/shot/interactra/w-test.webp" width="420" height="760" alt="The Workbench window on its Test tab" loading="lazy" decoding="async"></a></div></figure>
+        <div class="plate-text">
+          <h3>Easy to own</h3>
+          <p class="plate-note">Workbench, saving, multiplayer</p>
+          <p>One Workbench window to set up, inspect and test; a debugger that says why something can't be used; save and load; optional multiplayer with Netcode for GameObjects.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">From the demo scenes</p>
       <h2 id="gallery-title">See it working</h2>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/02-build.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The wall's ghost snapping into the gap in the cottage's front"></div>
-        <figcaption>Repair the house: the wall's ghost snaps into place.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/03-wire.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Wiring a lever to the powered door"></div>
-        <figcaption>Wire a lever to the powered door.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/04-blueprint.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A blueprint wall filling in as Build is held"></div>
-        <figcaption>Blueprints fill in as you hold Build.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/05-debris.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A removed wall breaking into slabs"></div>
-        <figcaption>Removed pieces break into debris.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/06-refused.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A foundation refused on the path, with its reason"></div>
-        <figcaption>Every refused spot says why.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/07-menu.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The build menu with its categories and costs"></div>
-        <figcaption>A complete build menu, ready to play.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/08-locked.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The locked door's prompt: Unlock and Open, Hold to Unlock"></div>
-        <figcaption>Locks and keys, with actions on the prompt.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/13-door-room.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A physics door swinging open onto a furnished room"></div>
-        <figcaption>Physics, tween, locked and hold doors.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/14-valve.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A red valve wheel with its Turn Valve prompt"></div>
-        <figcaption>Valves, elevators, ladders and more.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/12-wires-loose.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Loose wires hanging between the lever, lamp and door motor"></div>
-        <figcaption>Wires tidy along the wall, loose or hidden.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/10-look-scifi.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Sci-Fi look on the building screen"></div>
-        <figcaption>Four looks for every screen.</figcaption>
-      </figure>
-
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/interactra/09-options.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The player options screen with changed values marked"></div>
-        <figcaption>Options your players choose.</figcaption>
-      </figure>
-
+    <div class="mosaic">
+      <figure class="shot big"><a href="../assets/shot/interactra/menu.webp" data-view="A complete build menu"><img src="../assets/shot/interactra/menu-960.webp" srcset="../assets/shot/interactra/menu-960.webp 960w, ../assets/shot/interactra/menu.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="The build menu with its categories, pieces and costs" loading="lazy" decoding="async"></a><figcaption>A complete build menu</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/refused.webp" data-view="Every refused spot says why"><img src="../assets/shot/interactra/refused-960.webp" srcset="../assets/shot/interactra/refused-960.webp 960w, ../assets/shot/interactra/refused.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A foundation refused on the path, with its reason" loading="lazy" decoding="async"></a><figcaption>Every refused spot says why</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/debris.webp" data-view="Removed pieces break into debris"><img src="../assets/shot/interactra/debris-960.webp" srcset="../assets/shot/interactra/debris-960.webp 960w, ../assets/shot/interactra/debris.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A removed wall breaking into slabs" loading="lazy" decoding="async"></a><figcaption>Removed pieces break into debris</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/elevator.webp" data-view="Elevators"><img src="../assets/shot/interactra/elevator-960.webp" srcset="../assets/shot/interactra/elevator-960.webp 960w, ../assets/shot/interactra/elevator.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="An elevator with its doors open and its call button lit" loading="lazy" decoding="async"></a><figcaption>Elevators</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/valve.webp" data-view="Valves to turn or drag"><img src="../assets/shot/interactra/valve-960.webp" srcset="../assets/shot/interactra/valve-960.webp 960w, ../assets/shot/interactra/valve.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A red valve wheel with its prompt" loading="lazy" decoding="async"></a><figcaption>Valves to turn or drag</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/crate.webp" data-view="Crates that break"><img src="../assets/shot/interactra/crate-960.webp" srcset="../assets/shot/interactra/crate-960.webp 960w, ../assets/shot/interactra/crate.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A crate breaking apart" loading="lazy" decoding="async"></a><figcaption>Crates that break</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/keypad.webp" data-view="Keypads"><img src="../assets/shot/interactra/keypad-960.webp" srcset="../assets/shot/interactra/keypad-960.webp 960w, ../assets/shot/interactra/keypad.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A keypad with a code half entered" loading="lazy" decoding="async"></a><figcaption>Keypads</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/interactra/dial.webp" data-view="Combination dials"><img src="../assets/shot/interactra/dial-960.webp" srcset="../assets/shot/interactra/dial-960.webp 960w, ../assets/shot/interactra/dial.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A combination dial on a lock" loading="lazy" decoding="async"></a><figcaption>Combination dials</figcaption></figure>
+      <figure class="shot big"><a href="../assets/shot/interactra/house.webp" data-view="The house players repair"><img src="../assets/shot/interactra/house-960.webp" srcset="../assets/shot/interactra/house-960.webp 960w, ../assets/shot/interactra/house.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="The house and its porch in a meadow, with a wall to repair" loading="lazy" decoding="async"></a><figcaption>The house players repair</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
-  <div class="wrap">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
+  <div class="wrap spec-split">
+    <h2 id="specs-title">Built for real projects</h2>
     <div class="notes">
-      <p class="label">Technical details</p>
-      <h2 id="specs-title">Built for real projects</h2>
       <table class="spec-table">
         <tr><th>Unity</th><td>6000.0.85f1 and newer</td></tr>
         <tr><th>Render pipelines</th><td>Built-in, URP and HDRP</td></tr>
@@ -236,9 +211,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      <img class="cta-art" src="../assets/art/interactra-1024.webp" srcset="../assets/art/interactra-640.webp 640w, ../assets/art/interactra-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <div>
         <h2>Questions about Interactra?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>
@@ -251,70 +227,49 @@
   </div>
 </section>
 
-<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with Interactra</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="../interactra/docs/support.html"><span class="label">Docs</span><h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>
-      <a class="tile" href="https://discord.gg/AmpBDxRAKu" rel="noopener"><span class="label">Community</span><h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>
-      <a class="tile" href="https://github.com/raregeometry/Support/issues" rel="noopener"><span class="label">Bugs</span><h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>
-      <a class="tile" href="mailto:raregeometrysupport@gmail.com?subject=Interactra%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>raregeometrysupport@gmail.com</p></a>
-    </div>
+    <ul class="doors"><li><a href="../interactra/docs/support.html"><strong>Help and troubleshooting</strong><span>Common problems and their fixes, and what to include when you ask.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://discord.gg/AmpBDxRAKu" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://github.com/raregeometry/Support/issues" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="mailto:raregeometrysupport@gmail.com?subject=Interactra%20support"><strong>Email</strong><span>raregeometrysupport@gmail.com</span><i class="go" aria-hidden="true"></i></a></li></ul>
   </div>
 </section>
 
-<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-5"><article class="pcard p-shipready">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/shipready-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/shipready/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../shipready/index.html">Shipready</a></h3>
-          <p>Menus, settings, saves and playtest tools</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-snapbuild">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/snapbuild-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/snapbuild/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../snapbuild/index.html">Snapbuild</a></h3>
-          <p>World building from your own prefabs</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-bearing">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/bearing-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/bearing/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../bearing/index.html">Bearing</a></h3>
-          <p>Minimap, compass, waypoints and world map</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-responsive-fx">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/responsive-fx-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/responsive-fx/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../responsive-fx/index.html">Responsive FX</a></h3>
-          <p>Hit feedback, footsteps and surface impacts</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-photoworthy">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/photoworthy-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/photoworthy/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../photoworthy/index.html">Photoworthy</a></h3>
-          <p>Photo mode, photography gameplay and photo quests</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article></div>
+    <ol class="fan" aria-label="More products">
+      <li class="p-shipready"><a href="../shipready/index.html" aria-label="Shipready: Menus, settings, saves and playtest tools">
+        <img class="art" src="../assets/art/shipready-1024.webp" srcset="../assets/art/shipready-640.webp 640w, ../assets/art/shipready-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/shipready.svg" width="1612" height="354" alt="">
+        <span class="face"><img class="" src="../assets/brand/shipready.svg" width="1612" height="354" alt=""><span>Menus, settings, saves and playtest tools<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-snapbuild"><a href="../snapbuild/index.html" aria-label="Snapbuild: World building from your own prefabs">
+        <img class="art" src="../assets/art/snapbuild-1024.webp" srcset="../assets/art/snapbuild-640.webp 640w, ../assets/art/snapbuild-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt="">
+        <span class="face"><img class="" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt=""><span>World building from your own prefabs<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-bearing"><a href="../bearing/index.html" aria-label="Bearing: Minimap, compass, waypoints and world map">
+        <img class="art" src="../assets/art/bearing-1024.webp" srcset="../assets/art/bearing-640.webp 640w, ../assets/art/bearing-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/bearing.svg" width="946" height="253" alt="">
+        <span class="face"><img class="" src="../assets/brand/bearing.svg" width="946" height="253" alt=""><span>Minimap, compass, waypoints and world map<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-responsive-fx"><a href="../responsive-fx/index.html" aria-label="Responsive FX: Hit feedback, footsteps and surface impacts">
+        <img class="art" src="../assets/art/responsive-fx-1024.webp" srcset="../assets/art/responsive-fx-640.webp 640w, ../assets/art/responsive-fx-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt="">
+        <span class="face"><img class="" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt=""><span>Hit feedback, footsteps and surface impacts<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-photoworthy"><a href="../photoworthy/index.html" aria-label="Photoworthy: Photo mode, photography gameplay and photo quests">
+        <img class="art" src="../assets/art/photoworthy-1024.webp" srcset="../assets/art/photoworthy-640.webp 640w, ../assets/art/photoworthy-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt="">
+        <span class="face"><img class="" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt=""><span>Photo mode, photography gameplay and photo quests<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+    </ol>
   </div>
 </section>
 
@@ -363,6 +318,7 @@
   </div>
 </footer>
 </div>
+<script src="../assets/fold.js" defer></script>
 <script src="../assets/site.js" defer></script>
 
 </body>

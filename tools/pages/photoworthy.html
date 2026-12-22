@@ -1,18 +1,25 @@
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <h1>Photoworthy</h1>
-      <p class="lead">
-        A photo mode and photography gameplay in one kit. The camera knows what is in every photo, scores it with
-        reasons players can read, and lets a photo complete quests, fill a journal or make anything happen.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      {{paper}}
+      <h1 class="over">{{wordmark}}</h1>
+      <p class="tagline over">{{tagline}}</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="{{publisher}}" rel="noopener">Rare Geometry on the Asset Store {{external}}</a>
+      </div>
+    </div>
+    {{stage}}
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      A photo mode and photography gameplay in one kit. The camera knows what is in every photo, scores it with
+      reasons players can read, and lets a photo complete quests, fill a journal or make anything happen.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0.85f1+</li>
@@ -21,24 +28,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Photoworthy</div>
-      <div class="shot-frame">
-        <img src="{{root}}assets/img/photoworthy/hero.jpg" width="1200" height="675"
-             alt="Looking through Photoworthy's viewfinder at a horse in a low-poly meadow, with the result card beside it: Horse, Gold, 88 points, and the points for framing, size, clear view, facing and action">
-      </div>
-      <figcaption>The Meadow Trail demo: take a photo and see what it shows, what it scored, and why.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">A first photo in three steps</h2>
     </div>
+    {{rule}}
     <ol class="steps">
       <li>
         <h3>Add the camera</h3>
@@ -56,149 +55,150 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Eight cameras to look through</h2>
+      <p>Players switch between them while the camera is up. Each has its own window, picture shape and lens, and the saved photo is exactly what its window shows.</p>
+    </div>
+    {{swap}}
+    <p class="versions-more">Recolour them, or use your own artwork.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">A photo is an event. You decide what it means.</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>The camera knows what it sees</h3><span class="label">Recognition</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        {{shot:hidden|A stone head half hidden behind a wall: the result card marks it as partly hidden and scores the view}}
+        <div class="plate-text">
+          <h3>The camera knows what it sees</h3>
+          <ul>
           <li><strong>What is in the picture:</strong> which subjects, how much of each is in frame, how much of the picture it fills.</li>
           <li><strong>What is in the way:</strong> a subject behind a wall counts as hidden, and the photo says so.</li>
           <li><strong>What it was doing:</strong> one line from your own code or an animation event tells a subject it is jumping, eating or asleep.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Two cameras, one component</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{shot:photo-mode|The photo mode looking at a llama with focus blur on and the Lens controls open}}
+        <div class="plate-text">
+          <h3>Two cameras, one component</h3>
+          <ul>
           <li>A handheld camera with zoom, steady aim, film and bursts</li>
           <li>A photo mode: fly or orbit, focus blur with auto focus, filters, frames, guides, a timer, viewpoints and picture shapes</li>
           <li>The same lens effects in Built-in, URP and HDRP</li>
           <li>Works with any controller; your camera is only borrowed</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Eight cameras to look through</h3></div>
-        <ul>
-          <li>SLR viewfinder, camera back, phone, camcorder, instant camera, rangefinder, disposable and a photo booth</li>
-          <li>Players switch between them while the camera is up</li>
-          <li>Each has its own window, picture shape and lens; the saved photo is exactly what its window shows</li>
-          <li>Recolour them, or use your own artwork</li>
-        </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Cameras with character</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{compare:night-no-flash|night-flash|No flash|Flash|The result card of a cow photographed at night, first without the flash, then with it}}
+        <div class="plate-text">
+          <h3>Cameras with character</h3>
+          <ul>
           <li>Instant prints that develop, a photo booth that prints a strip of four</li>
           <li>A real flash that lights the saved picture: Auto, On or Off</li>
           <li>Lenses to swap (wide, standard, telephoto), with locked ones to earn</li>
           <li>Selfies: one key turns the camera round to face the player</li>
           <li>Focus lock, a date stamp, each body's own shutter sound, and match a shot</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Scores players can read</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:result|The result card for a photo of a horse: a gold medal, 88 points and six criteria}}
+        <div class="plate-text">
+          <h3>Scores players can read</h3>
+          <ul>
           <li>Six criteria, each with its points and a plain reason</li>
           <li>Medals and rarity tiers</li>
           <li>Eight presets, from wildlife to landmarks</li>
           <li>Or no scoring at all</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Photo quests</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:requests|The requests screen with photo quests and which are done}}
+        <div class="plate-text">
+          <h3>Photo quests</h3>
+          <ul>
           <li>Requests from 18 kinds of rule, with AND and OR</li>
           <li>"A zebra at the pond", "any animal mid-jump"</li>
           <li>Completed requests raise an event for your game</li>
           <li>No code needed</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Journal and album</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:journal|The journal: a best photo for each animal found and the behaviours seen}}
+        <div class="plate-text">
+          <h3>Journal and album</h3>
+          <ul>
           <li>Discoveries, behaviours seen and best shots</li>
           <li>Real picture files, up to 2160p, in eight shapes</li>
           <li>Favourites, delete and save a copy</li>
           <li>Saved safely, off the main thread</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Player screens, ready to use</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        {{shot:print|The result shown as a tilted print in the middle of the view}}
+        <div class="plate-text">
+          <h3>Player screens, ready to use</h3>
+          <ul>
           <li>Viewfinder, result, album, journal, requests and options</li>
           <li>Six ways to show a photo after the shutter, with a switch for every stat</li>
           <li>Three looks, each fully editable</li>
           <li>Keyboard, mouse and gamepad, with hints that follow the device</li>
           <li>Text size, reduced motion and high contrast</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Made to be changed</h3><span class="label">Fits any game</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        {{window:w-start|The Photo Studio's Start tab|w-score|The Score Inspector listing each criterion with its points and the reason}}
+        <div class="plate-text">
+          <h3>Made to be changed</h3>
+          <ul>
           <li><strong>Seven starting points:</strong> photo safari, photo quests, stealth evidence, camera as a weapon, photo mode only, scrapbook, or fully headless.</li>
           <li><strong>Every step can be switched off or replaced:</strong> capture, recognition, scoring, what is kept, and every screen.</li>
           <li><strong>The Photo Studio:</strong> set up, build requests, see exactly why a view scores what it does, and check the scene for mistakes with one-click fixes.</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Included demo scenes</p>
       <h2 id="gallery-title">A wildlife trail and a lab to learn in</h2>
       <p>Meadow Trail has nine animals, six landmarks, six photo requests and a journal to fill. Creator Lab has one station for each idea.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/journal.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The journal's Animals section with a best photo for each animal found, and the horse's page listing which behaviours have been seen"></div>
-        <figcaption>The journal: discoveries, best shots and behaviours to find</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/photo-mode.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The photo mode looking at a llama with focus blur, auto focus and guide lines on, and the controls panel open on the Lens tab"></div>
-        <figcaption>The photo mode: lens, look and frame</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/camera-bodies.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Nine views of the same horse through Photoworthy's camera bodies: the back of a camera with its screen and dials, an SLR viewfinder with focus points, a phone, a camcorder with REC and a clock, an instant camera, a rangefinder with bright frame lines, a yellow disposable camera, a photo booth with its lamps, and the plain viewfinder"></div>
-        <figcaption>Eight camera bodies to look through, and the plain viewfinder</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/selfie.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A selfie in the Meadow Trail demo: the camera is turned round to face the hiker, a ranger with red hair, with a llama standing behind her"></div>
-        <figcaption>Selfies: one key turns the camera round</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/result-styles.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Six ways the same photo of a horse is shown after the shutter: a card at the side, a tilted print, on the camera back's own screen, full screen with a small card, a thumbnail in the corner, and one line of text"></div>
-        <figcaption>Six ways to show a photo after the shutter</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/score-inspector.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Score Inspector in the Unity editor listing each criterion for a view of the horse, with points and the reason for each"></div>
-        <figcaption>The Score Inspector: why a view scores what it does</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/album.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The album screen with a grid of the player's photos and the selected photo large beside it, with its subject, medal and score"></div>
-        <figcaption>The album: every kept photo is a real picture file</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="{{root}}assets/img/photoworthy/options.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The players' options screen: look speed, invert look, guide lines, subject marks, key hints, shutter flash, camera sounds, text size, reduced motion and high contrast"></div>
-        <figcaption>Options players expect, and you choose which are offered</figcaption>
-      </figure>
+    <div class="mosaic">
+      {{shot:selfie|A selfie in Meadow Trail: a ranger with red hair and a llama behind her|Selfies: one key turns the camera round|big}}
+      {{shot:strip|A photo booth strip of four pictures|The photo booth prints a strip of four}}
+      {{shot:contact|A contact sheet of six frames from one burst|Bursts, on a contact sheet}}
+      {{shot:album|The album with the chosen photo large beside the grid|The album: every kept photo is a real file}}
+      {{shot:match|An old photo laid over the view to line the shot up again|Match a shot}}
+      {{shot:telephoto|A sheep far away through the telephoto lens|Lenses to swap}}
+      {{shot:board|A photo hung on a notice board in the world|Photos in the world}}
+      {{shot:options|The players' options: look speed, guides, subject marks, text size, reduced motion and high contrast|Options players expect}}
+      {{shot:viewpoint|A pond seen from a saved viewpoint in the photo mode|Viewpoints|big}}
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to fit your project</h2>
       <table class="spec-table">
         <tbody>
@@ -213,7 +213,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>Recognition uses colliders to tell what is hidden. Things that should hide a subject need a collider.</li>
@@ -229,9 +228,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      {{poster}}
       <div>
         <h2>Questions about Photoworthy?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>

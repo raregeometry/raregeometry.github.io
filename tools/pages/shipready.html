@@ -1,21 +1,28 @@
-<!-- HERO -->
-<section class="product-hero blueprint c-shipready">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill pill-live">On the Asset Store</span>
-        <span class="pill">v1.0.0</span>
-      </div>
-      <h1>Shipready</h1>
-      <p class="lead">
-        Menus, settings, saves, tutorials and playtest tools for Unity, in one connected package. From first launch to
-        final save: the title screen, the settings players expect, saving that survives crashes, a first-time tour, and
-        bug reports with the steps attached.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      {{paper}}
+      <h1 class="over">{{wordmark}}</h1>
+      <p class="tagline over">{{tagline}}</p>
+      <div class="btn-row over">
         <a class="btn" href="{{store_shipready}}" rel="noopener">Get it on the Asset Store {{external}}</a>
         <a class="btn btn-ghost" href="demo/index.html">Try the demo in your browser</a>
         <a class="btn btn-ghost" href="docs/index.html">Read the documentation</a>
+      </div>
+    </div>
+    {{stage}}
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Menus, settings, saves, tutorials and playtest tools for Unity, in one connected package. From first launch to
+      final save: the title screen, the settings players expect, saving that survives crashes, a first-time tour, and
+      bug reports with the steps attached.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill pill-live">On the Asset Store</span>
+        <span class="pill">v1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0.85f1+</li>
@@ -24,24 +31,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Shipready &gt; Launch Desk</div>
-      <div class="shot-frame">
-        <img src="../assets/img/shipready/hero-main-menu.jpg" width="1200" height="675"
-             alt="The Lighthouse Bay main menu made with Shipready: Continue, New Game, Load Game, Settings, Credits and Quit, with a lighthouse behind">
-      </div>
-      <figcaption>The Lighthouse Bay showcase. <a href="demo/index.html">Play it in your browser</a>.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">Connect the game you already built</h2>
     </div>
+    {{rule}}
     <ol class="steps">
       <li>
         <h3>Open the Launch Desk</h3>
@@ -59,110 +58,138 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Six styles, the same three saves</h2>
+      <p>Pick a save menu, or set your own colours, words and layout.</p>
+    </div>
+    {{swap}}
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything players touch before, between and after playing</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Save. Quit. Continue.</h3><span class="label">Saves</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        {{compare:restarted|restored|After a restart|After loading|A row of houses by a lighthouse. After loading, two of the street lamps are lit again}}
+        <div class="plate-text">
+          <h3>Save. Quit. Continue.</h3>
+          <ul>
           <li><strong>Slots, autosaves and quicksaves that survive crashes,</strong> with a picture, place, chapter and play time on every card.</li>
           <li><strong>Objects remember their state with one component;</strong> the world loads back exactly as the player left it.</li>
           <li>Six save menu styles, or your own colours, words and layout. Backups and automatic recovery from damaged saves.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Player settings</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:controls|The Controls tab of the settings menu, with sensitivity, vibration and key bindings for keyboard, mouse and controller}}
+        <div class="plate-text">
+          <h3>Player settings</h3>
+          <ul>
           <li>92 ready-made settings: display, graphics, audio, controls and accessibility</li>
           <li>Key and button rebinding for keyboard, mouse and gamepad</li>
           <li>Display changes that undo themselves unless kept</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Accessible</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:access|The Accessibility tab: presets, menu and text size, high contrast, reduced motion and focus outline}}
+        <div class="plate-text">
+          <h3>Accessible</h3>
+          <ul>
           <li>Five accessibility presets</li>
           <li>Text and menu size, high contrast, reduced motion</li>
           <li>Subtitles with speaker names and sound captions</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>One look, every screen</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{compare:midnight|parchment|Midnight|Parchment|The same settings menu in two Game Looks}}
+        <div class="plate-text">
+          <h3>One look, every screen</h3>
+          <ul>
           <li>Six Game Look presets, or your own colours and fonts</li>
           <li>Menus, settings, saves, tours and reports all follow it</li>
           <li>Readable by design: every text colour is checked</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>A complete front end</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:pause|The pause menu over the game: Resume, Save Game, Settings, Main Menu and Quit}}
+        <div class="plate-text">
+          <h3>A complete front end</h3>
+          <ul>
           <li>Title, main menu, pause, confirmation, loading and credits screens</li>
           <li>Mouse, keyboard and gamepad everywhere</li>
           <li>Continue loads the latest save</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Help players find their way</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:tour|A coach mark pointing at the New Game button of the main menu}}
+        <div class="plate-text">
+          <h3>Help players find their way</h3>
+          <ul>
           <li>Coach marks, hints and step-by-step tours</li>
           <li>They point at the real button and finish when the player does the thing</li>
           <li>Skip and Next built in</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Playtest with context</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        {{shot:report|The in-game bug report: what happened, the steps before it, a category and a screenshot}}
+        <div class="plate-text">
+          <h3>Playtest with context</h3>
+          <ul>
           <li>Testers press one key: their words, a screenshot and their recent steps in one report</li>
           <li>A Report Inbox in the editor and a debug overlay with your own buttons</li>
           <li>Reports to Discord, Slack or your server</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Catch problems before players do</h3><span class="label">Readiness</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        {{window:readiness|Readiness results in the Launch Desk: one blocker, two warnings and twenty checks passed, each with its fix}}
+        <div class="plate-text">
+          <h3>Catch problems before players do</h3>
+          <ul>
           <li><strong>One click checks</strong> your build list, names, input and every part of Shipready, and says what to fix first.</li>
           <li><strong>Fixes in one click:</strong> remove a missing scene or open the right setting straight from the result.</li>
           <li><strong>Player Options:</strong> one asset decides which settings, saves and tester tools each build allows.</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Gallery</p>
       <h2 id="gallery-title">Real screens from the package</h2>
       <p>Every picture is a real capture of Shipready, from the Lighthouse Bay showcase and the editor.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/04-save-quit-continue.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The Load Game menu with three saved slots, each with a picture, place, chapter and play time"></div><figcaption>A ready save menu with a picture on every slot</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/05-come-back-where-you-left-off.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three steps: saved with four lamps lit, loaded from slot 2, restored with four of six lamps lit"></div><figcaption>The world loads back the way the player saved it</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/06-player-settings-ready.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The settings menu on the Audio tab"></div><figcaption>92 ready-made settings</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/07-one-look-every-screen.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The same settings menu in the Midnight and Parchment looks"></div><figcaption>One Game Look across every screen</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/09-accessible-to-every-player.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The Accessibility tab with presets, menu and text size, high contrast and reduced motion"></div><figcaption>Accessibility presets and options</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/12-six-save-menu-styles.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Six Load Game menus: Dark, Light, Fantasy, Sci-fi, Cozy and Minimal"></div><figcaption>Six save menu styles</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/03-connect-the-game-you-built.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The Launch Desk connecting a game, every step ticked"></div><figcaption>The Launch Desk connects your game</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/08-catch-problems-early.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Readiness results in the Launch Desk, blockers first"></div><figcaption>Readiness says what to fix first</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/15-help-players-find-their-way.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A coach mark pointing at the New Game button"></div><figcaption>Tours that point at the real button</figcaption></figure>
-      <figure class="shot"><div class="shot-frame"><img src="../assets/img/shipready/18-bug-reports-with-steps.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The in-game bug report form and the Report Inbox in the editor"></div><figcaption>Bug reports with the steps attached</figcaption></figure>
+    <div class="mosaic">
+      {{shot:title|The title screen of Lighthouse Bay, the showcase game|The title screen|big}}
+      {{shot:captions|A subtitle with the speaker's name in colour|Subtitles with speaker names}}
+      {{shot:debug|The debug overlay with buttons that light every lamp or start the harbour over|The debug overlay, with your own buttons}}
+      {{window:desk|The Launch Desk after connecting a game, every step ticked|The Launch Desk connects your game}}
+      {{window:look|The Look tab: one preview, six presets and every colour|One Game Look for every screen}}
+      {{window:options|Player Options: every setting and who may change it|What each build allows, in one asset}}
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to be dependable</h2>
       <table class="spec-table">
         <tbody>
@@ -178,7 +205,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>Screen readers are not supported: Unity UI has no screen reader support.</li>
@@ -194,9 +220,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      {{poster}}
       <div>
         <h2>Get Shipready</h2>
         <p>On the Unity Asset Store now. Questions first? Ask on the Rare Geometry Discord.</p>

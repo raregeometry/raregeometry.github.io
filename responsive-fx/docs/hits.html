@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1014">
+<meta name="theme-color" content="#14181F">
 <title>Hit feedback | Rare Geometry</title>
 <meta name="description" content="Hit feedback: documentation for the Responsive FX for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/responsive-fx/docs/hits.html">
@@ -20,16 +20,16 @@
 <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
+<script>document.documentElement.className = "js"</script>
+<link rel="preload" href="../../assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../styles.css">
 </head>
 <body class="p-responsive-fx">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="../../index.html" aria-label="Rare Geometry home">
-      <img src="../../assets/logo.svg" alt="" width="34" height="34">
-      <span>Rare Geometry</span>
-    </a>
+    <a class="brand" href="../../index.html" aria-label="Rare Geometry home"><i></i></a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="../../index.html#products">Products</a></li><li><a href="../../docs/index.html" aria-current="page">Docs</a></li><li><a href="../../support/index.html">Support</a></li><li class="nav-store"><a href="https://assetstore.unity.com/publishers/160196" rel="noopener">Asset Store</a></li>
@@ -37,15 +37,23 @@
     </nav>
   </div>
 </header>
+<div>
 <main id="main">
+<section class="docs-band sheet-product" data-sheet>
+  <img class="band-art" src="../../assets/art/responsive-fx-640.webp" width="640" height="960" alt="" decoding="async">
+  <div class="wrap">
+    <p class="docs-name"><a href="index.html"><img class="wordmark" src="../../assets/brand/responsive-fx.svg" width="1829" height="256" alt="Responsive FX"></a><span>Manual</span></p>
+    <div class="docs-way"><span class="pill">v1.0.0</span><a href="../index.html">About Responsive FX</a></div>
+  </div>
+</section>
+<section class="docs-page sheet-ivory" data-sheet>
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Responsive FX docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
-    <label class="sr-only" for="docs-q">Search the documentation</label>
-    <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+    <label class="sr-only" for="docs-q">Search this manual</label>
+    <input id="docs-q" type="search" placeholder="Search this manual" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results">
     <kbd class="docs-search-key" aria-hidden="true">/</kbd>
-    <div class="docs-results" id="docs-results" role="listbox" hidden></div>
+    <div class="docs-results" id="docs-results" role="listbox" aria-label="Results" hidden></div>
   </div>
   <nav class="docs-nav"><div class="docs-links"><div class="docs-group"><a href="index.html">Overview</a></div><div class="docs-group"><p class=label>Start here</p><a href="getting-started.html">Quick start</a><a href="impact-lab.html">Impact Lab</a><a href="feedback-player.html">Feedback Player</a></div><div class="docs-group"><p class=label>The system</p><a href="surfaces.html">Surfaces and responses</a><a href="contacts.html">Contacts</a><a href="noise-and-hearing.html">Noise and hearing</a><a href="player-options.html">Player options and screens</a><a href="response-graph.html">Response Graph</a><a href="integrations.html">Integrations</a></div><div class="docs-group"><p class=label>Hit feedback</p><a href="hits.html" aria-current="page">Overview</a><a href="hits-quick-start.html">Quick start</a><a href="hits-setup-wizard.html">Setup Wizard</a><a href="hit-feedback.html">Hit Feedback</a><a href="hits-profiles.html">Profiles, presets and Juice</a><a href="hit-recipe-studio.html">Hit Recipe Studio</a><a href="damage-numbers.html">Damage numbers</a><a href="hit-flash.html">Hit flash</a><a href="hits-motion.html">Hitstop, shake, knockback, squash</a><a href="health-bars.html">Health and health bars</a><a href="player-feedback.html">Player feedback</a><a href="sound-particles-kill.html">Sound, particles, kill moment</a><a href="accessibility.html">Accessibility</a><a href="hits-2d.html">2D games</a><a href="hits-make-it-yours.html">Make it yours</a><a href="hits-integration.html">Hook it into your game</a><a href="hits-extending.html">Code, events and your own UI</a><a href="why-no-feedback.html">Why No Feedback?</a><a href="hits-samples.html">Demo scenes</a><a href="troubleshooting.html">Troubleshooting and FAQ</a></div><div class="docs-group"><p class=label>Footsteps</p><a href="steps.html">Overview</a><a href="steps-quick-start.html">Quick start</a><a href="steps-setup-wizard.html">Setup Wizard</a><a href="steps-characters.html">Surface Footsteps</a><a href="steps-triggers.html">When steps happen</a><a href="steps-surfaces.html">The Surface Library</a><a href="surface-zones.html">Surface Zones</a><a href="effects-and-footprints.html">Effects and footprints</a><a href="ai-hearing.html">AI hearing (stealth)</a><a href="steps-2d.html">2D games</a><a href="steps-make-it-yours.html">Make it yours</a><a href="your-game.html">Your controller and game</a><a href="steps-extending.html">Extending with code</a><a href="why-no-footstep.html">Why No Footstep?</a><a href="steps-samples.html">Demo scenes</a><a href="steps-troubleshooting.html">Troubleshooting</a></div><div class="docs-group"><p class=label>Reference</p><a href="upgrading.html">Upgrading</a><a href="help-in-unity.html">Help inside Unity</a><a href="changelog.html">Changelog</a><a href="support.html">Support</a></div></div>
     <details><summary>All pages</summary><div class="docs-links"><div class="docs-group"><a href="index.html">Overview</a></div><div class="docs-group"><p class=label>Start here</p><a href="getting-started.html">Quick start</a><a href="impact-lab.html">Impact Lab</a><a href="feedback-player.html">Feedback Player</a></div><div class="docs-group"><p class=label>The system</p><a href="surfaces.html">Surfaces and responses</a><a href="contacts.html">Contacts</a><a href="noise-and-hearing.html">Noise and hearing</a><a href="player-options.html">Player options and screens</a><a href="response-graph.html">Response Graph</a><a href="integrations.html">Integrations</a></div><div class="docs-group"><p class=label>Hit feedback</p><a href="hits.html" aria-current="page">Overview</a><a href="hits-quick-start.html">Quick start</a><a href="hits-setup-wizard.html">Setup Wizard</a><a href="hit-feedback.html">Hit Feedback</a><a href="hits-profiles.html">Profiles, presets and Juice</a><a href="hit-recipe-studio.html">Hit Recipe Studio</a><a href="damage-numbers.html">Damage numbers</a><a href="hit-flash.html">Hit flash</a><a href="hits-motion.html">Hitstop, shake, knockback, squash</a><a href="health-bars.html">Health and health bars</a><a href="player-feedback.html">Player feedback</a><a href="sound-particles-kill.html">Sound, particles, kill moment</a><a href="accessibility.html">Accessibility</a><a href="hits-2d.html">2D games</a><a href="hits-make-it-yours.html">Make it yours</a><a href="hits-integration.html">Hook it into your game</a><a href="hits-extending.html">Code, events and your own UI</a><a href="why-no-feedback.html">Why No Feedback?</a><a href="hits-samples.html">Demo scenes</a><a href="troubleshooting.html">Troubleshooting and FAQ</a></div><div class="docs-group"><p class=label>Footsteps</p><a href="steps.html">Overview</a><a href="steps-quick-start.html">Quick start</a><a href="steps-setup-wizard.html">Setup Wizard</a><a href="steps-characters.html">Surface Footsteps</a><a href="steps-triggers.html">When steps happen</a><a href="steps-surfaces.html">The Surface Library</a><a href="surface-zones.html">Surface Zones</a><a href="effects-and-footprints.html">Effects and footprints</a><a href="ai-hearing.html">AI hearing (stealth)</a><a href="steps-2d.html">2D games</a><a href="steps-make-it-yours.html">Make it yours</a><a href="your-game.html">Your controller and game</a><a href="steps-extending.html">Extending with code</a><a href="why-no-footstep.html">Why No Footstep?</a><a href="steps-samples.html">Demo scenes</a><a href="steps-troubleshooting.html">Troubleshooting</a></div><div class="docs-group"><p class=label>Reference</p><a href="upgrading.html">Upgrading</a><a href="help-in-unity.html">Help inside Unity</a><a href="changelog.html">Changelog</a><a href="support.html">Support</a></div></div></details>
@@ -127,6 +135,7 @@ reads no input; rumble uses the Input System package when it is installed). No p
 </article>
 <nav class="docs-toc" aria-label="On this page"><p class="label">On this page</p><ul><li class="toc-2"><a href="#what-it-does">What it does</a></li><li class="toc-2"><a href="#where-to-start">Where to start</a></li><li class="toc-2"><a href="#compatibility">Compatibility</a></li></ul></nav>
 </div>
+</section>
 </main>
 <footer class="site-footer" data-sheet>
   <div class="wrap over">
@@ -171,7 +180,9 @@ reads no input; rumble uses the Input System package when it is installed). No p
     </div>
   </div>
 </footer>
-<script src="search-index.js"></script>
-<script src="../../assets/docs.js"></script>
+</div>
+<script src="../../assets/site.js" defer></script>
+<script src="search-index.js" defer></script>
+<script src="../../assets/docs.js" defer></script>
 </body>
 </html>

@@ -1,62 +1,63 @@
-<section class="product-hero blueprint">
-  <div class="wrap hero-copy">
-    <p class="label label-accent">Support</p>
-    <h1>How can we help?</h1>
-    <p class="lead">Most answers are in the documentation. If something is broken or unclear, tell us: every report is read by the person who wrote the tool.</p>
+<!-- Every way to get help -->
+<section class="section help-top" data-sheet>
+  <div class="wrap help-row over">
+    <div class="section-head">
+      <h1>How can we help?</h1>
+      <p class="lead">Most answers are in the documentation. If something is broken or unclear, tell us: every report is read by the person who wrote the tool.</p>
+    </div>
+    {{help_doors}}
   </div>
 </section>
 
-<section class="section">
+<!-- What to send -->
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="report-title">
   <div class="wrap">
-    <div class="tiles">
-      <a class="tile" href="../docs/index.html">
-        <span class="label">Learn</span>
-        <h3>Documentation</h3>
-        <p>Quick start, every feature and troubleshooting, for every product.</p>
-      </a>
-      <a class="tile" href="mailto:{{email}}?subject=Rare%20Geometry%20support">
-        <span class="label">Contact</span>
-        <h3>Email</h3>
-        <p class="addr">{{email}}</p>
-      </a>
-      {{discord_tile}}
-      {{issues_tile}}
-    </div>
-  </div>
-</section>
-
-<section class="section section-band" aria-labelledby="report-title">
-  <div class="wrap two-col">
-    <div>
-      <p class="label">Reporting a bug</p>
+    <div class="section-head">
       <h2 id="report-title">Send these and we can fix it fast</h2>
-      <p class="muted">Every product's Help panel has <strong>Copy system info</strong>: it puts the product's version, Unity's version and your render pipeline on the clipboard. Nothing is sent anywhere: it only goes where you paste it.</p>
     </div>
-    <div>
-      <ol class="checklist">
-        <li><strong>The support info</strong> from <strong>&#8942; &gt; Copy support info</strong>.</li>
-        <li><strong>What you did</strong>, step by step, and what you expected to happen.</li>
-        <li><strong>What happened instead</strong>, with a screenshot if it shows in the Scene view.</li>
-        <li><strong>Any red errors</strong> from the Console (click one, then copy its full text).</li>
-        <li><strong>The pack</strong> you were using, if the problem is with a particular piece.</li>
-      </ol>
-    </div>
+    {{rule}}
+    <ol class="steps steps-4">
+      <li>
+        <h3>The system info</h3>
+        <p>One button in the product's help copies its version, Unity's version and your render pipeline. Nothing is sent anywhere: it only goes where you paste it.</p>
+      </li>
+      <li>
+        <h3>What you did</h3>
+        <p>Step by step, and what you expected to happen.</p>
+      </li>
+      <li>
+        <h3>What happened instead</h3>
+        <p>With a screenshot if it shows. Name the pack you were using if the problem is with a particular piece.</p>
+      </li>
+      <li>
+        <h3>Any red errors</h3>
+        <p>From the Console. Click one, then copy its full text.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="faq-title">
-  <div class="wrap two-col">
-    <div>
-      <p class="label">Common questions</p>
+<!-- Help for one product -->
+<section class="section" data-sheet aria-labelledby="each-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="each-title">Help for one product</h2>
+      <p>Where its system info is, and where its answers are.</p>
+    </div>
+    {{help_products}}
+  </div>
+</section>
+
+<!-- Common questions -->
+<section class="section sheet-ivory" data-sheet aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="faq-title">Before you write</h2>
     </div>
-    <div class="notes">
-      <h3>Which Unity versions and pipelines are supported?</h3>
-      <p class="muted">Unity 6000.0 LTS or newer, with the Built-in Render Pipeline, URP or HDRP.</p>
-      <h3>How do I update without losing my kits?</h3>
-      <p class="muted">Delete <code>Assets/AllInOnePrefabBuilderKit</code> (or <code>Assets/AllInOneWorldBuilderKit</code> from before 0.8), then import the new version. Your kits, rules and palettes live in <code>Assets/AllInOnePrefabBuilderData</code> and are kept.</p>
-      <h3>A piece looks pink.</h3>
-      <p class="muted">Its material is for a different render pipeline. Convert the pack's materials with your pipeline's material converter. See <a href="../prefab-builder/docs/troubleshooting.html">Troubleshooting</a> for more.</p>
-    </div>
+    <ul class="facts facts-top">
+      <li><h3>Which Unity versions and pipelines are supported?</h3><p>Unity 6000.0 LTS or newer, with the Built-in Render Pipeline, URP or HDRP. Each product's page lists the exact versions it was tested on.</p></li>
+      <li><h3>How do I update without losing my work?</h3><p>Back up or commit your project, then import the new version from the Package Manager (My Assets) over the one you have. Your own data lives outside the product's folder, so an update never touches it.</p></li>
+      <li><h3>A piece looks pink.</h3><p>Its material is for a different render pipeline. Convert the pack's materials with your pipeline's material converter. Snapbuild's <a href="../snapbuild/docs/troubleshooting.html">Troubleshooting</a> page has more.</p></li>
+    </ul>
   </div>
 </section>

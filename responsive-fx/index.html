@@ -37,25 +37,32 @@
     </nav>
   </div>
 </header>
-<div>
+<div data-fold-stage>
 <main id="main">
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <div class="product-title"><img class="picon" src="../assets/img/responsive-fx/icon.png" width="72" height="72" alt=""><h1>Responsive FX</h1></div>
-      <p class="lead">
-        Game feel for every hit, step and impact. A sword on armour sparks, rings and shakes the camera; a bullet through
-        glass leaves shards and a crack; boots crunch on gravel and go quiet on grass, and the guard down the hall hears
-        them. One system runs it all: a contact lands on a surface, and the surface answers with a sound, an effect, a
-        mark, screen feedback and a noise your AI can hear.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="impact" data-side="left" data-accent="#FF6673" data-page="#8E2745" data-to=".stage"></div>
+      <h1 class="over"><img class="wordmark" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt="Responsive FX"></h1>
+      <p class="tagline over">Feel every hit. Hear every step.</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="https://assetstore.unity.com/publishers/160196" rel="noopener">Rare Geometry on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+      </div>
+    </div>
+    <figure class="stage over" data-demo="strike"><div class="view"><video data-clip="rfx-wood" data-src="../assets/clip/rfx-wood.mp4" poster="../assets/clip/rfx-wood.webp" width="1600" height="900" muted playsinline preload="none"></video><video data-clip="rfx-armour" data-src="../assets/clip/rfx-armour.mp4" poster="../assets/clip/rfx-armour.webp" width="1600" height="900" muted playsinline preload="none" style="z-index:0"></video><video data-clip="rfx-glass" data-src="../assets/clip/rfx-glass.mp4" poster="../assets/clip/rfx-glass.webp" width="1600" height="900" muted playsinline preload="none" style="z-index:0"></video></div><figcaption class="stage-bar"><div class="picks" role="group" aria-label="What the sword hits"><button type="button" value="wood" aria-pressed="true">Wood</button><button type="button" value="armour" aria-pressed="false">Armour</button><button type="button" value="glass" aria-pressed="false">Glass</button></div><p>One swing, three surfaces.</p></figcaption></figure>
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Game feel for every hit, step and impact. A sword on armour sparks, rings and shakes the camera; a bullet through
+      glass leaves shards and a crack; boots crunch on gravel and go quiet on grass, and the guard down the hall hears
+      them. One system runs it all: a contact lands on a surface, and the surface answers with a sound, an effect, a
+      mark, screen feedback and a noise your AI can hear.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -64,24 +71,16 @@
         <li>No dependencies</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Responsive FX</div>
-      <div class="shot-frame">
-        <img src="../assets/img/responsive-fx/volley.jpg" width="1200" height="675"
-             alt="One volley hits a wooden dummy, an armoured dummy and a pane of glass: splinters, sparks and shards">
-      </div>
-      <figcaption>One volley, three answers: wood splinters, armour sparks, glass shatters.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">A contact lands. The surface answers.</h2>
     </div>
+    <div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="#FF6673" data-page="#F3F0E8" data-from=".product-hero .view"></div>
     <ol class="steps">
       <li>
         <h3>Tag your surfaces</h3>
@@ -99,131 +98,147 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">One hit, four looks</h2>
+      <p>Numbers, bars, flash and sparks change together.</p>
+    </div>
+    <figure class="swap" data-demo="swap"><div class="picks" role="group" aria-label="Look"><button type="button" value="arcade" aria-pressed="true">Arcade Punch</button><button type="button" value="classic" aria-pressed="false">Classic</button><button type="button" value="fantasy" aria-pressed="false">Fantasy Relic</button><button type="button" value="tactical" aria-pressed="false">Tactical Clean</button></div><div class="view"><div class="leaf is-on" data-leaf="arcade" data-line="Arcade Punch: big numbers with a burst."><img src="../assets/shot/responsive-fx/arcade-960.webp" srcset="../assets/shot/responsive-fx/arcade-960.webp 960w, ../assets/shot/responsive-fx/arcade.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A sword hit on armour with a big red 33 and a burst of lines" loading="lazy" decoding="async"></div><div class="leaf" data-leaf="classic" data-line="Classic: a golden number, nothing else in the way."><img data-src="../assets/shot/responsive-fx/classic-960.webp" data-srcset="../assets/shot/responsive-fx/classic-960.webp 960w, ../assets/shot/responsive-fx/classic.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same hit with a plain golden number"></div><div class="leaf" data-leaf="fantasy" data-line="Fantasy Relic: the number in a golden ring."><img data-src="../assets/shot/responsive-fx/fantasy-960.webp" data-srcset="../assets/shot/responsive-fx/fantasy-960.webp 960w, ../assets/shot/responsive-fx/fantasy.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same hit with the number in a golden ring"></div><div class="leaf" data-leaf="tactical" data-line="Tactical Clean: small, blue and quiet."><img data-src="../assets/shot/responsive-fx/tactical-960.webp" data-srcset="../assets/shot/responsive-fx/tactical-960.webp 960w, ../assets/shot/responsive-fx/tactical.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same hit with a small blue number in a frame"></div><i class="crease" aria-hidden="true"></i></div><figcaption data-say aria-live="polite">Arcade Punch: big numbers with a burst.</figcaption></figure>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything that touches anything</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Hit feedback</h3><span class="label">The headline</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/duel.webp" data-view="A knight striking a suit of armour: a damage number, sparks, a health bar and a guard turning at the noise"><img src="../assets/shot/responsive-fx/duel-960.webp" srcset="../assets/shot/responsive-fx/duel-960.webp 960w, ../assets/shot/responsive-fx/duel.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A knight striking a suit of armour: a damage number, sparks, a health bar and a guard turning at the noise" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Hit feedback</h3>
+          <ul>
           <li><strong>The whole hit:</strong> damage numbers, flash, hitstop, shake, knockback, squash, health and boss bars, sparks and the kill moment.</li>
           <li><strong>Four looks</strong> restyle numbers, bars, flash and sparks together; genre presets, a Juice slider and the Recipe Studio timeline (Impact first, Heavy blow, Final blow).</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Footsteps</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/snow.webp" data-view="A trail of footprints across fresh snow"><img src="../assets/shot/responsive-fx/snow-960.webp" srcset="../assets/shot/responsive-fx/snow-960.webp 960w, ../assets/shot/responsive-fx/snow.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A trail of footprints across fresh snow" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Footsteps</h3>
+          <ul>
           <li>2D and 3D, any controller, any animation or none</li>
           <li>Footprints that stay; effects per surface</li>
           <li>Weather and footwear change the answer</li>
           <li>Character types: two legs, four legs, hopping, many legs, wheels, slithering and hovering</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Feedback Player</h3><span class="label">Any other moment</span></div>
-        <ul>
-          <li>A list of feedbacks for a pickup, a jump, a button or a blast: 31 kinds, from camera shake and freeze frames to punches, particles and vibration</li>
-          <li>8 ready moments; play a list from code, a UnityEvent or a no-code trigger</li>
-          <li>Save a list once: hits, surfaces and the Response Graph can play it</li>
-        </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Surface impacts</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="scrub" data-demo="scrub"><div class="view"><img class="is-on" src="../assets/shot/responsive-fx/glass-1-960.webp" srcset="../assets/shot/responsive-fx/glass-1-960.webp 960w, ../assets/shot/responsive-fx/glass-1.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="A sword strikes a pane of glass: it cracks, clouds over and shatters" loading="lazy" decoding="async"><img src="../assets/shot/responsive-fx/glass-2-960.webp" srcset="../assets/shot/responsive-fx/glass-2-960.webp 960w, ../assets/shot/responsive-fx/glass-2.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><img src="../assets/shot/responsive-fx/glass-3-960.webp" srcset="../assets/shot/responsive-fx/glass-3-960.webp 960w, ../assets/shot/responsive-fx/glass-3.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><img src="../assets/shot/responsive-fx/glass-4-960.webp" srcset="../assets/shot/responsive-fx/glass-4-960.webp 960w, ../assets/shot/responsive-fx/glass-4.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><img src="../assets/shot/responsive-fx/glass-5-960.webp" srcset="../assets/shot/responsive-fx/glass-5-960.webp 960w, ../assets/shot/responsive-fx/glass-5.webp 1920w" sizes="(max-width: 760px) 100vw, 46vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div><label class="scrub-bar"><span>Drag to strike the glass</span><input type="range" min="0" max="4" step="1" value="0"></label></figure>
+        <div class="plate-text">
+          <h3>Surface impacts</h3>
+          <ul>
           <li>Bullets in one line; marks that stay on what they hit</li>
           <li>Physics objects answer their own bumps, slides and rolls</li>
           <li>Breakables crack, cloud and shatter</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>AI hearing</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/shrine.webp" data-view="A knight at a shrine with the words LEVEL UP in a golden ring"><img src="../assets/shot/responsive-fx/shrine-960.webp" srcset="../assets/shot/responsive-fx/shrine-960.webp 960w, ../assets/shot/responsive-fx/shrine.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A knight at a shrine with the words LEVEL UP in a golden ring" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Feedback Player</h3>
+          <ul>
+          <li>A list of feedbacks for a pickup, a jump, a button or a blast: 31 kinds, from camera shake and freeze frames to punches, particles and vibration</li>
+          <li>8 ready moments; play a list from code, a UnityEvent or a no-code trigger</li>
+          <li>Save a list once: hits, surfaces and the Response Graph can play it</li>
+        </ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/heard.webp" data-view="A guard turning with an alert mark after hearing steps on a metal grate"><img src="../assets/shot/responsive-fx/heard-960.webp" srcset="../assets/shot/responsive-fx/heard-960.webp 960w, ../assets/shot/responsive-fx/heard.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A guard turning with an alert mark after hearing steps on a metal grate" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>AI hearing</h3>
+          <ul>
           <li>Listeners hear steps and impacts by loudness and distance</li>
           <li>Sound passes through open doors, not walls</li>
           <li>Trails AI can follow</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>The player's side</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/ring.webp" data-view="The Sound Ring around the knight: arcs and icons that show where sounds came from"><img src="../assets/shot/responsive-fx/ring-960.webp" srcset="../assets/shot/responsive-fx/ring-960.webp 960w, ../assets/shot/responsive-fx/ring.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The Sound Ring around the knight: arcs and icons that show where sounds came from" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>The player's side</h3>
+          <ul>
           <li>The Sound Ring: where sounds came from</li>
           <li>Damage direction, low-health cue, captions, a noise meter</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Impact Lab</h3><span class="label">One window</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><div class="desk desk-1"><a href="../assets/shot/responsive-fx/lab.webp" data-view="Impact Lab: a grid of surfaces against kinds of contact, with the parts of the chosen square below"><img src="../assets/shot/responsive-fx/lab.webp" width="1100" height="935" alt="Impact Lab: a grid of surfaces against kinds of contact, with the parts of the chosen square below" loading="lazy" decoding="async"></a></div></figure>
+        <div class="plate-text">
+          <h3>Impact Lab</h3>
+          <ul>
           <li>Every surface against every contact, colour-coded parts</li>
           <li>The Event Trace and the Response Graph for special cases</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Why no feedback?</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/panel.webp" data-view="The in-game footsteps panel listing each step, what it played and why"><img src="../assets/shot/responsive-fx/panel-960.webp" srcset="../assets/shot/responsive-fx/panel-960.webp 960w, ../assets/shot/responsive-fx/panel.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The in-game footsteps panel listing each step, what it played and why" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Why no feedback?</h3>
+          <ul>
           <li>Every part of every hit and step: played or skipped, and why</li>
           <li>An in-game panel for footsteps (F4)</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Players get their own options</h3><span class="label">You decide</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        <figure class="shot"><a href="../assets/shot/responsive-fx/options.webp" data-view="The players&#x27; options screen: presets, camera shake, flashes, effects, marks and vibration"><img src="../assets/shot/responsive-fx/options-960.webp" srcset="../assets/shot/responsive-fx/options-960.webp 960w, ../assets/shot/responsive-fx/options.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The players&#x27; options screen: presets, camera shake, flashes, effects, marks and vibration" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Players get their own options</h3>
+          <ul>
           <li><strong>A ready options screen:</strong> shake, flashes, numbers, volumes, captions, vibration and presets such as Reduced motion.</li>
           <li><strong>Gated by you:</strong> you choose what players may change. Options never change damage, timing or what AI hears.</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Included demos</p>
       <h2 id="gallery-title">Try it before you add it to your game</h2>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/glass.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A pane of glass cracking and shattering under a sword strike"></div>
-        <figcaption>Glass cracks, clouds over, then shatters</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/snow.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A trail of footprints across fresh snow"></div>
-        <figcaption>Every step leaves a mark</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/heard.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A guard turning with an alert mark after hearing footsteps on a metal grate"></div>
-        <figcaption>Your steps. They hear.</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/impact-lab.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Impact Lab: a grid of surfaces against kinds of contact, each square showing sound, effect, mark and AI hearing in its own colour"></div>
-        <figcaption>Impact Lab: every surface, every contact</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/feedback-player.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A knight walks up to a shrine and the words LEVEL UP rise above him"></div>
-        <figcaption>Feedback Player: a shrine that rewards you, with no code</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/campfire.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A knight steps into a campfire: it flares, he glows red and the word Hot rises"></div>
-        <figcaption>One list: sparks, a light pulse, a flinch and a word</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/responsive-fx/character-types.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Seven lanes across snow: a knight, a horse, a frog, a spider, a tractor, a snake and a wasp, each leaving its own tracks"></div>
-        <figcaption>Character types: two legs, four legs, hopping, many legs, wheels, slither, hover</figcaption>
-      </figure>
+    <div class="mosaic">
+      <figure class="shot big"><a href="../assets/shot/responsive-fx/types.webp" data-view="Two legs, four legs, hopping, many legs, wheels, slithering, hovering"><img src="../assets/shot/responsive-fx/types-960.webp" srcset="../assets/shot/responsive-fx/types-960.webp 960w, ../assets/shot/responsive-fx/types.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="Seven lanes across snow, each with its own kind of tracks" loading="lazy" decoding="async"></a><figcaption>Two legs, four legs, hopping, many legs, wheels, slithering, hovering</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/campfire.webp" data-view="One list: sparks, light, a flinch and a word"><img src="../assets/shot/responsive-fx/campfire-960.webp" srcset="../assets/shot/responsive-fx/campfire-960.webp 960w, ../assets/shot/responsive-fx/campfire.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A knight stepping into a campfire, glowing red, with the word Hot" loading="lazy" decoding="async"></a><figcaption>One list: sparks, light, a flinch and a word</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/kill.webp" data-view="The boss bar and the last hit"><img src="../assets/shot/responsive-fx/kill-960.webp" srcset="../assets/shot/responsive-fx/kill-960.webp 960w, ../assets/shot/responsive-fx/kill.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A small slime taking the last hit in front of the Grand Gloop" loading="lazy" decoding="async"></a><figcaption>The boss bar and the last hit</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/physics.webp" data-view="Physics objects answer their own bumps"><img src="../assets/shot/responsive-fx/physics-960.webp" srcset="../assets/shot/responsive-fx/physics-960.webp 960w, ../assets/shot/responsive-fx/physics.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="Crates bumping into each other, with arcs for their sounds" loading="lazy" decoding="async"></a><figcaption>Physics objects answer their own bumps</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/caption.webp" data-view="Captions for sounds"><img src="../assets/shot/responsive-fx/caption-960.webp" srcset="../assets/shot/responsive-fx/caption-960.webp 960w, ../assets/shot/responsive-fx/caption.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A caption at the bottom of a duel: Hit (metal)" loading="lazy" decoding="async"></a><figcaption>Captions for sounds</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/hurt.webp" data-view="Where the hit came from"><img src="../assets/shot/responsive-fx/hurt-960.webp" srcset="../assets/shot/responsive-fx/hurt-960.webp 960w, ../assets/shot/responsive-fx/hurt.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A red arc and red edges showing where a hit came from" loading="lazy" decoding="async"></a><figcaption>Where the hit came from</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/three.webp" data-view="Wood, armour and glass"><img src="../assets/shot/responsive-fx/three-960.webp" srcset="../assets/shot/responsive-fx/three-960.webp 960w, ../assets/shot/responsive-fx/three.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A wooden dummy, a suit of armour and a pane of glass in a row" loading="lazy" decoding="async"></a><figcaption>Wood, armour and glass</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/responsive-fx/hits-2d.webp" data-view="The same in 2D"><img src="../assets/shot/responsive-fx/hits-2d-960.webp" srcset="../assets/shot/responsive-fx/hits-2d-960.webp 960w, ../assets/shot/responsive-fx/hits-2d.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A 2D hit with its number and flash" loading="lazy" decoding="async"></a><figcaption>The same in 2D</figcaption></figure>
+      <figure class="shot big"><div class="desk desk-1"><a href="../assets/shot/responsive-fx/studio.webp" data-view="The Recipe Studio"><img src="../assets/shot/responsive-fx/studio.webp" width="1100" height="935" alt="The Recipe Studio timeline of a heavy blow" loading="lazy" decoding="async"></a></div><figcaption>The Recipe Studio</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to be dependable</h2>
       <table class="spec-table">
         <tbody>
@@ -238,7 +253,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>Responsive FX shows and sounds contacts; it doesn't decide them. No weapons, AI behaviour or stats (a basic Health component is included).</li>
@@ -253,9 +267,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      <img class="cta-art" src="../assets/art/responsive-fx-1024.webp" srcset="../assets/art/responsive-fx-640.webp 640w, ../assets/art/responsive-fx-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <div>
         <h2>Questions about Responsive FX?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>
@@ -268,70 +283,49 @@
   </div>
 </section>
 
-<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with Responsive FX</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="../responsive-fx/docs/support.html"><span class="label">Docs</span><h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>
-      <a class="tile" href="https://discord.gg/AmpBDxRAKu" rel="noopener"><span class="label">Community</span><h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>
-      <a class="tile" href="https://github.com/raregeometry/Support/issues" rel="noopener"><span class="label">Bugs</span><h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>
-      <a class="tile" href="mailto:raregeometrysupport@gmail.com?subject=Responsive%20FX%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>raregeometrysupport@gmail.com</p></a>
-    </div>
+    <ul class="doors"><li><a href="../responsive-fx/docs/support.html"><strong>Help and troubleshooting</strong><span>Common problems and their fixes, and what to include when you ask.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://discord.gg/AmpBDxRAKu" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://github.com/raregeometry/Support/issues" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="mailto:raregeometrysupport@gmail.com?subject=Responsive%20FX%20support"><strong>Email</strong><span>raregeometrysupport@gmail.com</span><i class="go" aria-hidden="true"></i></a></li></ul>
   </div>
 </section>
 
-<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-5"><article class="pcard p-shipready">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/shipready-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/shipready/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../shipready/index.html">Shipready</a></h3>
-          <p>Menus, settings, saves and playtest tools</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-snapbuild">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/snapbuild-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/snapbuild/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../snapbuild/index.html">Snapbuild</a></h3>
-          <p>World building from your own prefabs</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-bearing">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/bearing-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/bearing/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../bearing/index.html">Bearing</a></h3>
-          <p>Minimap, compass, waypoints and world map</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-interactra">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/interactra-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/interactra/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../interactra/index.html">Interactra</a></h3>
-          <p>Interaction and runtime building</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-photoworthy">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/photoworthy-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/photoworthy/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../photoworthy/index.html">Photoworthy</a></h3>
-          <p>Photo mode, photography gameplay and photo quests</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article></div>
+    <ol class="fan" aria-label="More products">
+      <li class="p-shipready"><a href="../shipready/index.html" aria-label="Shipready: Menus, settings, saves and playtest tools">
+        <img class="art" src="../assets/art/shipready-1024.webp" srcset="../assets/art/shipready-640.webp 640w, ../assets/art/shipready-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/shipready.svg" width="1612" height="354" alt="">
+        <span class="face"><img class="" src="../assets/brand/shipready.svg" width="1612" height="354" alt=""><span>Menus, settings, saves and playtest tools<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-snapbuild"><a href="../snapbuild/index.html" aria-label="Snapbuild: World building from your own prefabs">
+        <img class="art" src="../assets/art/snapbuild-1024.webp" srcset="../assets/art/snapbuild-640.webp 640w, ../assets/art/snapbuild-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt="">
+        <span class="face"><img class="" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt=""><span>World building from your own prefabs<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-bearing"><a href="../bearing/index.html" aria-label="Bearing: Minimap, compass, waypoints and world map">
+        <img class="art" src="../assets/art/bearing-1024.webp" srcset="../assets/art/bearing-640.webp 640w, ../assets/art/bearing-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/bearing.svg" width="946" height="253" alt="">
+        <span class="face"><img class="" src="../assets/brand/bearing.svg" width="946" height="253" alt=""><span>Minimap, compass, waypoints and world map<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-interactra"><a href="../interactra/index.html" aria-label="Interactra: Interaction and runtime building">
+        <img class="art" src="../assets/art/interactra-1024.webp" srcset="../assets/art/interactra-640.webp 640w, ../assets/art/interactra-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/interactra.svg" width="1120" height="164" alt="">
+        <span class="face"><img class="" src="../assets/brand/interactra.svg" width="1120" height="164" alt=""><span>Interaction and runtime building<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-photoworthy"><a href="../photoworthy/index.html" aria-label="Photoworthy: Photo mode, photography gameplay and photo quests">
+        <img class="art" src="../assets/art/photoworthy-1024.webp" srcset="../assets/art/photoworthy-640.webp 640w, ../assets/art/photoworthy-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt="">
+        <span class="face"><img class="" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt=""><span>Photo mode, photography gameplay and photo quests<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+    </ol>
   </div>
 </section>
 
@@ -380,6 +374,7 @@
   </div>
 </footer>
 </div>
+<script src="../assets/fold.js" defer></script>
 <script src="../assets/site.js" defer></script>
 
 </body>

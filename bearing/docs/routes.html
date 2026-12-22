@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1014">
+<meta name="theme-color" content="#14181F">
 <title>Routes, tracker, floors and map filters | Rare Geometry</title>
 <meta name="description" content="Routes, tracker, floors and map filters: documentation for the Bearing for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/bearing/docs/routes.html">
@@ -20,16 +20,16 @@
 <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
+<script>document.documentElement.className = "js"</script>
+<link rel="preload" href="../../assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../styles.css">
 </head>
 <body class="p-bearing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="../../index.html" aria-label="Rare Geometry home">
-      <img src="../../assets/logo.svg" alt="" width="34" height="34">
-      <span>Rare Geometry</span>
-    </a>
+    <a class="brand" href="../../index.html" aria-label="Rare Geometry home"><i></i></a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="../../index.html#products">Products</a></li><li><a href="../../docs/index.html" aria-current="page">Docs</a></li><li><a href="../../support/index.html">Support</a></li><li class="nav-store"><a href="https://assetstore.unity.com/publishers/160196" rel="noopener">Asset Store</a></li>
@@ -37,15 +37,23 @@
     </nav>
   </div>
 </header>
+<div>
 <main id="main">
+<section class="docs-band sheet-product" data-sheet>
+  <img class="band-art" src="../../assets/art/bearing-640.webp" width="640" height="960" alt="" decoding="async">
+  <div class="wrap">
+    <p class="docs-name"><a href="index.html"><img class="wordmark" src="../../assets/brand/bearing.svg" width="946" height="253" alt="Bearing"></a><span>Manual</span></p>
+    <div class="docs-way"><span class="pill">v1.0.0</span><a href="../index.html">About Bearing</a></div>
+  </div>
+</section>
+<section class="docs-page sheet-ivory" data-sheet>
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Bearing docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
-    <label class="sr-only" for="docs-q">Search the documentation</label>
-    <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+    <label class="sr-only" for="docs-q">Search this manual</label>
+    <input id="docs-q" type="search" placeholder="Search this manual" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results">
     <kbd class="docs-search-key" aria-hidden="true">/</kbd>
-    <div class="docs-results" id="docs-results" role="listbox" hidden></div>
+    <div class="docs-results" id="docs-results" role="listbox" aria-label="Results" hidden></div>
   </div>
   <nav class="docs-nav"><div class="docs-links"><div class="docs-group"><p class=label>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Quick start</a><a href="samples.html">Demo scenes</a><a href="fit-your-game.html">Fit it into your game</a><a href="common-tasks.html">Common tasks and recipes</a></div><div class="docs-group"><p class=label>Features</p><a href="chart-table.html">Chart Table: places, states, chains, fast travel</a><a href="routes.html" aria-current="page">Routes, tracker, floors and map filters</a><a href="player-map.html">Players on the map: pins, stamps, tracking, fast travel</a><a href="scan-and-entities.html">World scan and moving entities</a><a href="sharing.html">Sharing markers with other players</a><a href="waypoint.html">The Waypoint component</a><a href="hud.html">The Waypoint HUD: markers, edge arrows, compass, radar</a><a href="visibility.html">Showing the right icons</a><a href="make-it-yours.html">Make it yours: presets and styles</a><a href="map.html">Maps: minimap and full-screen map</a><a href="discovery.html">Fog of war and region discovery</a><a href="trails.html">Objective trails, events and saving</a><a href="2d.html">2D and top-down games</a><a href="debugger.html">Why Can&#x27;t I See It? and the scene check</a></div><div class="docs-group"><p class=label>For programmers</p><a href="extending.html">Code and your own UI</a><a href="upgrading.html">Upgrading</a></div><div class="docs-group"><p class=label>Reference</p><a href="faq.html">Questions people ask</a><a href="troubleshooting.html">Troubleshooting</a><a href="support.html">Support</a><a href="changelog.html">Changelog</a></div></div>
     <details><summary>All pages</summary><div class="docs-links"><div class="docs-group"><p class=label>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Quick start</a><a href="samples.html">Demo scenes</a><a href="fit-your-game.html">Fit it into your game</a><a href="common-tasks.html">Common tasks and recipes</a></div><div class="docs-group"><p class=label>Features</p><a href="chart-table.html">Chart Table: places, states, chains, fast travel</a><a href="routes.html" aria-current="page">Routes, tracker, floors and map filters</a><a href="player-map.html">Players on the map: pins, stamps, tracking, fast travel</a><a href="scan-and-entities.html">World scan and moving entities</a><a href="sharing.html">Sharing markers with other players</a><a href="waypoint.html">The Waypoint component</a><a href="hud.html">The Waypoint HUD: markers, edge arrows, compass, radar</a><a href="visibility.html">Showing the right icons</a><a href="make-it-yours.html">Make it yours: presets and styles</a><a href="map.html">Maps: minimap and full-screen map</a><a href="discovery.html">Fog of war and region discovery</a><a href="trails.html">Objective trails, events and saving</a><a href="2d.html">2D and top-down games</a><a href="debugger.html">Why Can&#x27;t I See It? and the scene check</a></div><div class="docs-group"><p class=label>For programmers</p><a href="extending.html">Code and your own UI</a><a href="upgrading.html">Upgrading</a></div><div class="docs-group"><p class=label>Reference</p><a href="faq.html">Questions people ask</a><a href="troubleshooting.html">Troubleshooting</a><a href="support.html">Support</a><a href="changelog.html">Changelog</a></div></div></details>
@@ -160,6 +168,7 @@ target.</p>
 </article>
 <nav class="docs-toc" aria-label="On this page"><p class="label">On this page</p><ul><li class="toc-2"><a href="#routes">Routes</a></li><li class="toc-3"><a href="#modes">Modes</a></li><li class="toc-3"><a href="#when-there-is-no-path-and-when-the-line-shows">When there is no path, and when the line shows</a></li><li class="toc-2"><a href="#objective-tracker">Objective tracker</a></li><li class="toc-2"><a href="#compass-bearing-readout-and-height-arrows">Compass bearing readout and height arrows</a></li><li class="toc-2"><a href="#floors">Floors</a></li><li class="toc-2"><a href="#map-legend-and-filters">Map legend and filters</a></li><li class="toc-2"><a href="#saving">Saving</a></li></ul></nav>
 </div>
+</section>
 </main>
 <footer class="site-footer" data-sheet>
   <div class="wrap over">
@@ -204,7 +213,9 @@ target.</p>
     </div>
   </div>
 </footer>
-<script src="search-index.js"></script>
-<script src="../../assets/docs.js"></script>
+</div>
+<script src="../../assets/site.js" defer></script>
+<script src="search-index.js" defer></script>
+<script src="../../assets/docs.js" defer></script>
 </body>
 </html>

@@ -37,24 +37,31 @@
     </nav>
   </div>
 </header>
-<div>
+<div data-fold-stage>
 <main id="main">
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <div class="product-title"><img class="picon" src="../assets/img/bearing/icon.png" width="72" height="72" alt=""><h1>Bearing</h1></div>
-      <p class="lead">
-        Compass, minimap, world markers and a full-screen map built from your level, with routes that follow your roads,
-        fast travel, fog of war and floors for buildings. Calm by default, styled your way.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="compass" data-side="left" data-accent="#42D6C5" data-page="#10514C" data-to=".stage"></div>
+      <h1 class="over"><img class="wordmark" src="../assets/brand/bearing.svg" width="946" height="253" alt="Bearing"></h1>
+      <p class="tagline over">Lead players to what matters.</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="../bearing/demo/index.html">Try the live demo</a>
         <a class="btn btn-ghost" href="https://assetstore.unity.com/publishers/160196" rel="noopener">Rare Geometry on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+      </div>
+    </div>
+    <figure class="stage over" data-demo="turn"><div class="view can-drag" tabindex="0" role="group" aria-label="A view through Bearing. Drag, or press the left and right arrow keys, to turn around."><video data-clip="bearing" data-src="../assets/clip/bearing.mp4" poster="../assets/clip/bearing.webp" width="1600" height="900" muted playsinline preload="none"></video></div><figcaption class="stage-bar"><p>Drag to turn. The compass, the markers and the minimap follow.</p></figcaption></figure>
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      Compass, minimap, world markers and a full-screen map built from your level, with routes that follow your roads,
+      fast travel, fog of war and floors for buildings. Calm by default, styled your way.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0+</li>
@@ -63,24 +70,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Bearing</div>
-      <div class="shot-frame">
-        <img src="../assets/img/bearing/hero.jpg" width="1200" height="675"
-             alt="A low-poly island path with Bearing's compass bar across the top, an objective marker on the Watch Stone, and the minimap at the bottom left">
-      </div>
-      <figcaption>The Showcase demo: compass, objective marker and minimap, working together.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">Navigation in your scene in three steps</h2>
     </div>
+    <div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="#42D6C5" data-page="#F3F0E8" data-from=".product-hero .view"></div>
     <ol class="steps">
       <li>
         <h3>Run the Setup Wizard</h3>
@@ -98,108 +97,135 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Four looks, one view</h2>
+      <p>The compass, the minimap, the objective and the markers change together.</p>
+    </div>
+    <figure class="swap" data-demo="swap"><div class="picks" role="group" aria-label="Look"><button type="button" value="explorer" aria-pressed="true">Explorer</button><button type="button" value="tactical" aria-pressed="false">Tactical</button><button type="button" value="minimal" aria-pressed="false">Minimal</button><button type="button" value="holo" aria-pressed="false">Holo</button></div><div class="view"><div class="leaf is-on" data-leaf="explorer" data-line="Explorer."><img src="../assets/shot/bearing/explorer-960.webp" srcset="../assets/shot/bearing/explorer-960.webp 960w, ../assets/shot/bearing/explorer.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The compass, minimap, objective tracker and marker in the Explorer look" loading="lazy" decoding="async"></div><div class="leaf" data-leaf="tactical" data-line="Tactical, with a square minimap."><img data-src="../assets/shot/bearing/tactical-960.webp" data-srcset="../assets/shot/bearing/tactical-960.webp 960w, ../assets/shot/bearing/tactical.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same view in the Tactical look, with a square minimap"></div><div class="leaf" data-leaf="minimal" data-line="Minimal, for games that show very little."><img data-src="../assets/shot/bearing/minimal-960.webp" data-srcset="../assets/shot/bearing/minimal-960.webp 960w, ../assets/shot/bearing/minimal.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same view in the Minimal look, with thin lines"></div><div class="leaf" data-leaf="holo" data-line="Holo."><img data-src="../assets/shot/bearing/holo-960.webp" data-srcset="../assets/shot/bearing/holo-960.webp 960w, ../assets/shot/bearing/holo.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same view in the Holo look, with glowing outlines"></div><i class="crease" aria-hidden="true"></i></div><figcaption data-say aria-live="polite">Explorer.</figcaption></figure>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">Everything a player needs to find their way</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>A map built from your level</h3><span class="label">No overhead camera</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        <div class="spread"><img src="../assets/shot/bearing/level.webp" width="900" height="900" alt="An island seen from above, and beside it the map Bearing traced from it: coast, hills, paths, river and bridge" loading="lazy" decoding="async"><img src="../assets/shot/bearing/level-map.webp" width="900" height="900" alt="" loading="lazy" decoding="async"></div>
+        <div class="plate-text">
+          <h3>A map built from your level</h3>
+          <p class="plate-note">No overhead camera</p>
+          <ul>
           <li><strong>Traced from geometry:</strong> roads, rivers, bridges, buildings and coast, in a clean map style.</li>
           <li><strong>Floors for buildings:</strong> floor plans that switch as the player climbs; the minimap fits the building on entry.</li>
           <li><strong>No hard edges:</strong> past the map's edge the world carries on, or the view stops at it, or a themed surround frames it.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Compass and minimap</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/bearing/fantasy.webp" data-view="The Fantasy compass frame over a path, with the minimap and an objective marker"><img src="../assets/shot/bearing/fantasy-960.webp" srcset="../assets/shot/bearing/fantasy-960.webp 960w, ../assets/shot/bearing/fantasy.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The Fantasy compass frame over a path, with the minimap and an objective marker" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Compass and minimap</h3>
+          <ul>
           <li>Places, objectives and distances on the compass</li>
           <li>Bar, Open Rail, Fantasy and Sci-fi frames, straight or curved</li>
           <li>Turning or north-up minimap with route and moving entities</li>
           <li>Open water mode that points to the nearest shore</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>The full map</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/bearing/full-map.webp" data-view="The full map of the island with regions, the map key and a place card for the Watch Stone"><img src="../assets/shot/bearing/full-map-960.webp" srcset="../assets/shot/bearing/full-map-960.webp 960w, ../assets/shot/bearing/full-map.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The full map of the island with regions, the map key and a place card for the Watch Stone" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>The full map</h3>
+          <ul>
           <li>Regions in any shape, with progress</li>
           <li>Place cards with Track and Fast travel</li>
           <li>Search and a folding map key</li>
           <li>Player pins and stamps: name, icon, colour, move, delete</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Routes and travel</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/bearing/route.webp" data-view="A dashed route on the ground along a path, and the same route on the minimap"><img src="../assets/shot/bearing/route-960.webp" srcset="../assets/shot/bearing/route-960.webp 960w, ../assets/shot/bearing/route.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A dashed route on the ground along a path, and the same route on the minimap" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Routes and travel</h3>
+          <ul>
           <li>Routes that keep to roads and trails</li>
           <li>Shown on the ground, the minimap, the map and the compass</li>
           <li>Fast travel lands a few steps away, facing the place, on clear ground</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Discovery</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/bearing/lookout.webp" data-view="Fog of war on the full map, cleared in a circle round a lookout"><img src="../assets/shot/bearing/lookout-960.webp" srcset="../assets/shot/bearing/lookout-960.webp 960w, ../assets/shot/bearing/lookout.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="Fog of war on the full map, cleared in a circle round a lookout" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Discovery</h3>
+          <ul>
           <li>Fog of war that clears as players explore</li>
           <li>Lookouts that uncover the land around them</li>
           <li>Discovery banners and reveals</li>
           <li>A world scan that lights up what is near</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Calm by default, yours to change</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/bearing/options.webp" data-view="The in-game options for the map and HUD: sizes, markers, route, reduced motion, text size and high contrast"><img src="../assets/shot/bearing/options-960.webp" srcset="../assets/shot/bearing/options-960.webp 960w, ../assets/shot/bearing/options.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The in-game options for the map and HUD: sizes, markers, route, reduced motion, text size and high contrast" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Calm by default, yours to change</h3>
+          <ul>
           <li>Only the objective and nearby places show</li>
           <li>Four looks: Explorer, Tactical, Minimal and Holo</li>
           <li>In-game options with reduced motion, text size, high contrast and colour-blind palettes</li>
           <li>Mouse, gamepad and touch; 4:3, 21:9 and portrait layouts</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Built for your project</h3><span class="label">Editor tools</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        <figure class="shot"><div class="desk desk-2"><a href="../assets/shot/bearing/chart.webp" data-view="The Chart Table listing every place in the level"><img src="../assets/shot/bearing/chart.webp" width="600" height="846" alt="The Chart Table listing every place in the level" loading="lazy" decoding="async"></a><a href="../assets/shot/bearing/wizard.webp" data-view="The Setup Wizard checking a scene"><img src="../assets/shot/bearing/wizard.webp" width="400" height="846" alt="The Setup Wizard checking a scene" loading="lazy" decoding="async"></a></div></figure>
+        <div class="plate-text">
+          <h3>Built for your project</h3>
+          <ul>
           <li><strong>Chart Table:</strong> every place, region and route in one window.</li>
           <li><strong>Setup Wizard:</strong> checks your scene and adds what is missing.</li>
           <li><strong>Moving entities and sharing:</strong> trails, last known positions, shared pins and pings (Netcode for GameObjects sample).</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Included demo scenes</p>
       <h2 id="gallery-title">Play it in your browser, then in Unity</h2>
       <p>An island with regions, boats and a lookout; a valley with a two-floor house and fast travel; and a top-down 2D level.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/bearing/full-map.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Bearing's full map of the island with regions, a place card for the Watch Stone and the map key"></div>
-        <figcaption>The full map: regions, place cards and tracking</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/bearing/floors.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Watch House floor plan on the map, with the floor name at the top right"></div>
-        <figcaption>Floor plans for buildings</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/bearing/chart-table.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Chart Table window listing every place with its state, category and floor"></div>
-        <figcaption>The Chart Table: every place in one window</figcaption>
-      </figure>
+    <div class="mosaic">
+      <figure class="shot big"><a href="../assets/shot/bearing/hero.webp" data-view="The HUD, calm by default"><img src="../assets/shot/bearing/hero-960.webp" srcset="../assets/shot/bearing/hero-960.webp 960w, ../assets/shot/bearing/hero.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="The compass, minimap, objective and marker on a path to the Watch Stone" loading="lazy" decoding="async"></a><figcaption>The HUD, calm by default</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/discovery.webp" data-view="A new place, found"><img src="../assets/shot/bearing/discovery-960.webp" srcset="../assets/shot/bearing/discovery-960.webp 960w, ../assets/shot/bearing/discovery.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A banner for a new place: Old Ruins" loading="lazy" decoding="async"></a><figcaption>A new place, found</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/scan.webp" data-view="A world scan lights up what is near"><img src="../assets/shot/bearing/scan-960.webp" srcset="../assets/shot/bearing/scan-960.webp 960w, ../assets/shot/bearing/scan.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A blue ring spreading from the player and lighting up a tower" loading="lazy" decoding="async"></a><figcaption>A world scan lights up what is near</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/floors.webp" data-view="Floor plans for buildings"><img src="../assets/shot/bearing/floors-960.webp" srcset="../assets/shot/bearing/floors-960.webp 960w, ../assets/shot/bearing/floors.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A floor plan of the Watch House on the map" loading="lazy" decoding="async"></a><figcaption>Floor plans for buildings</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/pin.webp" data-view="Pins your players make"><img src="../assets/shot/bearing/pin-960.webp" srcset="../assets/shot/bearing/pin-960.webp 960w, ../assets/shot/bearing/pin.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The pin editor on the map: a name, an icon and a colour" loading="lazy" decoding="async"></a><figcaption>Pins your players make</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/entities.webp" data-view="Moving entities"><img src="../assets/shot/bearing/entities-960.webp" srcset="../assets/shot/bearing/entities-960.webp 960w, ../assets/shot/bearing/entities.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="Two boats at sea with their trail on the minimap" loading="lazy" decoding="async"></a><figcaption>Moving entities</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/sharing.webp" data-view="Shared pins and pings"><img src="../assets/shot/bearing/sharing-960.webp" srcset="../assets/shot/bearing/sharing-960.webp 960w, ../assets/shot/bearing/sharing.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A shared pin and a ping from another player" loading="lazy" decoding="async"></a><figcaption>Shared pins and pings</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/bearing/top-down.webp" data-view="Top-down levels too"><img src="../assets/shot/bearing/top-down-960.webp" srcset="../assets/shot/bearing/top-down-960.webp 960w, ../assets/shot/bearing/top-down.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A top-down 2D level with its minimap" loading="lazy" decoding="async"></a><figcaption>Top-down levels too</figcaption></figure>
+      <figure class="shot big"><a href="../assets/shot/bearing/island.webp" data-view="The whole island"><img src="../assets/shot/bearing/island-960.webp" srcset="../assets/shot/bearing/island-960.webp 960w, ../assets/shot/bearing/island.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="The whole island on the full map" loading="lazy" decoding="async"></a><figcaption>The whole island</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to fit your project</h2>
       <table class="spec-table">
         <tbody>
@@ -214,7 +240,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>The traced map draws what your level's geometry shows. A photo from above or your own picture works too.</li>
@@ -230,9 +255,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      <img class="cta-art" src="../assets/art/bearing-1024.webp" srcset="../assets/art/bearing-640.webp 640w, ../assets/art/bearing-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <div>
         <h2>Questions about Bearing?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>
@@ -245,70 +271,49 @@
   </div>
 </section>
 
-<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with Bearing</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="../bearing/docs/support.html"><span class="label">Docs</span><h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>
-      <a class="tile" href="https://discord.gg/AmpBDxRAKu" rel="noopener"><span class="label">Community</span><h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>
-      <a class="tile" href="https://github.com/raregeometry/Support/issues" rel="noopener"><span class="label">Bugs</span><h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>
-      <a class="tile" href="mailto:raregeometrysupport@gmail.com?subject=Bearing%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>raregeometrysupport@gmail.com</p></a>
-    </div>
+    <ul class="doors"><li><a href="../bearing/docs/support.html"><strong>Help and troubleshooting</strong><span>Common problems and their fixes, and what to include when you ask.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://discord.gg/AmpBDxRAKu" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://github.com/raregeometry/Support/issues" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="mailto:raregeometrysupport@gmail.com?subject=Bearing%20support"><strong>Email</strong><span>raregeometrysupport@gmail.com</span><i class="go" aria-hidden="true"></i></a></li></ul>
   </div>
 </section>
 
-<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-5"><article class="pcard p-shipready">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/shipready-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/shipready/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../shipready/index.html">Shipready</a></h3>
-          <p>Menus, settings, saves and playtest tools</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-snapbuild">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/snapbuild-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/snapbuild/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../snapbuild/index.html">Snapbuild</a></h3>
-          <p>World building from your own prefabs</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-interactra">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/interactra-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/interactra/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../interactra/index.html">Interactra</a></h3>
-          <p>Interaction and runtime building</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-responsive-fx">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/responsive-fx-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/responsive-fx/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../responsive-fx/index.html">Responsive FX</a></h3>
-          <p>Hit feedback, footsteps and surface impacts</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-photoworthy">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/photoworthy-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/photoworthy/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../photoworthy/index.html">Photoworthy</a></h3>
-          <p>Photo mode, photography gameplay and photo quests</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article></div>
+    <ol class="fan" aria-label="More products">
+      <li class="p-shipready"><a href="../shipready/index.html" aria-label="Shipready: Menus, settings, saves and playtest tools">
+        <img class="art" src="../assets/art/shipready-1024.webp" srcset="../assets/art/shipready-640.webp 640w, ../assets/art/shipready-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/shipready.svg" width="1612" height="354" alt="">
+        <span class="face"><img class="" src="../assets/brand/shipready.svg" width="1612" height="354" alt=""><span>Menus, settings, saves and playtest tools<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-snapbuild"><a href="../snapbuild/index.html" aria-label="Snapbuild: World building from your own prefabs">
+        <img class="art" src="../assets/art/snapbuild-1024.webp" srcset="../assets/art/snapbuild-640.webp 640w, ../assets/art/snapbuild-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt="">
+        <span class="face"><img class="" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt=""><span>World building from your own prefabs<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-interactra"><a href="../interactra/index.html" aria-label="Interactra: Interaction and runtime building">
+        <img class="art" src="../assets/art/interactra-1024.webp" srcset="../assets/art/interactra-640.webp 640w, ../assets/art/interactra-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/interactra.svg" width="1120" height="164" alt="">
+        <span class="face"><img class="" src="../assets/brand/interactra.svg" width="1120" height="164" alt=""><span>Interaction and runtime building<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-responsive-fx"><a href="../responsive-fx/index.html" aria-label="Responsive FX: Hit feedback, footsteps and surface impacts">
+        <img class="art" src="../assets/art/responsive-fx-1024.webp" srcset="../assets/art/responsive-fx-640.webp 640w, ../assets/art/responsive-fx-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt="">
+        <span class="face"><img class="" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt=""><span>Hit feedback, footsteps and surface impacts<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-photoworthy"><a href="../photoworthy/index.html" aria-label="Photoworthy: Photo mode, photography gameplay and photo quests">
+        <img class="art" src="../assets/art/photoworthy-1024.webp" srcset="../assets/art/photoworthy-640.webp 640w, ../assets/art/photoworthy-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt="">
+        <span class="face"><img class="" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt=""><span>Photo mode, photography gameplay and photo quests<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+    </ol>
   </div>
 </section>
 
@@ -357,6 +362,7 @@
   </div>
 </footer>
 </div>
+<script src="../assets/fold.js" defer></script>
 <script src="../assets/site.js" defer></script>
 
 </body>

@@ -837,16 +837,6 @@ def icon_img(root, slug, size):
             f'loading="lazy" decoding="async">')
 
 
-def home_img(root, slug, part, alt, cls, lazy=True):
-    path = SITE / "assets" / "img" / "home" / f"{slug}-{part}.jpg"
-    if not path.exists():
-        return ""
-    width, height = jpeg_size(path)
-    lazy_attr = ' loading="lazy" decoding="async"' if lazy else ""
-    return (f'<img class="{cls}" src="{root}assets/img/home/{slug}-{part}.jpg" width="{width}" height="{height}" '
-            f'alt="{html.escape(alt)}"{lazy_attr}>')
-
-
 def jpeg_size(path):
     """Width and height of a JPEG, read from its header (so the build needs no image library)."""
     data = path.read_bytes()
@@ -860,22 +850,6 @@ def jpeg_size(path):
             return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
         i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
     return 16, 10
-
-
-def product_card(root, p, heading="h3", lazy=True):
-    """One picture card: a real capture, the product's icon, its name and one line. The whole card is the link."""
-    slug = p["slug"]
-    art = LINEUP_ART.get(slug, {})
-    shot = home_img(root, slug, "card", "", "pcard-img", lazy)
-    return f"""<article class="pcard p-{slug}">
-        <div class="pcard-shot">{shot}</div>
-        <div class="pcard-body">
-          {icon_img(root, slug, 52)}
-          <{heading}><a href="{root}{slug}/index.html">{html.escape(p['name'])}</a></{heading}>
-          <p>{html.escape(art.get('line') or p['summary'])}</p>
-          {status_pill(p)}
-        </div>
-      </article>"""
 
 
 # Products whose web demo was withdrawn (Mark, 23 Nov 2026): never link a demo for these, even if a demo folder exists.
@@ -901,12 +875,12 @@ def wordmark(root, slug, alt="", cls="wordmark"):
     return f'<img class="{cls}" src="{root}assets/brand/{slug}.svg" width="{width}" height="{height}" alt="{html.escape(alt)}">'
 
 
-def posters(root):
-    """The home page's index: one folded paper poster per product. The whole poster is the link."""
+def posters(root, skip=""):
+    """One folded paper poster per product. The whole poster is the link. skip: the product whose page this is."""
     items = []
     for p in lineup_order():
         slug = p["slug"]
-        if slug not in SHEETS:
+        if slug not in SHEETS or slug == skip:
             continue
         items.append(f"""<li class="p-{slug}"><a href="{root}{slug}/index.html" aria-label="{html.escape(p['name'])}: {html.escape(LINEUP_ART[slug]['line'])}">
         <img class="art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
@@ -954,7 +928,159 @@ def stage(root, slug):
     return f'<figure class="stage over" data-demo="{kind}">{view}<figcaption class="stage-bar">{bar}</figcaption></figure>'
 
 
+# ---- Real captures on the product pages: assets/shot/<product>/<name>.webp, and <name>-960.webp when it is a whole
+# screen. In a page: {{shot:name|what it shows|caption}}, {{window:name|what it shows}}, {{compare:...}}, {{scrub:...}}. ----
+
+def webp_size(path):
+    """Width and height of a WebP picture, read from its header."""
+    d = path.read_bytes()[:40]
+    if d[12:16] == b"VP8X":
+        return int.from_bytes(d[24:27], "little") + 1, int.from_bytes(d[27:30], "little") + 1
+    if d[12:16] == b"VP8L":
+        bits = int.from_bytes(d[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+
+
+def capture(root, slug, name, alt, sizes="(max-width: 760px) 100vw, 46vw", cls="", lazy=True, late=False):
+    """One capture as an <img>. late: assets/site.js fetches it when the visitor gets near."""
+    folder = SITE / "assets" / "shot" / slug
+    width, height = webp_size(folder / f"{name}.webp")
+    full = f"{root}assets/shot/{slug}/{name}.webp"
+    small = f"{root}assets/shot/{slug}/{name}-960.webp"
+    source = f'src="{full}"'
+    if (folder / f"{name}-960.webp").exists():
+        source = f'src="{small}" srcset="{small} 960w, {full} {width}w" sizes="{sizes}"'
+    if late:
+        source = re.sub(r"\b(src|srcset)=", r"data-\1=", source)
+    return (f'<img{f' class="{cls}"' if cls else ""} {source} width="{width}" height="{height}" alt="{html.escape(alt)}"'
+            f'{' loading="lazy" decoding="async"' if lazy and not late else ""}>')
+
+
+TILE = {"": "(max-width: 760px) 100vw, 32vw", "half": "(max-width: 760px) 100vw, 46vw", "big": "(max-width: 760px) 100vw, 62vw"}
+
+
+def shot(root, slug, name, alt, caption="", size=""):
+    """A capture that opens full size (assets/site.js turns the link into a viewer). size: half or big in a gallery."""
+    return (f'<figure class="shot{" " + size if size else ""}"><a href="{root}assets/shot/{slug}/{name}.webp" data-view="{html.escape(caption or alt)}">'
+            f'{capture(root, slug, name, alt, TILE[size])}</a>{f"<figcaption>{caption}</figcaption>" if caption else ""}</figure>')
+
+
+def window(root, slug, *parts):
+    """Editor windows standing on a sheet of the product's colour: name|what it shows for each, then perhaps a caption
+    and a size. One wide window, or two tall ones side by side."""
+    parts = list(parts)
+    size = parts.pop() if parts[-1] in TILE else ""
+    caption = parts.pop() if len(parts) % 2 else ""
+    pairs = list(zip(parts[::2], parts[1::2]))
+    inner = "".join(f'<a href="{root}assets/shot/{slug}/{name}.webp" data-view="{html.escape(caption or alt)}">{capture(root, slug, name, alt)}</a>'
+                    for name, alt in pairs)
+    return (f'<figure class="shot{" " + size if size else ""}"><div class="desk desk-{len(pairs)}">{inner}</div>'
+            f'{f"<figcaption>{caption}</figcaption>" if caption else ""}</figure>')
+
+
+def compare(root, slug, before, after, before_label, after_label, alt, start="50"):
+    """Two captures of the same view, one over the other. Drag the fold to see more of either."""
+    return (f'<figure class="compare" data-demo="compare" style="--at:{start}"><div class="view">'
+            f'{capture(root, slug, after, alt)}{capture(root, slug, before, "", cls="before")}<i class="crease" aria-hidden="true"></i>'
+            f'<i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">{before_label}</span><span class="tag tag-b" aria-hidden="true">{after_label}</span>'
+            f'<input type="range" min="0" max="100" value="{start}" aria-label="{html.escape(before_label)} or {html.escape(after_label)}: drag to compare">'
+            f'</div></figure>')
+
+
+def scrub(root, slug, names, alt, label):
+    """Several captures of one moment in order. Drag along to go through them."""
+    names = names.split()
+    pictures = "".join(capture(root, slug, n, alt if i == 0 else "", cls="is-on" if i == 0 else "") for i, n in enumerate(names))
+    return (f'<figure class="scrub" data-demo="scrub"><div class="view">{pictures}</div>'
+            f'<label class="scrub-bar"><span>{label}</span><input type="range" min="0" max="{len(names) - 1}" step="1" value="0"></label></figure>')
+
+
+def spread(root, slug, left, right, alt):
+    """Two square pictures side by side, like an open map."""
+    return f'<div class="spread">{capture(root, slug, left, alt)}{capture(root, slug, right, "")}</div>'
+
+
+PICTURES = {"shot": shot, "window": window, "compare": compare, "scrub": scrub, "spread": spread}
+
+# The second thing to play with on a product's page: one picture, several versions of it.
+# slug: (what the row of buttons is called, [(capture, button, what it shows, line under it, editor window)])
+SWAPS = {
+    "shipready": ("Save menu style", [
+        ("style-dark", "Dark", "The Load Game menu in the Dark style: three saves, each with a picture, a place and the play time", "Dark, the one to start from."),
+        ("style-light", "Light", "The same Load Game menu in the Light style", "Light."),
+        ("style-fantasy", "Fantasy", "The same Load Game menu in the Fantasy style, on parchment", "Fantasy, on parchment."),
+        ("style-sci-fi", "Sci-fi", "The same Load Game menu in the Sci-fi style, dark with cyan lines", "Sci-fi."),
+        ("style-cozy", "Cozy", "The same Load Game menu in the Cozy style, in soft pastels", "Cozy, in soft pastels."),
+        ("style-minimal", "Minimal", "The same Load Game menu in the Minimal style, black with thin lines", "Minimal."),
+    ]),
+    "snapbuild": ("Tool", [
+        ("stamp", "Stamp", "A house shown as a see-through ghost about to be stamped into a street", "Pick a prefab, click, and it snaps to the grid and its neighbours.", "w-stamp"),
+        ("rooms", "Rooms", "A whole building shown as a ghost while its outline is dragged", "Drag a rectangle and a whole building goes down.", "w-rooms"),
+        ("road-ghost", "Roads", "A road being drawn along the grid, joining the street", "Drag along the grid: straights, corners and junctions join themselves.", "w-roads"),
+        ("brush", "Brush", "Trees painted with the brush, its circle on the last dab", "Paint woods, bushes or rocks.", "w-brush"),
+        ("fill", "Fill", "A solar farm laid edge to edge", "Tile an area in one drag.", "w-fill"),
+        ("spline", "Spline", "A stone path laid along a curve inside a fenced park", "Paths and fences follow your lines.", "w-spline"),
+        ("street", "Street", "Street lights and bins along both sides of a road", "Lights, bins and benches down both sides of a road.", "w-street"),
+        ("signs", "Signs", "Shop signs on walls and arrows painted on the road", "Signs with your own text, and road markings.", "w-signs"),
+        ("cables", "Cables", "Cables sagging between telegraph poles along a road", "Power lines and bunting that sag.", "w-cables"),
+        ("gravity", "Physics", "Traffic cones dropped and settled against each other", "Drop pieces and let them settle.", "w-gravity"),
+        ("radial", "Repeat", "Parasols copied in a ring round a planter", "Mirror, row or ring.", "w-radial"),
+        ("clipping", "Clipping", "Pieces clipping into a wall, outlined and listed", "Find pieces that clip, and jump to each one.", "w-clipping"),
+    ]),
+    "bearing": ("Look", [
+        ("explorer", "Explorer", "The compass, minimap, objective tracker and marker in the Explorer look", "Explorer."),
+        ("tactical", "Tactical", "The same view in the Tactical look, with a square minimap", "Tactical, with a square minimap."),
+        ("minimal", "Minimal", "The same view in the Minimal look, with thin lines", "Minimal, for games that show very little."),
+        ("holo", "Holo", "The same view in the Holo look, with glowing outlines", "Holo."),
+    ]),
+    "interactra": ("Moment", [
+        ("saved", "Before saving", "A house with a powered door, a lever, a lamp and furniture, before saving", "Built by a player: walls, a powered door, its lever and a lamp."),
+        ("cleared", "Cleared", "The same place with everything that was built gone", "The same place, with everything that was built taken away."),
+        ("loaded", "After loading", "The same house again after loading", "One load, and it is all back."),
+    ]),
+    "responsive-fx": ("Look", [
+        ("arcade", "Arcade Punch", "A sword hit on armour with a big red 33 and a burst of lines", "Arcade Punch: big numbers with a burst."),
+        ("classic", "Classic", "The same hit with a plain golden number", "Classic: a golden number, nothing else in the way."),
+        ("fantasy", "Fantasy Relic", "The same hit with the number in a golden ring", "Fantasy Relic: the number in a golden ring."),
+        ("tactical", "Tactical Clean", "The same hit with a small blue number in a frame", "Tactical Clean: small, blue and quiet."),
+    ]),
+    "photoworthy": ("Camera", [
+        ("body-slr", "SLR", "A horse seen through an SLR viewfinder with focus points", "An SLR viewfinder, with focus points and exposure."),
+        ("body-back", "Camera back", "The same horse on the screen of a digital camera, with its dials", "The screen and dials of a digital camera."),
+        ("body-phone", "Phone", "The same horse on a phone's camera screen", "A phone, held sideways."),
+        ("body-camcorder", "Camcorder", "The same horse in a camcorder's screen with REC and a clock", "A camcorder, recording."),
+        ("body-instant", "Instant", "The same horse in the square window of an instant camera", "An instant camera. Its prints develop in the player's hand."),
+        ("body-rangefinder", "Rangefinder", "The same horse through a rangefinder with bright frame lines", "A rangefinder, with bright frame lines."),
+        ("body-disposable", "Disposable", "The same horse through the small window of a yellow disposable camera", "A disposable, with a scratched little window."),
+        ("body-booth", "Photo booth", "The same horse in a photo booth between red curtains", "A photo booth that prints a strip of four."),
+    ]),
+}
+
+
+def swap(root, slug):
+    """The picture with its row of choices. The first choice shows without any script."""
+    label, choices = SWAPS[slug]
+    leaves = []
+    for i, (name, title, alt, line, *side) in enumerate(choices):
+        late = i > 0
+        panel = capture(root, slug, side[0], "", cls="side", late=late) if side else ""
+        leaves.append(f'<div class="leaf{"" if late else " is-on"}" data-leaf="{name}" data-line="{html.escape(line)}">'
+                      f'{capture(root, slug, name, alt, "(max-width: 900px) 100vw, 84vw", late=late)}{panel}</div>')
+    kind = " swap-side" if len(choices[0]) > 4 else ""
+    return (f'<figure class="swap{kind}" data-demo="swap">{picks(label, [(c[0], c[1]) for c in choices], choices[0][0])}'
+            f'<div class="view">{"".join(leaves)}<i class="crease" aria-hidden="true"></i></div>'
+            f'<figcaption data-say aria-live="polite">{html.escape(choices[0][3])}</figcaption></figure>')
+
+
 MODEL = {"shipready": "sail", "snapbuild": "house", "bearing": "compass", "interactra": "lever", "responsive-fx": "impact", "photoworthy": "frame"}
+
+
+def paper(slug, side="left", start="", to=".stage"):
+    """The place where the strip folds into this product's paper model (assets/fold.js draws it)."""
+    accent, deep = SHEETS[slug]
+    return (f'<div class="fold-slot" data-fold="{MODEL[slug]}" data-side="{side}" data-accent="{accent}" data-page="{deep}"'
+            f'{f' data-from="{start}"' if start else ""} data-to="{to}"></div>')
 
 
 def chapters(root):
@@ -976,7 +1102,7 @@ def chapters(root):
         rows.append(f"""<section class="chapter sheet-product p-{slug} chapter-side-{side}" id="{slug}" data-sheet data-name="{html.escape(p['short'])}" data-accent="{accent}" aria-labelledby="{slug}-title">
   <div class="chapter-row">
     <div class="chapter-text">
-      <div class="fold-slot" data-fold="{MODEL[slug]}" data-side="{side}" data-accent="{accent}" data-page="{deep}" data-from="{before}" data-to=".stage"></div>
+      {paper(slug, side, before)}
       <h2 class="over" id="{slug}-title" data-in>{wordmark(root, slug, p['name'])}</h2>
       <h3 class="over" data-in>{html.escape(art['tagline'])}</h3>
       <ul class="ticks over" data-in>{ticks}</ul>
@@ -1086,7 +1212,7 @@ def og_image(path):
 
 def body_class(path):
     """A product's pages carry its class (p-<slug>), which sets its accent colour in styles.css."""
-    slug = path.split("/")[0]
+    slug = path.split("/")[0].replace("prefab-builder", "snapbuild")  # what it is called now
     return f' class="p-{slug}"' if "/" in path and slug in LINEUP_ART else ""
 
 
@@ -1140,98 +1266,124 @@ def page(root, active, title, description, body, path, scripts=""):
 """
 
 
+def product_parts(root, slug):
+    """What a product's own page gets from here: its paper model, wordmark, tagline and the live part of the hero."""
+    if slug not in SHEETS:
+        return {}  # the retired kits keep only their manuals
+    name = next(p["name"] for p in PRODUCTS if p["slug"] == slug)
+    return {
+        "paper": paper(slug), "wordmark": wordmark(root, slug, name), "tagline": html.escape(LINEUP_ART[slug]["tagline"]),
+        "stage": stage(root, slug), "swap": swap(root, slug),
+        "poster": f'<img class="cta-art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" '
+                  f'sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">',
+        "rule": f'<div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="{SHEETS[slug][0]}" data-page="#F3F0E8" data-from=".product-hero .view"></div>',
+    }
+
+
 def fill(text, root, slug=""):
     """Replaces {{name}} placeholders in a page fragment. slug: the kit the page is about, left out of {{more_from}}."""
     values = {
         "more_from": more_from(root, slug),
         "root": root, "store": STORE_URL, "store_shipready": SHIPREADY_STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
         "version": PREFAB_VERSION, "external": ICON_EXTERNAL,
-        "discord_tile": discord_tile(), "issues_tile": issues_tile(root), "discord_button": discord_button(),
-        "support": support_section(root, slug),
+        "discord_button": discord_button(), "support": support_section(root, slug), "help_doors": help_doors(root),
+        "help_products": help_products(root), "rule": '<div class="fold-slot fold-rule" data-fold="rule" data-page="#F3F0E8"></div>',
         "posters": posters(root), "chapters": chapters(root), "go": GO,
+        **product_parts(root, slug),
         "monogram": (SITE / "assets" / "brand" / "monogram.svg").read_text(encoding="utf-8").strip(),
         "discord": DISCORD_URL, "issues": ISSUES_URL,
     }
+    text = re.sub(r"\{\{(shot|window|compare|scrub|spread):([^}]+)\}\}",
+                  lambda m: PICTURES[m.group(1)](root, slug, *[part.strip() for part in m.group(2).split("|")]), text)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], text)
 
 
 def more_from(root, slug):
-    """The other products, as picture cards linking to their pages (Shipping Standard: cross-link every product)."""
-    cards, named = [], set()
-    for p in lineup_order():
-        named.add(p["name"])
-        if p["slug"] == slug:
-            continue
-        cards.append(product_card(root, p))
-    for name, accent, status, line in COMING:
-        if name in named:
-            continue
-        cards.append(f'<article class="product product-planned {accent}"><div class="product-top">'
-                     f'<span class="pill{" pill-dev" if status == "In development" else ""}">{status}</span></div>'
-                     f'<h3>{html.escape(name)}</h3><p>{html.escape(line)}</p></article>')
-    return f"""<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+    """The other products, as folded posters linking to their pages (Shipping Standard: cross-link every product)."""
+    return f"""<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-{len(cards)}">{"".join(cards)}</div>
+    <ol class="fan" aria-label="More products">
+      {posters(root, slug)}
+    </ol>
   </div>
 </section>"""
+
+
+def door(href, title, line, more=""):
+    """One way to get help: a whole row is the link."""
+    return f'<li><a href="{href}"{more}><strong>{title}</strong><span>{line}</span>{GO}</a></li>'
+
+
+def help_doors(root, slug="", subject="Rare%20Geometry"):
+    """Every way to get help, best first. slug: a product whose manual has its own help page."""
+    if slug and (SITE / slug / "docs" / "support.html").exists():
+        first = door(f"{root}{slug}/docs/support.html", "Help and troubleshooting", "Common problems and their fixes, and what to include when you ask.")
+    elif slug:
+        first = door(f"{root}support/index.html", "Support page", "Every way to get help with Rare Geometry tools, in one place.")
+    else:
+        first = door(f"{root}docs/index.html", "Documentation", "A quick start and a page for every feature, for every product.")
+    rows = [first]
+    if DISCORD_URL:
+        rows.append(door(DISCORD_URL, "Discord", "Ask questions, share what you build, hear about updates first.", ' rel="noopener"'))
+    if ISSUES_URL:
+        rows.append(door(ISSUES_URL, "Report a bug", "Open an issue on GitHub and follow it until it is fixed.", ' rel="noopener"'))
+    rows.append(door(f"mailto:{EMAIL}?subject={subject}%20support", "Email", EMAIL))
+    return f'<ul class="doors">{"".join(rows)}</ul>'
+
+
+# Where each product's "Copy system info" is, as its own manual says it
+SYSTEM_INFO = {
+    "shipready": "The <strong>?</strong> in any Shipready window, then <strong>Copy system info</strong>",
+    "snapbuild": "In the Level Builder: <strong>&#8942; &gt; Copy support info</strong>",
+    "bearing": "<strong>Tools &gt; Bearing &gt; Help and Support</strong>",
+    "interactra": "<strong>Tools &gt; Interactra &gt; Help and Support</strong>",
+    "responsive-fx": "<strong>Tools &gt; Responsive FX &gt; Help and Support</strong>",
+    "photoworthy": "<strong>Tools &gt; Photoworthy &gt; Help and Support</strong>",
+}
+
+
+def help_products(root):
+    """The support page: one row per product, with where its system info is and links to its own answers."""
+    rows = []
+    for p in lineup_order():
+        slug = p["slug"]
+        if slug not in SYSTEM_INFO:
+            continue
+        parts = p.get("troubleshooting") or [("troubleshooting.html", "")]
+        fixes = "".join(f'<a href="{root}{slug}/docs/{out}">{"Troubleshooting" if not part else part}</a>'
+                        for out, part in parts if (SITE / slug / "docs" / out).exists())
+        if len(parts) > 1:
+            fixes = f'<span>Troubleshooting:</span>{fixes}'
+        rows.append(f'<li class="p-{slug}"><h3>{wordmark(root, slug, p["name"])}</h3><p>{SYSTEM_INFO[slug]}</p>'
+                    f'<div class="row-links"><a href="{root}{slug}/docs/index.html">Manual</a>{fixes}</div></li>')
+    return f'<ul class="lineup">{"".join(rows)}</ul>'
 
 
 def support_section(root, slug):
-    """A Support block for a kit's own page: its docs help page, Discord, the bug tracker and email, in one row."""
+    """A Support block for a product's own page: its docs help page, Discord, the bug tracker and email."""
     product = next((p for p in PRODUCTS if p["slug"] == slug), None)
     if not product:
         return ""
-    name = product["name"]
-    subject = name.replace("All In One ", "").replace(" ", "%20")
-    # Kits still in development may already have their manual built (linked from their page): use its Support page
-    has_docs = (SITE / slug / "docs" / "support.html").exists()
-    docs = (f'<a class="tile" href="{root}{slug}/docs/support.html"><span class="label">Docs</span>'
-            '<h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>'
-            if has_docs else
-            f'<a class="tile" href="{root}support/index.html"><span class="label">Help</span>'
-            '<h3>Support page</h3><p>Every way to get help with Rare Geometry tools, in one place.</p></a>')
-    return f"""<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+    subject = product["name"].replace("All In One ", "").replace(" ", "%20")
+    return f"""<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with {product.get("the", "the ")}{html.escape(product["short"])}</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      {docs}
-      {discord_tile()}
-      {issues_tile(root)}
-      <a class="tile" href="mailto:{EMAIL}?subject={subject}%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>{EMAIL}</p></a>
-    </div>
+    {help_doors(root, slug, subject)}
   </div>
 </section>"""
-
-
-def discord_tile():
-    if DISCORD_URL:
-        return (f'<a class="tile" href="{DISCORD_URL}" rel="noopener"><span class="label">Community</span>'
-                '<h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>')
-    return ('<div class="tile tile-soon"><span class="label">Community <span class="pill">Soon</span></span>'
-            '<h3>Discord</h3><p>A server for questions, show and tell, and update news is being set up.</p></div>')
 
 
 def discord_button():
     if DISCORD_URL:
         return f'<a class="btn" href="{DISCORD_URL}" rel="noopener">Join the Discord {ICON_EXTERNAL}</a>'
     return f'<a class="btn" href="mailto:{EMAIL}">Email us</a>'
-
-
-def issues_tile(root):
-    if ISSUES_URL:
-        return (f'<a class="tile" href="{ISSUES_URL}" rel="noopener"><span class="label">Bugs</span>'
-                '<h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>')
-    return ('<div class="tile tile-soon"><span class="label">Bugs <span class="pill">Soon</span></span>'
-            '<h3>Public bug tracker</h3><p>A GitHub issue tracker is on the way. Until then, email bug reports.</p></div>')
 
 
 # ---- Pictures in the manuals. The site adds these to a product's docs pages; the words still come from the
@@ -1496,15 +1648,6 @@ HAND_PAGES = [
 ]
 
 
-def title_with_icon(body, root, kit):
-    """Puts the product's icon beside the first <h1> of its page (the hero title)."""
-    icon = icon_img(root, kit["slug"], 72).replace(' loading="lazy" decoding="async"', "")
-    if not icon:
-        return body
-    return re.sub(r"<h1>(.*?)</h1>", lambda m: f'<div class="product-title">{icon}<h1>{m.group(1)}</h1></div>',
-                  body, count=1, flags=re.S)
-
-
 def build_pages():
     by_slug = {p["slug"]: p for p in PRODUCTS}
     for fragment, out, root, active, title, description in HAND_PAGES:
@@ -1512,29 +1655,36 @@ def build_pages():
         if kit and retired(kit):
             continue
         body = fill((PAGES / fragment).read_text(encoding="utf-8"), root, out.split("/")[0] if "/" in out else "")
-        if kit and kit["slug"] in LINEUP_ART:
-            body = title_with_icon(body, root, kit)
         write(out, page(root, active, title, description, body, out))
     write_redirects()
     apply_doc_images()
     build_docs_hub()
-    sync_footers()
+    refresh_manuals()
 
 
-def sync_footers():
-    """Docs pages are only regenerated with --docs, so give every page already on the site today's footer (the kit list
-    in it changes whenever a kit is added)."""
-    for path in SITE.rglob("*.html"):
-        rel = path.relative_to(SITE)
-        if rel.parts[0] in ("tools", "assets", ".git"):
-            continue
+def refresh_manuals():
+    """Puts every manual page already on the site into today's frame (header, band, sidebar, footer). Its words, its
+    list of pages and its place in the search stay exactly as they are: those only change with --docs."""
+    by_slug = {p["slug"]: p for p in PRODUCTS}
+    count = 0
+    for path in sorted(SITE.glob("*/docs/*.html")):
         text = path.read_text(encoding="utf-8")
-        start, end = text.find('<footer class="site-footer">'), text.find("</footer>")
-        if start < 0 or end < 0:
-            continue
-        new = text[:start] + footer("../" * (len(rel.parts) - 1)) + text[end + len("</footer>"):]
+        if "docs-shell" not in text:
+            continue  # a redirect
+        slug, out = path.parent.parent.name, path.name
+        find = lambda pattern: re.search(pattern, text, re.S)
+        title = html.unescape(find(r'<meta property="og:title" content="(.*?)">')[1])
+        description = html.unescape(find(r'<meta name="description" content="(.*?)">')[1])
+        links = find(r'<nav class="docs-nav"[^>]*><div class="docs-links">(.*?)</div>\s*<details>')[1]
+        article = find(r'<article class="prose" id="doc">\n(.*?)\n?</article>')[1]
+        toc = find(r'<nav class="docs-toc".*?</nav>')[0]
+        version = find(r'<span class="pill[^"]*">v([\d.]+)</span>')[1]
+        product = dict(by_slug[slug], version=version)
+        new = manual_page(product, out, title, description, links, article, toc)
         if new != text:
             path.write_text(new, encoding="utf-8")
+            count += 1
+    print("manual pages refreshed:", count)
 
 
 def write(out, text):
@@ -1562,61 +1712,66 @@ def troubleshooting_cards(product):
                        f'<span>Answers to the most common problems.</span></a>' for out, part in parts)
 
 
+# What each manual opens with on docs/index.html: its quick start, then the three pages people look for first
+HUB_LINKS = {
+    "shipready": [("", "Quick start", "Menus, settings and saves in about five minutes"),
+                  ("launch-desk.html", "Launch Desk", "Connect your game, its look and its readiness"),
+                  ("make-it-yours.html", "Make it yours", "Everything players see and where you change it"),
+                  ("readiness.html", "Ship Readiness Checker", "What it checks, and writing your own checks")],
+    "snapbuild": [("", "Getting started", "Installing, render pipelines and the menu"),
+                  ("place-tab.html", "Place tools", "Stamp, brush, rows, roads and fill"),
+                  ("dress-tab.html", "Dress a street", "Furniture, signs, decals, cables and fences"),
+                  ("shortcuts.html", "Keyboard shortcuts", "Every key and mouse control")],
+    "bearing": [("", "Quick start", "Waypoints in your own scene in about five minutes"),
+                ("map.html", "Maps", "The minimap and the full-screen map"),
+                ("chart-table.html", "Chart Table", "Places, states, chains and fast travel"),
+                ("fit-your-game.html", "Fit it into your game", "With your own controller, cameras, UI and saves")],
+    "interactra": [("", "Quick start", "Your first working door in five minutes"),
+                   ("ways-to-interact.html", "Ways to interact", "Press, hold, mash, grab, gaze and touch"),
+                   ("build-feel-and-wiring.html", "Build feel and wires", "Build animations, blueprints and wire looks"),
+                   ("saving-and-integrations.html", "Saving and integrations", "Every object, with any save system")],
+    "responsive-fx": [("", "Quick start", "Four short paths: do the one you need first"),
+                      ("surfaces.html", "Surfaces and responses", "Wood, stone and metal, each with its own answer"),
+                      ("hit-recipe-studio.html", "Hit Recipe Studio", "One hit reaction as a timeline"),
+                      ("feedback-player.html", "Feedback Player", "For every other moment: a pickup, a jump, a button")],
+    "photoworthy": [("", "Quick start", "A first photo in about five minutes, no code"),
+                    ("cameras.html", "Cameras and photo mode", "Two ways to take photos, with film and lens"),
+                    ("scoring.html", "Scoring", "Every point has a reason a player can read"),
+                    ("requests.html", "Photo requests", "A quest for a photo")],
+}
+
+
 def build_docs_hub():
-    """docs/index.html: every kit's documentation in one place."""
-    cards = []
-    for p in current_products():
-        if p["status"] not in ("live", "ready", "coming soon"):
+    """docs/index.html: every product's manual in one place, with one search over all of them."""
+    rows, slugs = [], []
+    for p in lineup_order():
+        slug = p["slug"]
+        if slug not in SHEETS or not (SITE / slug / "docs" / "index.html").exists():
             continue
-        if not (SITE / p["slug"] / "docs" / "index.html").exists():
-            continue
-        d = f"../{p['slug']}/docs/"
-        pill = f'<span class="pill pill-live">v{p["version"]}</span>' if p["status"] == "live" else \
-            f'<span class="pill">v{p["version"]}</span>' if p["status"] == "ready" else \
-            f'<span class="pill pill-dev">v{p["version"]}, coming soon to the Asset Store</span>'
-        links = p.get("hub_links") or [
-            ("index.html#quick-start", "Quick start", "From import to your first result in minutes"),
-            ("shortcuts.html", "Keyboard shortcuts", "Every key and mouse control"),
-            ("troubleshooting.html", "Troubleshooting", "Common problems and their fixes"),
-            ("changelog.html", "Changelog", "What changed in each version"),
-        ]
-        # Only pages this kit's manual has (not every kit has a shortcuts page)
-        links = [l for l in links if (SITE / p["slug"] / "docs" / l[0].split("#")[0]).exists()]
-        link_items = "\n    ".join(f'<li><a href="{d}{href}"><strong>{t}</strong><span>{line}</span></a></li>' for href, t, line in links)
-        cards.append(f"""<article class="product product-flag {p['accent']} p-{p['slug']}">
-  <div class="flag-copy">
-    <div class="product-top">{pill}</div>
-    <div class="show-title">{icon_img('../', p['slug'], 56)}<h2>{p['name']}</h2></div>
+        slugs.append(slug)
+        d = f"../{slug}/docs/"
+        links = [(start_page(p), *l[1:]) if n == 0 else l for n, l in enumerate(HUB_LINKS[slug])]
+        items = "".join(f'<li><a href="{d}{href}"><strong>{t}</strong><span>{line}</span></a></li>' for href, t, line in links)
+        rows.append(f"""<section class="manual sheet-product p-{slug}" data-sheet aria-labelledby="{slug}-manual">
+  <img class="band-art" src="../assets/art/{slug}-1024.webp" srcset="../assets/art/{slug}-640.webp 640w, ../assets/art/{slug}-1024.webp 1024w" sizes="(max-width: 760px) 100vw, 34vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+  <div class="manual-main">
+    <h2 id="{slug}-manual">{wordmark('../', slug, p['name'])}</h2>
     <p>{p['summary']}</p>
-    <div class="btn-row">
-      <a class="btn" href="{d}index.html">Open the documentation</a>
-      <a class="btn btn-ghost" href="{d}{start_page(p)}">Getting started</a>
-    </div>
+    <div class="btn-row"><a class="btn" href="{d}index.html">Open the manual</a><span class="pill{' pill-live' if p['status'] == 'live' else ''}">v{p['version']}</span></div>
   </div>
-  <ul class="doc-links">
-    {link_items}
-  </ul>
-</article>""")
-    soon = "".join(
-        f'<article class="product product-planned {accent}"><div class="product-top"><h3>{html.escape(name)}</h3>'
-        f'<span class="pill{" pill-dev" if status == "In development" else ""}">{status}</span></div>'
-        f'<p>Its documentation goes up here the day it launches.</p></article>'
-        for name, accent, status, _ in COMING)
-    body = f"""<section class="product-hero blueprint">
-  <div class="wrap hero-copy">
-    <p class="label label-accent">Documentation</p>
-    <h1>Learn every kit, tool by tool</h1>
+  <ul class="manual-links">{items}</ul>
+</section>""")
+    body = f"""<section class="section hub-top" data-sheet>
+  <div class="wrap over">
+    <h1>Every product, tool by tool</h1>
     <p class="lead">Step-by-step guides, a page for every feature, and the full shortcut list, kept in step with what ships in each package.</p>
+    {docs_search("Search all six manuals", " ".join(slugs))}
   </div>
 </section>
-<section class="section">
-  <div class="wrap products">
-    {"".join(cards)}
-    {soon}
-  </div>
-</section>"""
+{"".join(rows)}"""
     write("docs/index.html", page("../", "docs", "Documentation",
-                                  "Documentation for every Rare Geometry Unity tool.", body, "docs/index.html"))
+                                  "Documentation for every Rare Geometry Unity tool.", body, "docs/index.html",
+                                  '<script src="../assets/docs.js" defer></script>'))
 
 
 # ---- Docs: a kit's offline Documentation/*.md as a documentation site ----
@@ -1846,20 +2001,59 @@ def docs_nav(groups, current):
     return links
 
 
-def docs_side(product, groups, current):
-    links = docs_nav(groups, current)
-    return f"""<aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">{html.escape(product['short'])} docs</a><span class="pill">v{product['version']}</span>{'' if product['status'] in ('live', 'ready') else '<span class="pill pill-dev">Coming soon</span>'}</div>
-  <div class="docs-search" hidden>
-    <label class="sr-only" for="docs-q">Search the documentation</label>
-    <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+def docs_search(label="Search this manual", manuals=""):
+    """The search box. It only shows when assets/docs.js runs. manuals: the products to search, for the page of all manuals."""
+    return f"""<div class="docs-search"{f' data-manuals="{manuals}"' if manuals else ""} hidden>
+    <label class="sr-only" for="docs-q">{label}</label>
+    <input id="docs-q" type="search" placeholder="{label}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results">
     <kbd class="docs-search-key" aria-hidden="true">/</kbd>
-    <div class="docs-results" id="docs-results" role="listbox" hidden></div>
+    <div class="docs-results" id="docs-results" role="listbox" aria-label="Results" hidden></div>
+  </div>"""
+
+
+def docs_band(product):
+    """The strip of the product's colour over its manual: its name, the version and the way back to the product."""
+    slug = product["slug"]
+    if slug in SHEETS:
+        name = wordmark("../../", slug, product["name"])
+        art = f'<img class="band-art" src="../../assets/art/{slug}-640.webp" width="640" height="960" alt="" decoding="async">'
+        way = f'<a href="../index.html">About {html.escape(product["short"])}</a>'
+    else:  # the retired Prefab Builder Kit 1.0 keeps its manual
+        name, art = html.escape(product["name"]), ""
+        way = '<a href="../../snapbuild/index.html">Now called Snapbuild</a>'
+    return f"""<section class="docs-band sheet-product" data-sheet>
+  {art}
+  <div class="wrap">
+    <p class="docs-name"><a href="index.html">{name}</a><span>Manual</span></p>
+    <div class="docs-way"><span class="pill{' pill-live' if product['status'] == 'live' else ''}">v{product['version']}</span>{way}</div>
   </div>
+</section>"""
+
+
+def docs_side(links):
+    return f"""<aside class="docs-side" aria-label="Documentation">
+  {docs_search()}
   <nav class="docs-nav"><div class="docs-links">{links}</div>
     <details><summary>All pages</summary><div class="docs-links">{links}</div></details>
   </nav>
 </aside>"""
+
+
+def manual_page(product, out, title, description, links, article, toc):
+    """One page of a manual: the product's band, the list of pages, the words, and what is on the page."""
+    body = f"""{docs_band(product)}
+<section class="docs-page sheet-ivory" data-sheet>
+<div class="wrap docs-shell">
+{docs_side(links)}
+<article class="prose" id="doc">
+{article}
+</article>
+{toc}
+</div>
+</section>"""
+    scripts = '<script src="search-index.js" defer></script>\n<script src="../../assets/docs.js" defer></script>'
+    path = f"{product['slug']}/docs/{out}"
+    return page("../../", "docs", title, description, body, path, scripts)
 
 
 def toc_html(toc):
@@ -1965,21 +2159,14 @@ def build_docs(product, kit_root):
                      if i > 0 else "<span></span>")
         next_card = (f'<a class="pager next" href="{order[i + 1][0]}"><span class="label">Next</span>{html.escape(order[i + 1][1])}</a>'
                      if i + 1 < len(order) else "<span></span>")
-        body = f"""<div class="wrap docs-shell">
-{docs_side(product, groups, out)}
-<article class="prose" id="doc">
-{crumbs}
+        article = f"""{crumbs}
 {body_html}
 <div class="doc-pager">{prev_card}{next_card}</div>
-<p class="doc-report">{report_link(h1)} &middot; <a href="../../support/index.html">Get help</a></p>
-</article>
-{toc_html(toc)}
-</div>"""
+<p class="doc-report">{report_link(h1)} &middot; <a href="../../support/index.html">Get help</a></p>"""
         description = (f"{h1}: documentation for the {product['name']} for Unity." if out != "index.html"
                        else f"Documentation for the {product['name']} for Unity: quick start, every tool, shortcuts and changelog.")
-        scripts = '<script src="search-index.js"></script>\n<script src="../../assets/docs.js"></script>'
-        write(f"{slug}/docs/{out}", page("../../", "docs", h1 if out != "index.html" else f"{product['name']} documentation",
-                                         description, body, f"{slug}/docs/{out}", scripts))
+        write(f"{slug}/docs/{out}", manual_page(product, out, h1 if out != "index.html" else f"{product['name']} documentation",
+                                                description, docs_nav(groups, out), article, toc_html(toc)))
 
     index_js = "window.DOCS_INDEX=" + json.dumps(search, ensure_ascii=False, separators=(",", ":")) + ";\n"
     write(f"{slug}/docs/search-index.js", index_js)

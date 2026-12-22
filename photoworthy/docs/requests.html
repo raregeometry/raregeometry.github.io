@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1014">
+<meta name="theme-color" content="#14181F">
 <title>Photo requests | Rare Geometry</title>
 <meta name="description" content="Photo requests: documentation for the Photoworthy for Unity.">
 <link rel="canonical" href="https://raregeometry.github.io/photoworthy/docs/requests.html">
@@ -20,16 +20,16 @@
 <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
+<script>document.documentElement.className = "js"</script>
+<link rel="preload" href="../../assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../styles.css">
 </head>
 <body class="p-photoworthy">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="../../index.html" aria-label="Rare Geometry home">
-      <img src="../../assets/logo.svg" alt="" width="34" height="34">
-      <span>Rare Geometry</span>
-    </a>
+    <a class="brand" href="../../index.html" aria-label="Rare Geometry home"><i></i></a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="../../index.html#products">Products</a></li><li><a href="../../docs/index.html" aria-current="page">Docs</a></li><li><a href="../../support/index.html">Support</a></li><li class="nav-store"><a href="https://assetstore.unity.com/publishers/160196" rel="noopener">Asset Store</a></li>
@@ -37,15 +37,23 @@
     </nav>
   </div>
 </header>
+<div>
 <main id="main">
+<section class="docs-band sheet-product" data-sheet>
+  <img class="band-art" src="../../assets/art/photoworthy-640.webp" width="640" height="960" alt="" decoding="async">
+  <div class="wrap">
+    <p class="docs-name"><a href="index.html"><img class="wordmark" src="../../assets/brand/photoworthy.svg" width="1295" height="200" alt="Photoworthy"></a><span>Manual</span></p>
+    <div class="docs-way"><span class="pill">v1.0.0</span><a href="../index.html">About Photoworthy</a></div>
+  </div>
+</section>
+<section class="docs-page sheet-ivory" data-sheet>
 <div class="wrap docs-shell">
 <aside class="docs-side" aria-label="Documentation">
-  <div class="docs-product"><a href="index.html">Photoworthy docs</a><span class="pill">v1.0.0</span></div>
   <div class="docs-search" hidden>
-    <label class="sr-only" for="docs-q">Search the documentation</label>
-    <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+    <label class="sr-only" for="docs-q">Search this manual</label>
+    <input id="docs-q" type="search" placeholder="Search this manual" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results">
     <kbd class="docs-search-key" aria-hidden="true">/</kbd>
-    <div class="docs-results" id="docs-results" role="listbox" hidden></div>
+    <div class="docs-results" id="docs-results" role="listbox" aria-label="Results" hidden></div>
   </div>
   <nav class="docs-nav"><div class="docs-links"><div class="docs-group"><p class=label>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Quick start</a><a href="samples.html">Demo scenes</a><a href="fit-your-game.html">Fit it into your game</a></div><div class="docs-group"><p class=label>Features</p><a href="subjects.html">Subjects: what the camera recognises</a><a href="scoring.html">Scoring and the Score Inspector</a><a href="requests.html" aria-current="page">Photo requests</a><a href="cameras.html">Cameras, photo mode, film and lens</a><a href="album-and-journal.html">Album and journal</a><a href="screens.html">Screens, looks, words and players&#x27; options</a></div><div class="docs-group"><p class=label>Reference</p><a href="scripting.html">Scripting</a><a href="troubleshooting.html">Troubleshooting and questions</a><a href="support.html">Support</a><a href="changelog.html">Changelog</a></div></div>
     <details><summary>All pages</summary><div class="docs-links"><div class="docs-group"><p class=label>Start here</p><a href="index.html">Overview</a><a href="getting-started.html">Quick start</a><a href="samples.html">Demo scenes</a><a href="fit-your-game.html">Fit it into your game</a></div><div class="docs-group"><p class=label>Features</p><a href="subjects.html">Subjects: what the camera recognises</a><a href="scoring.html">Scoring and the Score Inspector</a><a href="requests.html" aria-current="page">Photo requests</a><a href="cameras.html">Cameras, photo mode, film and lens</a><a href="album-and-journal.html">Album and journal</a><a href="screens.html">Screens, looks, words and players&#x27; options</a></div><div class="docs-group"><p class=label>Reference</p><a href="scripting.html">Scripting</a><a href="troubleshooting.html">Troubleshooting and questions</a><a href="support.html">Support</a><a href="changelog.html">Changelog</a></div></div></details>
@@ -221,6 +229,7 @@ public class AtNightRule : CustomPhotoRule
 </article>
 <nav class="docs-toc" aria-label="On this page"><p class="label">On this page</p><ul><li class="toc-2"><a href="#make-one">Make one</a></li><li class="toc-2"><a href="#the-request-asset">The request asset</a></li><li class="toc-2"><a href="#the-18-rules">The 18 rules</a></li><li class="toc-2"><a href="#what-players-see">What players see</a></li><li class="toc-2"><a href="#offer-and-withdraw">Offer and withdraw</a></li><li class="toc-2"><a href="#react-to-a-completed-request">React to a completed request</a></li><li class="toc-2"><a href="#your-own-rule">Your own rule</a></li></ul></nav>
 </div>
+</section>
 </main>
 <footer class="site-footer" data-sheet>
   <div class="wrap over">
@@ -265,7 +274,9 @@ public class AtNightRule : CustomPhotoRule
     </div>
   </div>
 </footer>
-<script src="search-index.js"></script>
-<script src="../../assets/docs.js"></script>
+</div>
+<script src="../../assets/site.js" defer></script>
+<script src="search-index.js" defer></script>
+<script src="../../assets/docs.js" defer></script>
 </body>
 </html>

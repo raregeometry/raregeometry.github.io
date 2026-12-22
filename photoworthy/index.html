@@ -37,23 +37,30 @@
     </nav>
   </div>
 </header>
-<div>
+<div data-fold-stage>
 <main id="main">
-<!-- HERO -->
-<section class="product-hero blueprint">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="title-row">
-        <span class="pill">Version 1.0.0</span>
-      </div>
-      <div class="product-title"><img class="picon" src="../assets/img/photoworthy/icon.png" width="72" height="72" alt=""><h1>Photoworthy</h1></div>
-      <p class="lead">
-        A photo mode and photography gameplay in one kit. The camera knows what is in every photo, scores it with
-        reasons players can read, and lets a photo complete quests, fill a journal or make anything happen.
-      </p>
-      <div class="btn-row">
+<!-- HERO: the paper model, the name and the product itself to try all come from tools/build.py -->
+<section class="product-hero sheet-product chapter-side-left" data-sheet>
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="frame" data-side="left" data-accent="#B7A0FF" data-page="#2B2148" data-to=".stage"></div>
+      <h1 class="over"><img class="wordmark" src="../assets/brand/photoworthy.svg" width="1295" height="200" alt="Photoworthy"></h1>
+      <p class="tagline over">Every photo means something.</p>
+      <div class="btn-row over">
         <a class="btn" href="docs/index.html">Read the documentation</a>
         <a class="btn btn-ghost" href="https://assetstore.unity.com/publishers/160196" rel="noopener">Rare Geometry on the Asset Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+      </div>
+    </div>
+    <figure class="stage over" data-demo="shutter"><div class="view"><video data-clip="pho-a" data-src="../assets/clip/pho-a.mp4" poster="../assets/clip/pho-a.webp" width="1600" height="900" muted playsinline preload="none"></video><video data-clip="pho-b" data-src="../assets/clip/pho-b.mp4" poster="../assets/clip/pho-b.webp" width="1600" height="900" muted playsinline preload="none" style="z-index:0"></video><button class="spot" type="button" aria-label="Take the photo" style="left:21.25%;top:43.3333%;width:7.5%;height:13.3333%"><i></i></button></div><figcaption class="stage-bar"><p data-say aria-live="polite">Press the shutter.</p></figcaption></figure>
+  </div>
+  <div class="wrap hero-foot over">
+    <p class="lead">
+      A photo mode and photography gameplay in one kit. The camera knows what is in every photo, scores it with
+      reasons players can read, and lets a photo complete quests, fill a journal or make anything happen.
+    </p>
+    <div class="hero-facts">
+      <div class="title-row">
+        <span class="pill">Version 1.0.0</span>
       </div>
       <ul class="specs" aria-label="Requirements">
         <li>Unity 6000.0.85f1+</li>
@@ -62,24 +69,16 @@
         <li>Full C# source</li>
       </ul>
     </div>
-    <figure class="shot">
-      <div class="dim" aria-hidden="true">Tools &gt; Photoworthy</div>
-      <div class="shot-frame">
-        <img src="../assets/img/photoworthy/hero.jpg" width="1200" height="675"
-             alt="Looking through Photoworthy's viewfinder at a horse in a low-poly meadow, with the result card beside it: Horse, Gold, 88 points, and the points for framing, size, clear view, facing and action">
-      </div>
-      <figcaption>The Meadow Trail demo: take a photo and see what it shows, what it scored, and why.</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" aria-labelledby="how-title">
+<section class="section how under-strip sheet-ivory" data-sheet aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">How it works</p>
       <h2 id="how-title">A first photo in three steps</h2>
     </div>
+    <div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="#B7A0FF" data-page="#F3F0E8" data-from=".product-hero .view"></div>
     <ol class="steps">
       <li>
         <h3>Add the camera</h3>
@@ -97,149 +96,150 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section section-band" id="features" aria-labelledby="features-title">
+<!-- ONE VIEW, SEVERAL VERSIONS: the pictures and their buttons are SWAPS in tools/build.py -->
+<section class="section versions sheet-product" data-sheet aria-labelledby="versions-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Features</p>
+      <h2 id="versions-title">Eight cameras to look through</h2>
+      <p>Players switch between them while the camera is up. Each has its own window, picture shape and lens, and the saved photo is exactly what its window shows.</p>
+    </div>
+    <figure class="swap" data-demo="swap"><div class="picks" role="group" aria-label="Camera"><button type="button" value="body-slr" aria-pressed="true">SLR</button><button type="button" value="body-back" aria-pressed="false">Camera back</button><button type="button" value="body-phone" aria-pressed="false">Phone</button><button type="button" value="body-camcorder" aria-pressed="false">Camcorder</button><button type="button" value="body-instant" aria-pressed="false">Instant</button><button type="button" value="body-rangefinder" aria-pressed="false">Rangefinder</button><button type="button" value="body-disposable" aria-pressed="false">Disposable</button><button type="button" value="body-booth" aria-pressed="false">Photo booth</button></div><div class="view"><div class="leaf is-on" data-leaf="body-slr" data-line="An SLR viewfinder, with focus points and exposure."><img src="../assets/shot/photoworthy/body-slr-960.webp" srcset="../assets/shot/photoworthy/body-slr-960.webp 960w, ../assets/shot/photoworthy/body-slr.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="A horse seen through an SLR viewfinder with focus points" loading="lazy" decoding="async"></div><div class="leaf" data-leaf="body-back" data-line="The screen and dials of a digital camera."><img data-src="../assets/shot/photoworthy/body-back-960.webp" data-srcset="../assets/shot/photoworthy/body-back-960.webp 960w, ../assets/shot/photoworthy/body-back.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse on the screen of a digital camera, with its dials"></div><div class="leaf" data-leaf="body-phone" data-line="A phone, held sideways."><img data-src="../assets/shot/photoworthy/body-phone-960.webp" data-srcset="../assets/shot/photoworthy/body-phone-960.webp 960w, ../assets/shot/photoworthy/body-phone.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse on a phone&#x27;s camera screen"></div><div class="leaf" data-leaf="body-camcorder" data-line="A camcorder, recording."><img data-src="../assets/shot/photoworthy/body-camcorder-960.webp" data-srcset="../assets/shot/photoworthy/body-camcorder-960.webp 960w, ../assets/shot/photoworthy/body-camcorder.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse in a camcorder&#x27;s screen with REC and a clock"></div><div class="leaf" data-leaf="body-instant" data-line="An instant camera. Its prints develop in the player&#x27;s hand."><img data-src="../assets/shot/photoworthy/body-instant-960.webp" data-srcset="../assets/shot/photoworthy/body-instant-960.webp 960w, ../assets/shot/photoworthy/body-instant.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse in the square window of an instant camera"></div><div class="leaf" data-leaf="body-rangefinder" data-line="A rangefinder, with bright frame lines."><img data-src="../assets/shot/photoworthy/body-rangefinder-960.webp" data-srcset="../assets/shot/photoworthy/body-rangefinder-960.webp 960w, ../assets/shot/photoworthy/body-rangefinder.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse through a rangefinder with bright frame lines"></div><div class="leaf" data-leaf="body-disposable" data-line="A disposable, with a scratched little window."><img data-src="../assets/shot/photoworthy/body-disposable-960.webp" data-srcset="../assets/shot/photoworthy/body-disposable-960.webp 960w, ../assets/shot/photoworthy/body-disposable.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse through the small window of a yellow disposable camera"></div><div class="leaf" data-leaf="body-booth" data-line="A photo booth that prints a strip of four."><img data-src="../assets/shot/photoworthy/body-booth-960.webp" data-srcset="../assets/shot/photoworthy/body-booth-960.webp 960w, ../assets/shot/photoworthy/body-booth.webp 1920w" sizes="(max-width: 900px) 100vw, 84vw" width="1920" height="1080" alt="The same horse in a photo booth between red curtains"></div><i class="crease" aria-hidden="true"></i></div><figcaption data-say aria-live="polite">An SLR viewfinder, with focus points and exposure.</figcaption></figure>
+    <p class="versions-more">Recolour them, or use your own artwork.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" data-sheet id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="features-title">A photo is an event. You decide what it means.</h2>
     </div>
-    <div class="tabs-grid">
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>The camera knows what it sees</h3><span class="label">Recognition</span></div>
-        <ul>
+    <div class="plates">
+      <article class="plate plate-wide">
+        <figure class="shot"><a href="../assets/shot/photoworthy/hidden.webp" data-view="A stone head half hidden behind a wall: the result card marks it as partly hidden and scores the view"><img src="../assets/shot/photoworthy/hidden-960.webp" srcset="../assets/shot/photoworthy/hidden-960.webp 960w, ../assets/shot/photoworthy/hidden.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A stone head half hidden behind a wall: the result card marks it as partly hidden and scores the view" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>The camera knows what it sees</h3>
+          <ul>
           <li><strong>What is in the picture:</strong> which subjects, how much of each is in frame, how much of the picture it fills.</li>
           <li><strong>What is in the way:</strong> a subject behind a wall counts as hidden, and the photo says so.</li>
           <li><strong>What it was doing:</strong> one line from your own code or an animation event tells a subject it is jumping, eating or asleep.</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Two cameras, one component</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/photoworthy/photo-mode.webp" data-view="The photo mode looking at a llama with focus blur on and the Lens controls open"><img src="../assets/shot/photoworthy/photo-mode-960.webp" srcset="../assets/shot/photoworthy/photo-mode-960.webp 960w, ../assets/shot/photoworthy/photo-mode.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The photo mode looking at a llama with focus blur on and the Lens controls open" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Two cameras, one component</h3>
+          <ul>
           <li>A handheld camera with zoom, steady aim, film and bursts</li>
           <li>A photo mode: fly or orbit, focus blur with auto focus, filters, frames, guides, a timer, viewpoints and picture shapes</li>
           <li>The same lens effects in Built-in, URP and HDRP</li>
           <li>Works with any controller; your camera is only borrowed</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Eight cameras to look through</h3></div>
-        <ul>
-          <li>SLR viewfinder, camera back, phone, camcorder, instant camera, rangefinder, disposable and a photo booth</li>
-          <li>Players switch between them while the camera is up</li>
-          <li>Each has its own window, picture shape and lens; the saved photo is exactly what its window shows</li>
-          <li>Recolour them, or use your own artwork</li>
-        </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Cameras with character</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="compare" data-demo="compare" style="--at:50"><div class="view"><img src="../assets/shot/photoworthy/night-flash.webp" width="832" height="468" alt="The result card of a cow photographed at night, first without the flash, then with it" loading="lazy" decoding="async"><img class="before" src="../assets/shot/photoworthy/night-no-flash.webp" width="832" height="468" alt="" loading="lazy" decoding="async"><i class="crease" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i><span class="tag tag-a" aria-hidden="true">No flash</span><span class="tag tag-b" aria-hidden="true">Flash</span><input type="range" min="0" max="100" value="50" aria-label="No flash or Flash: drag to compare"></div></figure>
+        <div class="plate-text">
+          <h3>Cameras with character</h3>
+          <ul>
           <li>Instant prints that develop, a photo booth that prints a strip of four</li>
           <li>A real flash that lights the saved picture: Auto, On or Off</li>
           <li>Lenses to swap (wide, standard, telephoto), with locked ones to earn</li>
           <li>Selfies: one key turns the camera round to face the player</li>
           <li>Focus lock, a date stamp, each body's own shutter sound, and match a shot</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Scores players can read</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/photoworthy/result.webp" data-view="The result card for a photo of a horse: a gold medal, 88 points and six criteria"><img src="../assets/shot/photoworthy/result-960.webp" srcset="../assets/shot/photoworthy/result-960.webp 960w, ../assets/shot/photoworthy/result.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The result card for a photo of a horse: a gold medal, 88 points and six criteria" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Scores players can read</h3>
+          <ul>
           <li>Six criteria, each with its points and a plain reason</li>
           <li>Medals and rarity tiers</li>
           <li>Eight presets, from wildlife to landmarks</li>
           <li>Or no scoring at all</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Photo quests</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/photoworthy/requests.webp" data-view="The requests screen with photo quests and which are done"><img src="../assets/shot/photoworthy/requests-960.webp" srcset="../assets/shot/photoworthy/requests-960.webp 960w, ../assets/shot/photoworthy/requests.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The requests screen with photo quests and which are done" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Photo quests</h3>
+          <ul>
           <li>Requests from 18 kinds of rule, with AND and OR</li>
           <li>"A zebra at the pond", "any animal mid-jump"</li>
           <li>Completed requests raise an event for your game</li>
           <li>No code needed</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Journal and album</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate">
+        <figure class="shot"><a href="../assets/shot/photoworthy/journal.webp" data-view="The journal: a best photo for each animal found and the behaviours seen"><img src="../assets/shot/photoworthy/journal-960.webp" srcset="../assets/shot/photoworthy/journal-960.webp 960w, ../assets/shot/photoworthy/journal.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The journal: a best photo for each animal found and the behaviours seen" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Journal and album</h3>
+          <ul>
           <li>Discoveries, behaviours seen and best shots</li>
           <li>Real picture files, up to 2160p, in eight shapes</li>
           <li>Favourites, delete and save a copy</li>
           <li>Saved safely, off the main thread</li>
         </ul>
-      </div>
-      <div class="tab-card">
-        <div class="tab-name"><h3>Player screens, ready to use</h3></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-half">
+        <figure class="shot"><a href="../assets/shot/photoworthy/print.webp" data-view="The result shown as a tilted print in the middle of the view"><img src="../assets/shot/photoworthy/print-960.webp" srcset="../assets/shot/photoworthy/print-960.webp 960w, ../assets/shot/photoworthy/print.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The result shown as a tilted print in the middle of the view" loading="lazy" decoding="async"></a></figure>
+        <div class="plate-text">
+          <h3>Player screens, ready to use</h3>
+          <ul>
           <li>Viewfinder, result, album, journal, requests and options</li>
           <li>Six ways to show a photo after the shutter, with a switch for every stat</li>
           <li>Three looks, each fully editable</li>
           <li>Keyboard, mouse and gamepad, with hints that follow the device</li>
           <li>Text size, reduced motion and high contrast</li>
         </ul>
-      </div>
-      <div class="tab-card tab-card-wide">
-        <div class="tab-name"><h3>Made to be changed</h3><span class="label">Fits any game</span></div>
-        <ul>
+        </div>
+      </article>
+      <article class="plate plate-wide plate-flip">
+        <figure class="shot"><div class="desk desk-2"><a href="../assets/shot/photoworthy/w-start.webp" data-view="The Photo Studio&#x27;s Start tab"><img src="../assets/shot/photoworthy/w-start.webp" width="520" height="886" alt="The Photo Studio&#x27;s Start tab" loading="lazy" decoding="async"></a><a href="../assets/shot/photoworthy/w-score.webp" data-view="The Score Inspector listing each criterion with its points and the reason"><img src="../assets/shot/photoworthy/w-score.webp" width="520" height="926" alt="The Score Inspector listing each criterion with its points and the reason" loading="lazy" decoding="async"></a></div></figure>
+        <div class="plate-text">
+          <h3>Made to be changed</h3>
+          <ul>
           <li><strong>Seven starting points:</strong> photo safari, photo quests, stealth evidence, camera as a weapon, photo mode only, scrapbook, or fully headless.</li>
           <li><strong>Every step can be switched off or replaced:</strong> capture, recognition, scoring, what is kept, and every screen.</li>
           <li><strong>The Photo Studio:</strong> set up, build requests, see exactly why a view scores what it does, and check the scene for mistakes with one-click fixes.</li>
         </ul>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-<section class="section" aria-labelledby="gallery-title">
+<section class="section shots" data-sheet aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label">Included demo scenes</p>
       <h2 id="gallery-title">A wildlife trail and a lab to learn in</h2>
       <p>Meadow Trail has nine animals, six landmarks, six photo requests and a journal to fill. Creator Lab has one station for each idea.</p>
     </div>
-    <div class="gallery">
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/journal.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The journal's Animals section with a best photo for each animal found, and the horse's page listing which behaviours have been seen"></div>
-        <figcaption>The journal: discoveries, best shots and behaviours to find</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/photo-mode.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The photo mode looking at a llama with focus blur, auto focus and guide lines on, and the controls panel open on the Lens tab"></div>
-        <figcaption>The photo mode: lens, look and frame</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/camera-bodies.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Nine views of the same horse through Photoworthy's camera bodies: the back of a camera with its screen and dials, an SLR viewfinder with focus points, a phone, a camcorder with REC and a clock, an instant camera, a rangefinder with bright frame lines, a yellow disposable camera, a photo booth with its lamps, and the plain viewfinder"></div>
-        <figcaption>Eight camera bodies to look through, and the plain viewfinder</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/selfie.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="A selfie in the Meadow Trail demo: the camera is turned round to face the hiker, a ranger with red hair, with a llama standing behind her"></div>
-        <figcaption>Selfies: one key turns the camera round</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/result-styles.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Six ways the same photo of a horse is shown after the shutter: a card at the side, a tilted print, on the camera back's own screen, full screen with a small card, a thumbnail in the corner, and one line of text"></div>
-        <figcaption>Six ways to show a photo after the shutter</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/score-inspector.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The Score Inspector in the Unity editor listing each criterion for a view of the horse, with points and the reason for each"></div>
-        <figcaption>The Score Inspector: why a view scores what it does</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/album.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The album screen with a grid of the player's photos and the selected photo large beside it, with its subject, medal and score"></div>
-        <figcaption>The album: every kept photo is a real picture file</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="shot-frame"><img src="../assets/img/photoworthy/options.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="The players' options screen: look speed, invert look, guide lines, subject marks, key hints, shutter flash, camera sounds, text size, reduced motion and high contrast"></div>
-        <figcaption>Options players expect, and you choose which are offered</figcaption>
-      </figure>
+    <div class="mosaic">
+      <figure class="shot big"><a href="../assets/shot/photoworthy/selfie.webp" data-view="Selfies: one key turns the camera round"><img src="../assets/shot/photoworthy/selfie-960.webp" srcset="../assets/shot/photoworthy/selfie-960.webp 960w, ../assets/shot/photoworthy/selfie.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="A selfie in Meadow Trail: a ranger with red hair and a llama behind her" loading="lazy" decoding="async"></a><figcaption>Selfies: one key turns the camera round</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/strip.webp" data-view="The photo booth prints a strip of four"><img src="../assets/shot/photoworthy/strip-960.webp" srcset="../assets/shot/photoworthy/strip-960.webp 960w, ../assets/shot/photoworthy/strip.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A photo booth strip of four pictures" loading="lazy" decoding="async"></a><figcaption>The photo booth prints a strip of four</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/contact.webp" data-view="Bursts, on a contact sheet"><img src="../assets/shot/photoworthy/contact-960.webp" srcset="../assets/shot/photoworthy/contact-960.webp 960w, ../assets/shot/photoworthy/contact.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A contact sheet of six frames from one burst" loading="lazy" decoding="async"></a><figcaption>Bursts, on a contact sheet</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/album.webp" data-view="The album: every kept photo is a real file"><img src="../assets/shot/photoworthy/album-960.webp" srcset="../assets/shot/photoworthy/album-960.webp 960w, ../assets/shot/photoworthy/album.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The album with the chosen photo large beside the grid" loading="lazy" decoding="async"></a><figcaption>The album: every kept photo is a real file</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/match.webp" data-view="Match a shot"><img src="../assets/shot/photoworthy/match-960.webp" srcset="../assets/shot/photoworthy/match-960.webp 960w, ../assets/shot/photoworthy/match.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="An old photo laid over the view to line the shot up again" loading="lazy" decoding="async"></a><figcaption>Match a shot</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/telephoto.webp" data-view="Lenses to swap"><img src="../assets/shot/photoworthy/telephoto-960.webp" srcset="../assets/shot/photoworthy/telephoto-960.webp 960w, ../assets/shot/photoworthy/telephoto.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A sheep far away through the telephoto lens" loading="lazy" decoding="async"></a><figcaption>Lenses to swap</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/board.webp" data-view="Photos in the world"><img src="../assets/shot/photoworthy/board-960.webp" srcset="../assets/shot/photoworthy/board-960.webp 960w, ../assets/shot/photoworthy/board.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="A photo hung on a notice board in the world" loading="lazy" decoding="async"></a><figcaption>Photos in the world</figcaption></figure>
+      <figure class="shot"><a href="../assets/shot/photoworthy/options.webp" data-view="Options players expect"><img src="../assets/shot/photoworthy/options-960.webp" srcset="../assets/shot/photoworthy/options-960.webp 960w, ../assets/shot/photoworthy/options.webp 1920w" sizes="(max-width: 760px) 100vw, 32vw" width="1920" height="1080" alt="The players&#x27; options: look speed, guides, subject marks, text size, reduced motion and high contrast" loading="lazy" decoding="async"></a><figcaption>Options players expect</figcaption></figure>
+      <figure class="shot big"><a href="../assets/shot/photoworthy/viewpoint.webp" data-view="Viewpoints"><img src="../assets/shot/photoworthy/viewpoint-960.webp" srcset="../assets/shot/photoworthy/viewpoint-960.webp 960w, ../assets/shot/photoworthy/viewpoint.webp 1920w" sizes="(max-width: 760px) 100vw, 62vw" width="1920" height="1080" alt="A pond seen from a saved viewpoint in the photo mode" loading="lazy" decoding="async"></a><figcaption>Viewpoints</figcaption></figure>
     </div>
   </div>
 </section>
 
 <!-- SPECS -->
-<section class="section section-band" aria-labelledby="specs-title">
+<section class="section sheet-ivory" data-sheet aria-labelledby="specs-title">
   <div class="wrap spec-grid">
     <div class="notes">
-      <p class="label">Technical details</p>
       <h2 id="specs-title">Built to fit your project</h2>
       <table class="spec-table">
         <tbody>
@@ -254,7 +254,6 @@
       </table>
     </div>
     <div class="notes">
-      <p class="label">Good to know</p>
       <h3>Limits, stated up front</h3>
       <ul>
         <li>Recognition uses colliders to tell what is hidden. Things that should hide a subject need a collider.</li>
@@ -270,9 +269,10 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section cta sheet-product" data-sheet>
   <div class="wrap">
     <div class="cta-box">
+      <img class="cta-art" src="../assets/art/photoworthy-1024.webp" srcset="../assets/art/photoworthy-640.webp 640w, ../assets/art/photoworthy-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <div>
         <h2>Questions about Photoworthy?</h2>
         <p>Ask on the Rare Geometry Discord, or read the manual. Every message gets an answer.</p>
@@ -285,70 +285,49 @@
   </div>
 </section>
 
-<section class="section" id="support" aria-labelledby="support-title">
-  <div class="wrap">
+<section class="section help sheet-product" id="support" data-sheet aria-labelledby="support-title">
+  <div class="wrap help-row over">
     <div class="section-head">
-      <p class="label">Support</p>
       <h2 id="support-title">Help with Photoworthy</h2>
       <p>Stuck, found a bug or have an idea? Pick whichever is easiest. Every message gets an answer.</p>
     </div>
-    <div class="tiles">
-      <a class="tile" href="../photoworthy/docs/support.html"><span class="label">Docs</span><h3>Help and troubleshooting</h3><p>Common problems and their fixes, and what to include when you ask.</p></a>
-      <a class="tile" href="https://discord.gg/AmpBDxRAKu" rel="noopener"><span class="label">Community</span><h3>Discord</h3><p>Ask questions, share what you build, hear about updates first.</p></a>
-      <a class="tile" href="https://github.com/raregeometry/Support/issues" rel="noopener"><span class="label">Bugs</span><h3>Report a bug</h3><p>Open an issue on GitHub and follow it until it is fixed.</p></a>
-      <a class="tile" href="mailto:raregeometrysupport@gmail.com?subject=Photoworthy%20support"><span class="label">Email</span>
-        <h3>Email the developer</h3><p>raregeometrysupport@gmail.com</p></a>
-    </div>
+    <ul class="doors"><li><a href="../photoworthy/docs/support.html"><strong>Help and troubleshooting</strong><span>Common problems and their fixes, and what to include when you ask.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://discord.gg/AmpBDxRAKu" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="https://github.com/raregeometry/Support/issues" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span><i class="go" aria-hidden="true"></i></a></li><li><a href="mailto:raregeometrysupport@gmail.com?subject=Photoworthy%20support"><strong>Email</strong><span>raregeometrysupport@gmail.com</span><i class="go" aria-hidden="true"></i></a></li></ul>
   </div>
 </section>
 
-<section class="section section-band" aria-labelledby="more-title">
-  <div class="wrap">
+<section class="section index sheet-ivory" data-sheet aria-labelledby="more-title">
+  <div class="wrap over">
     <div class="section-head">
-      <p class="label">More from Rare Geometry</p>
-      <h2 id="more-title">Other tools, built to the same standard</h2>
+      <h2 id="more-title">More from Rare Geometry</h2>
+      <p>Every product works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <div class="lineup lineup-5"><article class="pcard p-shipready">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/shipready-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/shipready/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../shipready/index.html">Shipready</a></h3>
-          <p>Menus, settings, saves and playtest tools</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-snapbuild">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/snapbuild-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/snapbuild/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../snapbuild/index.html">Snapbuild</a></h3>
-          <p>World building from your own prefabs</p>
-          <span class="pill pill-live">On the Asset Store</span>
-        </div>
-      </article><article class="pcard p-bearing">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/bearing-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/bearing/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../bearing/index.html">Bearing</a></h3>
-          <p>Minimap, compass, waypoints and world map</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-interactra">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/interactra-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/interactra/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../interactra/index.html">Interactra</a></h3>
-          <p>Interaction and runtime building</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article><article class="pcard p-responsive-fx">
-        <div class="pcard-shot"><img class="pcard-img" src="../assets/img/home/responsive-fx-card.jpg" width="720" height="450" alt="" loading="lazy" decoding="async"></div>
-        <div class="pcard-body">
-          <img class="picon" src="../assets/img/responsive-fx/icon.png" width="52" height="52" alt="" loading="lazy" decoding="async">
-          <h3><a href="../responsive-fx/index.html">Responsive FX</a></h3>
-          <p>Hit feedback, footsteps and surface impacts</p>
-          <span class="pill">Version 1.0.0</span>
-        </div>
-      </article></div>
+    <ol class="fan" aria-label="More products">
+      <li class="p-shipready"><a href="../shipready/index.html" aria-label="Shipready: Menus, settings, saves and playtest tools">
+        <img class="art" src="../assets/art/shipready-1024.webp" srcset="../assets/art/shipready-640.webp 640w, ../assets/art/shipready-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/shipready.svg" width="1612" height="354" alt="">
+        <span class="face"><img class="" src="../assets/brand/shipready.svg" width="1612" height="354" alt=""><span>Menus, settings, saves and playtest tools<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-snapbuild"><a href="../snapbuild/index.html" aria-label="Snapbuild: World building from your own prefabs">
+        <img class="art" src="../assets/art/snapbuild-1024.webp" srcset="../assets/art/snapbuild-640.webp 640w, ../assets/art/snapbuild-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt="">
+        <span class="face"><img class="" src="../assets/brand/snapbuild.svg" width="1194" height="219" alt=""><span>World building from your own prefabs<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-bearing"><a href="../bearing/index.html" aria-label="Bearing: Minimap, compass, waypoints and world map">
+        <img class="art" src="../assets/art/bearing-1024.webp" srcset="../assets/art/bearing-640.webp 640w, ../assets/art/bearing-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/bearing.svg" width="946" height="253" alt="">
+        <span class="face"><img class="" src="../assets/brand/bearing.svg" width="946" height="253" alt=""><span>Minimap, compass, waypoints and world map<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-interactra"><a href="../interactra/index.html" aria-label="Interactra: Interaction and runtime building">
+        <img class="art" src="../assets/art/interactra-1024.webp" srcset="../assets/art/interactra-640.webp 640w, ../assets/art/interactra-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/interactra.svg" width="1120" height="164" alt="">
+        <span class="face"><img class="" src="../assets/brand/interactra.svg" width="1120" height="164" alt=""><span>Interaction and runtime building<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+      <li class="p-responsive-fx"><a href="../responsive-fx/index.html" aria-label="Responsive FX: Hit feedback, footsteps and surface impacts">
+        <img class="art" src="../assets/art/responsive-fx-1024.webp" srcset="../assets/art/responsive-fx-640.webp 640w, ../assets/art/responsive-fx-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <img class="spine" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt="">
+        <span class="face"><img class="" src="../assets/brand/responsive-fx.svg" width="1829" height="256" alt=""><span>Hit feedback, footsteps and surface impacts<i class="go" aria-hidden="true"></i></span></span>
+      </a></li>
+    </ol>
   </div>
 </section>
 
@@ -397,6 +376,7 @@
   </div>
 </footer>
 </div>
+<script src="../assets/fold.js" defer></script>
 <script src="../assets/site.js" defer></script>
 
 </body>
