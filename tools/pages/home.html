@@ -1,10 +1,7 @@
-<!-- HERO: the promise, then the six products as pictures -->
-<section class="hero hero-home blueprint">
-  <div class="wrap wrap-wide">
-    <div class="hero-head">
-      <p class="label">Unity tools</p>
-      <h1>Core systems, <em>carefully built.</em></h1>
-      <div class="five-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<section class="hero hero-home" data-sheet>
+  <div class="wrap hero-row">
+    <div class="hero-text over">
+      <h1><span>Core systems,</span> <span>carefully</span> <span>built.</span></h1>
       <p class="lead">
         Rare Geometry makes the systems every game needs and few people want to build twice: menus and saves,
         navigation, interaction, feedback, world building and photography. Each one is finished, documented and supported.
@@ -14,95 +11,77 @@
         <a class="btn btn-ghost" href="{{root}}docs/index.html">Documentation</a>
       </div>
     </div>
-    <div class="lineup lineup-6" aria-label="The products">
-      {{product_cards}}
+    <div class="fold-slot" data-fold="rg" data-page="#14181F" data-to=".fan">{{monogram}}</div>
+  </div>
+</section>
+
+<!-- The six products -->
+<section class="section index sheet-ivory" id="products" data-sheet aria-labelledby="products-title">
+  <div class="wrap over">
+    <div class="section-head">
+      <h2 id="products-title" data-in>Each one complete, all of them connected</h2>
+      <p data-in>Every product does its job completely and works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
     </div>
-    <ul class="specs specs-center" aria-label="Every tool">
-      <li>Full C# source</li>
-      <li>Works alone or together</li>
-      <li>Offline docs</li>
+    <ol class="fan" aria-label="The products">
+      {{posters}}
+    </ol>
+  </div>
+</section>
+
+<!-- A chapter for each -->
+{{chapters}}
+
+<!-- How they are built -->
+<section class="section sheet-ivory" data-sheet aria-labelledby="standards-title">
+  <div class="wrap over">
+    <div class="section-head">
+      <h2 id="standards-title" data-in>Tools you can trust in a real project</h2>
+    </div>
+    <ul class="facts">
+      <li data-in><h3>Full C# source</h3><p>Read it, step through it, change it. Nothing is hidden in a DLL.</p></li>
+      <li data-in><h3>Unity's own packages only</h3><p>Built on what Unity ships. Import it and it works; no third-party code to install.</p></li>
+      <li data-in><h3>Your files stay yours</h3><p>Your art packs are never modified, and your own data lives in its own folder, safe across updates.</p></li>
+      <li data-in><h3>Help inside the editor</h3><p>Tooltips on every control, a first-run tour, and offline documentation that ships in the package.</p></li>
+      <li data-in><h3>Undo that works</h3><p>Every action is one Undo step. Try things freely.</p></li>
+      <li data-in><h3>Built-in, URP and HDRP</h3><p>Tested on all three render pipelines, from Unity 6000.0 LTS to the newest Unity 6, with Domain Reload on or off.</p></li>
     </ul>
   </div>
 </section>
 
-<!-- PRODUCTS: a closer look at each -->
-<section class="section" id="products" aria-labelledby="products-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">Products</p>
-      <h2 id="products-title">Each one complete, all of them connected</h2>
-      <p>Every product does its job completely and works on its own. Use several and they share saves, accessibility choices, a look and one support channel.</p>
-    </div>
-
-    <div class="showcase">
-      {{product_showcase}}
-    </div>
-  </div>
-</section>
-
-<!-- STANDARDS -->
-<section class="section section-band" aria-labelledby="standards-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">How every product is built</p>
-      <h2 id="standards-title">Tools you can trust in a real project</h2>
-    </div>
-    <ul class="standards">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><h3>Full C# source</h3><p>Read it, step through it, change it. Nothing is hidden in a DLL.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>Unity's own packages only</h3><p>Built on what Unity ships. Import it and it works; no third-party code to install.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5H12L10 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="M9 14l2 2 4-4"/></svg><h3>Your files stay yours</h3><p>Your art packs are never modified, and your own data lives in its own folder, safe across updates.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 16.8v.2"/></svg><h3>Help inside the editor</h3><p>Tooltips on every control, a first-run tour, and offline documentation that ships in the package.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><h3>Undo that works</h3><p>Every action is one Undo step. Try things freely.</p></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg><h3>Built-in, URP and HDRP</h3><p>Tested on all three render pipelines, from Unity 6000.0 LTS to the newest Unity 6, with Domain Reload on or off.</p></li>
-    </ul>
-  </div>
-</section>
-
-<!-- HELP -->
-<section class="section" aria-labelledby="help-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label">Help</p>
-      <h2 id="help-title">Stuck? There's a person behind every product.</h2>
-    </div>
-    <div class="tiles">
-      <a class="tile" href="{{root}}docs/index.html">
-        <span class="label">Learn</span>
-        <h3>Documentation</h3>
-        <p>A quick start and a page for every feature, for every product.</p>
-      </a>
-      <a class="tile" href="{{root}}support/index.html">
-        <span class="label">Contact</span>
-        <h3>Email support</h3>
-        <p class="addr">{{email}}</p>
-      </a>
-      {{discord_tile}}
-      {{issues_tile}}
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section section-band" id="about" aria-labelledby="about-title">
-  <div class="wrap about">
-    <div class="section-head">
-      <p class="label">About</p>
-      <h2 id="about-title">Made by a developer, for developers</h2>
-    </div>
+<!-- About -->
+<section class="section" id="about" data-sheet aria-labelledby="about-title">
+  <div class="wrap about over">
     <div class="about-copy">
-      <p>
+      <h2 id="about-title" data-in>Made by a developer, for developers</h2>
+      <p data-in>
         Rare Geometry is a solo developer making games in Unity. Whenever a job in the
         editor gets slow or repetitive, I build a tool for it. The tools that prove themselves on my own game,
         <strong>Pawnheads</strong> (a co-op physics game about running a tiny pawn shop), get polished, documented and
         published here.
       </p>
-      <p>
+      <p data-in>
         That means every product has already been used in a real project before you see it, and the person who wrote it
         reads every bug report.
       </p>
-      <div class="btn-row">
+      <div class="btn-row" data-in>
         <a class="btn btn-ghost" href="{{publisher}}" rel="noopener">Rare Geometry on the Asset Store {{external}}</a>
       </div>
     </div>
+    <img class="about-art" src="{{root}}assets/art/studio-1536.webp" srcset="{{root}}assets/art/studio-900.webp 900w, {{root}}assets/art/studio-1536.webp 1536w" sizes="(max-width: 860px) 100vw, 52vw" width="1536" height="1024" alt="A strip of ivory paper folded into six panels, each a product's colour" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<!-- Help -->
+<section class="section help" data-sheet aria-labelledby="help-title">
+  <div class="wrap help-row over">
+    <div class="section-head">
+      <h2 id="help-title" data-in>Stuck? There's a person behind every product.</h2>
+    </div>
+    <ul class="doors" data-in>
+      <li><a href="{{root}}docs/index.html"><strong>Documentation</strong><span>A quick start and a page for every feature, for every product.</span>{{go}}</a></li>
+      <li><a href="{{discord}}" rel="noopener"><strong>Discord</strong><span>Ask questions, share what you build, hear about updates first.</span>{{go}}</a></li>
+      <li><a href="{{issues}}" rel="noopener"><strong>Report a bug</strong><span>Open an issue on GitHub and follow it until it is fixed.</span>{{go}}</a></li>
+      <li><a href="mailto:{{email}}"><strong>Email</strong><span>{{email}}</span>{{go}}</a></li>
+    </ul>
   </div>
 </section>

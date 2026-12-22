@@ -878,50 +878,116 @@ def product_card(root, p, heading="h3", lazy=True):
       </article>"""
 
 
-def product_cards(root):
-    """The home page's product cards, six across: the lineup first, then anything else still current."""
-    return "\n      ".join(product_card(root, p, lazy=False) for p in lineup_order())
-
-
 # Products whose web demo was withdrawn (Mark, 23 Nov 2026): never link a demo for these, even if a demo folder exists.
 NO_WEB_DEMO = {"snapbuild", "interactra", "photoworthy", "responsive-fx"}
 
+# The colour and the deep sheet of each product (the same values as in styles.css, for the paper and the header)
+SHEETS = {
+    "shipready": ("#69BAEE", "#17466A"), "snapbuild": ("#FFD34F", "#1A3C86"), "bearing": ("#42D6C5", "#10514C"),
+    "interactra": ("#FF9B54", "#9A5226"), "responsive-fx": ("#FF6673", "#8E2745"), "photoworthy": ("#B7A0FF", "#2B2148"),
+}
 
-def product_showcase(root):
-    """The home page's "closer look": one wide row per product, pictures on alternating sides."""
-    rows = []
+GO = '<i class="go" aria-hidden="true"></i>'
+
+
+def svg_size(path):
+    box = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', path.read_text(encoding="utf-8"))
+    return round(float(box[1])), round(float(box[2]))
+
+
+def wordmark(root, slug, alt="", cls="wordmark"):
+    """The product's own wordmark, drawn for dark sheets."""
+    width, height = svg_size(SITE / "assets" / "brand" / f"{slug}.svg")
+    return f'<img class="{cls}" src="{root}assets/brand/{slug}.svg" width="{width}" height="{height}" alt="{html.escape(alt)}">'
+
+
+def posters(root):
+    """The home page's index: one folded paper poster per product. The whole poster is the link."""
+    items = []
     for p in lineup_order():
         slug = p["slug"]
-        art = LINEUP_ART.get(slug, {})
+        if slug not in SHEETS:
+            continue
+        items.append(f"""<li class="p-{slug}"><a href="{root}{slug}/index.html" aria-label="{html.escape(p['name'])}: {html.escape(LINEUP_ART[slug]['line'])}">
+        <img class="art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        {wordmark(root, slug, cls="spine")}
+        <span class="face">{wordmark(root, slug, cls="")}<span>{html.escape(LINEUP_ART[slug]['line'])}{GO}</span></span>
+      </a></li>""")
+    return "\n      ".join(items)
+
+
+def clip(root, name, first=False):
+    """One silent recording. Its first picture shows until the visitor is near; the video itself loads then."""
+    hidden = "" if first else ' style="z-index:0"'
+    return (f'<video data-clip="{name}" data-src="{root}assets/clip/{name}.mp4" poster="{root}assets/clip/{name}.webp" '
+            f'width="1600" height="900" muted playsinline preload="none"{hidden}></video>')
+
+
+def picks(label, choices, pressed=""):
+    buttons = "".join(f'<button type="button" value="{v}" aria-pressed="{"true" if v == pressed else "false"}">{t}</button>'
+                      for v, t in choices)
+    return f'<div class="picks" role="group" aria-label="{label}">{buttons}</div>'
+
+
+def stage(root, slug):
+    """The live part of a chapter: a real recording of the product that answers to the visitor (assets/site.js)."""
+    c = lambda *a, **k: clip(root, *a, **k)
+    spot = lambda x, y, w, h, label: (f'<button class="spot" type="button" aria-label="{label}" style="left:{(x - w / 2) / 16:g}%;'
+                                      f'top:{(y - h / 2) / 9:g}%;width:{w / 16:g}%;height:{h / 9:g}%"><i></i></button>')
+    ui = f"{root}assets/ui/shipready/"
+    parts = {
+        "shipready": ("menu", f'<div class="view" role="group" aria-label="A game menu made with Shipready" data-pages="{ui}">'
+                      f'<img src="{ui}menu-1.webp" srcset="{ui}menu-1-800.webp 800w, {ui}menu-1.webp 1600w" sizes="(max-width: 900px) 100vw, 64vw" width="1600" height="900" alt="The main menu of Lighthouse Bay, the demo game: Continue, New Game, Load Game, Settings and Credits over a lighthouse island" loading="lazy" decoding="async"></div>',
+                      '<p data-say aria-live="polite">The main menu. Pick anything.</p>'),
+        "snapbuild": ("street", f'<div class="view">{c("snap-rise", first=True)}{c("snap-drop")}{c("snap-pop")}</div>',
+                      picks("How the street arrives", [("rise", "Rise"), ("drop", "Drop"), ("pop", "Pop")], "rise") + "<p>One street, three ways to put it up.</p>"),
+        "bearing": ("turn", '<div class="view can-drag" tabindex="0" role="group" aria-label="A view through Bearing. Drag, or press the left and right arrow keys, to turn around.">'
+                    + c("bearing", first=True) + "</div>", "<p>Drag to turn. The compass, the markers and the minimap follow.</p>"),
+        "interactra": ("lever", f'<div class="view">{c("int-on", first=True)}{c("int-off")}{spot(808, 475, 130, 150, "Pull the lever")}</div>',
+                       '<p data-say aria-live="polite">Pull the lever. It is wired to the lamp and the door.</p>'),
+        "responsive-fx": ("strike", f'<div class="view">{c("rfx-wood", first=True)}{c("rfx-armour")}{c("rfx-glass")}</div>',
+                          picks("What the sword hits", [("wood", "Wood"), ("armour", "Armour"), ("glass", "Glass")], "wood") + "<p>One swing, three surfaces.</p>"),
+        "photoworthy": ("shutter", f'<div class="view">{c("pho-a", first=True)}{c("pho-b")}{spot(400, 450, 120, 120, "Take the photo")}</div>',
+                        '<p data-say aria-live="polite">Press the shutter.</p>'),
+    }
+    kind, view, bar = parts[slug]
+    return f'<figure class="stage over" data-demo="{kind}">{view}<figcaption class="stage-bar">{bar}</figcaption></figure>'
+
+
+MODEL = {"shipready": "sail", "snapbuild": "house", "bearing": "compass", "interactra": "lever", "responsive-fx": "impact", "photoworthy": "frame"}
+
+
+def chapters(root):
+    """The home page's six chapters: the paper model, the words, and the product itself to try."""
+    rows, before = [], ".fan"
+    for i, p in enumerate(q for q in lineup_order() if q["slug"] in SHEETS):
+        slug, art, side = p["slug"], LINEUP_ART[p["slug"]], "right" if i % 2 else "left"
+        accent, deep = SHEETS[slug]
         buttons = [f'<a class="btn" href="{root}{slug}/index.html">Explore {html.escape(p["short"])}</a>']
         if slug not in NO_WEB_DEMO and (SITE / slug / "demo" / "index.html").exists():
             buttons.append(f'<a class="btn btn-ghost" href="{root}{slug}/demo/index.html">Play the demo</a>')
         links = []
         if p["status"] == "live" and p.get("store"):
-            links.append(f'<a href="{p["store"]}" rel="noopener">Asset Store</a>')
+            links.append(f'<a class="pill pill-live" href="{p["store"]}" rel="noopener">On the Asset Store</a>')
         if (SITE / slug / "docs" / "index.html").exists():
             links.append(f'<a href="{root}{slug}/docs/index.html">Docs</a>')
         links.append(f'<a href="{root}{slug}/index.html#support">Support</a>')
-        ticks = "".join(f"<li>{html.escape(tick)}</li>" for tick in art.get("ticks", []))
-        tagline = f'<p class="show-tagline">{html.escape(art["tagline"])}</p>' if art.get("tagline") else ""
-        rows.append(f"""<article class="show p-{slug}" id="{slug}">
-        <a class="show-art" href="{root}{slug}/index.html" tabindex="-1" aria-hidden="true">
-          {home_img(root, slug, "inset", "", "show-inset")}
-          {home_img(root, slug, "main", "", "show-main")}
-        </a>
-        <div class="show-copy">
-          <div class="show-title">
-            {icon_img(root, slug, 64)}
-            <div><h3>{html.escape(p['name'])}</h3>{status_pill(p)}</div>
-          </div>
-          {tagline}
-          <p>{html.escape(p['summary'])}</p>
-          <ul class="ticks">{ticks}</ul>
-          <div class="btn-row">{''.join(buttons)}</div>
-          <p class="card-links">{''.join(links)}</p>
-        </div>
-      </article>""")
-    return "\n      ".join(rows)
+        ticks = "".join(f"<li>{html.escape(tick)}</li>" for tick in art["ticks"])
+        rows.append(f"""<section class="chapter sheet-product p-{slug} chapter-side-{side}" id="{slug}" data-sheet data-name="{html.escape(p['short'])}" data-accent="{accent}" aria-labelledby="{slug}-title">
+  <div class="chapter-row">
+    <div class="chapter-text">
+      <div class="fold-slot" data-fold="{MODEL[slug]}" data-side="{side}" data-accent="{accent}" data-page="{deep}" data-from="{before}" data-to=".stage"></div>
+      <h2 class="over" id="{slug}-title" data-in>{wordmark(root, slug, p['name'])}</h2>
+      <h3 class="over" data-in>{html.escape(art['tagline'])}</h3>
+      <ul class="ticks over" data-in>{ticks}</ul>
+      <div class="btn-row over" data-in>{''.join(buttons)}</div>
+      <div class="chapter-links over" data-in>{''.join(links)}</div>
+    </div>
+    {stage(root, slug)}
+  </div>
+</section>""")
+        before = f"#{slug} .view"
+    return "\n\n".join(rows)
 
 
 def footer_products(root):
@@ -944,10 +1010,7 @@ def header(root, active):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="{root}index.html" aria-label="Rare Geometry home">
-      <img src="{root}assets/logo.svg" alt="" width="34" height="34">
-      <span>Rare Geometry</span>
-    </a>
+    <a class="brand" href="{root}index.html" aria-label="Rare Geometry home"><i></i></a>
     <nav aria-label="Main">
       <ul class="nav">
         {"".join(items)}
@@ -962,18 +1025,16 @@ def soon_or_link(url, label):
 
 
 def footer(root):
-    return f"""<footer class="site-footer">
-  <div class="wrap">
+    return f"""<footer class="site-footer" data-sheet>
+  <div class="wrap over">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{root}index.html"><img src="{root}assets/logo.svg" alt="" width="34" height="34"><span>Rare Geometry</span></a>
         <p>Core systems, carefully built.</p>
       </div>
       <div>
         <h4>Products</h4>
         <ul>
           {footer_products(root)}
-          <li><a href="{PUBLISHER_URL}" rel="noopener">Publisher page</a></li>
         </ul>
       </div>
       <div>
@@ -981,6 +1042,7 @@ def footer(root):
         <ul>
           <li><a href="{root}docs/index.html">Documentation</a></li>
           <li><a href="{root}support/index.html">Troubleshooting and help</a></li>
+          <li><a href="{PUBLISHER_URL}" rel="noopener">Asset Store page</a></li>
         </ul>
       </div>
       <div>
@@ -994,6 +1056,7 @@ def footer(root):
         </ul>
       </div>
     </div>
+    <div class="footer-word" aria-hidden="true"></div>
     <div class="footer-base">
       <p>&copy; {YEAR} Rare Geometry. Unity is a trademark of Unity Technologies.</p>
       <p>No trackers, no cookies, no analytics.</p>
@@ -1027,6 +1090,12 @@ def body_class(path):
     return f' class="p-{slug}"' if "/" in path and slug in LINEUP_ART else ""
 
 
+def site_scripts(root, body):
+    """The site's own scripts. The paper (fold.js) only goes on pages that have a place for it."""
+    fold = f'<script src="{root}assets/fold.js" defer></script>\n' if "data-fold=" in body else ""
+    return f'{fold}<script src="{root}assets/site.js" defer></script>\n'
+
+
 def page(root, active, title, description, body, path, scripts=""):
     full_title = "Rare Geometry" if title == "Rare Geometry" else f"{title} | Rare Geometry"
     canonical = f"{SITE_URL}/{path}".replace("/index.html", "/")
@@ -1036,7 +1105,7 @@ def page(root, active, title, description, body, path, scripts=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1014">
+<meta name="theme-color" content="#14181F">
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
@@ -1052,15 +1121,19 @@ def page(root, active, title, description, body, path, scripts=""):
 <link rel="icon" href="{root}assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="{root}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/favicon-180.png">
+<link rel="preload" href="{root}assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}styles.css">
 </head>
 <body{body_class(path)}>
 {header(root, active)}
+<div{' data-fold-stage' if 'data-fold=' in body else ''}>
 <main id="main">
 {body}
 </main>
 {footer(root)}
-{scripts}
+</div>
+{site_scripts(root, body)}{scripts}
 </body>
 </html>
 """
@@ -1074,8 +1147,9 @@ def fill(text, root, slug=""):
         "version": PREFAB_VERSION, "external": ICON_EXTERNAL,
         "discord_tile": discord_tile(), "issues_tile": issues_tile(root), "discord_button": discord_button(),
         "support": support_section(root, slug),
-        "product_cards": product_cards(root),
-        "product_showcase": product_showcase(root),
+        "posters": posters(root), "chapters": chapters(root), "go": GO,
+        "monogram": (SITE / "assets" / "brand" / "monogram.svg").read_text(encoding="utf-8").strip(),
+        "discord": DISCORD_URL, "issues": ISSUES_URL,
     }
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], text)
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1014">
+<meta name="theme-color" content="#14181F">
 <title>Snapbuild: Prefab World Builder | Rare Geometry</title>
 <meta name="description" content="Build whole worlds in Unity from the prefabs you already own: stamp and paint them on a grid that snaps, draw roads that join themselves, dress streets in one click.">
 <link rel="canonical" href="https://raregeometry.github.io/snapbuild/">
@@ -20,16 +20,15 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<link rel="preload" href="../assets/font/rg-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/font/rg-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="p-snapbuild">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="../index.html" aria-label="Rare Geometry home">
-      <img src="../assets/logo.svg" alt="" width="34" height="34">
-      <span>Rare Geometry</span>
-    </a>
+    <a class="brand" href="../index.html" aria-label="Rare Geometry home"><i></i></a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="../index.html#products">Products</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../support/index.html">Support</a></li><li class="nav-store"><a href="https://assetstore.unity.com/publishers/160196" rel="noopener">Asset Store</a></li>
@@ -37,6 +36,7 @@
     </nav>
   </div>
 </header>
+<div>
 <main id="main">
 <!-- HERO -->
 <section class="product-hero blueprint">
@@ -396,11 +396,10 @@
 </section>
 
 </main>
-<footer class="site-footer">
-  <div class="wrap">
+<footer class="site-footer" data-sheet>
+  <div class="wrap over">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="34" height="34"><span>Rare Geometry</span></a>
         <p>Core systems, carefully built.</p>
       </div>
       <div>
@@ -412,7 +411,6 @@
           <li><a href="../interactra/index.html">Interactra</a></li>
           <li><a href="../responsive-fx/index.html">Responsive FX</a></li>
           <li><a href="../photoworthy/index.html">Photoworthy</a></li>
-          <li><a href="https://assetstore.unity.com/publishers/160196" rel="noopener">Publisher page</a></li>
         </ul>
       </div>
       <div>
@@ -420,6 +418,7 @@
         <ul>
           <li><a href="../docs/index.html">Documentation</a></li>
           <li><a href="../support/index.html">Troubleshooting and help</a></li>
+          <li><a href="https://assetstore.unity.com/publishers/160196" rel="noopener">Asset Store page</a></li>
         </ul>
       </div>
       <div>
@@ -433,12 +432,15 @@
         </ul>
       </div>
     </div>
+    <div class="footer-word" aria-hidden="true"></div>
     <div class="footer-base">
       <p>&copy; 2026 Rare Geometry. Unity is a trademark of Unity Technologies.</p>
       <p>No trackers, no cookies, no analytics.</p>
     </div>
   </div>
 </footer>
+</div>
+<script src="../assets/site.js" defer></script>
 
 </body>
 </html>
