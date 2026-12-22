@@ -25,14 +25,14 @@
   // ---------- the header takes the colour of the sheet under it
   const head = $(".site-header");
   if (head && "IntersectionObserver" in window) {
-    const sheets = $$("[data-sheet]"); let marks = null, watch = null;
+    const sheets = $$("[data-sheet]"), bar = $('meta[name="theme-color"]'); let marks = null, watch = null;
     if (chapters.length) {
       marks = doc.createElement("ul"); marks.className = "marks"; marks.setAttribute("aria-label", "Products on this page");
       chapters.forEach((c) => { const li = doc.createElement("li"), a = doc.createElement("a"), i = doc.createElement("span"); a.href = "#" + c.id; a.title = c.dataset.name; a.setAttribute("aria-label", c.dataset.name); i.style.setProperty("--c", c.dataset.accent); a.append(i); li.append(a); marks.append(li); });
       $(".header-row").append(marks);
     }
     const under = (el) => {
-      const s = getComputedStyle(el); head.style.setProperty("--head", s.backgroundColor); head.style.setProperty("--head-text", s.color);
+      const s = getComputedStyle(el); head.style.setProperty("--head", s.backgroundColor); head.style.setProperty("--head-text", s.color); if (bar) bar.content = s.backgroundColor;
       if (marks) { const at = chapters.indexOf(el); marks.classList.toggle("is-on", at >= 0); $$("a", marks).forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))); }
     };
     const line = () => { if (watch) watch.disconnect(); const h = head.offsetHeight, y = Math.round(h * 0.6); watch = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) under(e.target); }), { rootMargin: `-${y}px 0px -${Math.max(0, innerHeight - y - 1)}px 0px` }); sheets.forEach((s) => watch.observe(s)); };

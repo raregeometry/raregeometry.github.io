@@ -1219,6 +1219,12 @@ def body_class(path):
     return f' class="p-{slug}"' if "/" in path and slug in LINEUP_ART else ""
 
 
+def sheet_colour(path):
+    """The colour of the page's first sheet. Phones paint their own bar with it, and assets/site.js keeps it in step."""
+    slug = path.split("/")[0].replace("prefab-builder", "snapbuild")
+    return SHEETS[slug][1] if "/" in path and slug in SHEETS else "#14181F"
+
+
 def site_scripts(root, body):
     """The site's own scripts. The paper (fold.js) only goes on pages that have a place for it."""
     fold = f'<script src="{root}assets/fold.js" defer></script>\n' if "data-fold=" in body else ""
@@ -1234,7 +1240,7 @@ def page(root, active, title, description, body, path, scripts=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#14181F">
+<meta name="theme-color" content="{sheet_colour(path)}">
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
@@ -1275,7 +1281,7 @@ def product_parts(root, slug):
         return {}  # the retired kits keep only their manuals
     name = next(p["name"] for p in PRODUCTS if p["slug"] == slug)
     return {
-        "paper": paper(slug), "wordmark": wordmark(root, slug, name), "tagline": html.escape(LINEUP_ART[slug]["tagline"]),
+        "paper": paper(slug, play=True), "wordmark": wordmark(root, slug, name), "tagline": html.escape(LINEUP_ART[slug]["tagline"]),
         "stage": stage(root, slug, hero=True), "swap": swap(root, slug),
         "poster": f'<img class="cta-art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" '
                   f'sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">',
