@@ -805,6 +805,7 @@ LINEUP_ART = {
         "inset_alt": "Impact Lab: a grid of surfaces against contacts",
     },
     "photoworthy": {
+        "poster": "Photo mode, photo quests and scoring",
         "line": "Photo mode, photography gameplay and photo quests",
         "tagline": "Every photo means something.",
         "ticks": ["The camera knows what is in every photo, and what is hidden",
@@ -883,9 +884,8 @@ def posters(root, skip=""):
         if slug not in SHEETS or slug == skip:
             continue
         items.append(f"""<li class="p-{slug}"><a href="{root}{slug}/index.html" aria-label="{html.escape(p['name'])}: {html.escape(LINEUP_ART[slug]['line'])}">
-        <img class="art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" sizes="(max-width: 900px) 72vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
-        {wordmark(root, slug, cls="spine")}
-        <span class="face">{wordmark(root, slug, cls="")}<span>{html.escape(LINEUP_ART[slug]['line'])}{GO}</span></span>
+        <img class="art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" sizes="(max-width: 720px) 72vw, (max-width: 1180px) 33vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+        <span class="face">{wordmark(root, slug, cls="")}<span class="line">{html.escape(LINEUP_ART[slug].get('poster', LINEUP_ART[slug]['line']))}</span><span class="more">Explore{GO}</span></span>
       </a></li>""")
     return "\n      ".join(items)
 
@@ -919,9 +919,11 @@ def stage(root, slug):
                     + c("bearing", first=True) + "</div>", "<p>Drag to turn. The compass, the markers and the minimap follow.</p>"),
         "interactra": ("lever", f'<div class="view">{c("int-on", first=True)}{c("int-off")}{spot(808, 475, 130, 150, "Pull the lever")}</div>',
                        '<p data-say aria-live="polite">Pull the lever. It is wired to the lamp and the door.</p>'),
-        "responsive-fx": ("strike", f'<div class="view">{c("rfx-wood", first=True)}{c("rfx-armour")}{c("rfx-glass")}</div>',
-                          picks("What the sword hits", [("wood", "Wood"), ("armour", "Armour"), ("glass", "Glass")], "wood") + "<p>One swing, three surfaces.</p>"),
-        "photoworthy": ("shutter", f'<div class="view">{c("pho-a", first=True)}{c("pho-b")}{spot(400, 450, 120, 120, "Take the photo")}</div>',
+        "responsive-fx": ("strike", '<div class="view cuts">' + "".join(
+                              f'<button type="button" class="cut{" is-on" if i == 0 else ""}" value="{name}" aria-label="Hit the {label}" style="--cx:{at}">{c("rfx-" + name, first=True)}<b>{title}</b></button>'
+                              for i, (name, title, label, at) in enumerate([("wood", "Wood", "wooden dummy", 43.5), ("armour", "Armour", "armoured dummy", 45.5), ("glass", "Glass", "glass pane", 37)])) + "</div>",
+                          "<p>One swing, three surfaces. Hit any of them again.</p>"),
+        "photoworthy": ("shutter", f'<div class="view camera"><div class="lens">{c("pho-a", first=True)}{c("pho-b")}{spot(400, 450, 120, 120, "Take the photo")}</div></div>',
                         '<p data-say aria-live="polite">Press the shutter.</p>'),
     }
     kind, view, bar = parts[slug]
@@ -1076,18 +1078,27 @@ def swap(root, slug):
 MODEL = {"shipready": "sail", "snapbuild": "house", "bearing": "compass", "interactra": "lever", "responsive-fx": "impact", "photoworthy": "frame"}
 
 
-def paper(slug, side="left", start="", to=".stage"):
-    """The place where the strip folds into this product's paper model (assets/fold.js draws it)."""
+def paper(slug, side="left", start="", to=".stage", play=False, room=""):
+    """The place where the strip folds into this product's paper model (assets/fold.js draws it). start: what the strip
+    comes out from under, or "edge" when it comes in from the edge of the page. play: the model itself can be pressed
+    too; it does what the demo's own controls do, so it is left out for keyboards and screen readers. room: the words
+    it may grow towards when the page is wide (Snapbuild's street)."""
     accent, deep = SHEETS[slug]
     return (f'<div class="fold-slot" data-fold="{MODEL[slug]}" data-side="{side}" data-accent="{accent}" data-page="{deep}"'
-            f'{f' data-from="{start}"' if start else ""} data-to="{to}"></div>')
+            f'{f' data-from="{start}"' if start else ""}{f' data-room="{room}"' if room else ""} data-to="{to}">'
+            f'{'<button class="nudge" type="button" tabindex="-1" aria-hidden="true"></button>' if play else ""}</div>')
+
+
+# How each chapter of the home page is laid out, and on which side its words stand (styles.css: "Home: a chapter ...")
+LAYOUT = {"shipready": ("split", "left"), "snapbuild": ("wide", "right"), "bearing": ("tape", "left"),
+          "interactra": ("split", "right"), "responsive-fx": ("cuts", "left"), "photoworthy": ("panel", "right")}
 
 
 def chapters(root):
-    """The home page's six chapters: the paper model, the words, and the product itself to try."""
+    """The home page's six chapters: the paper model, the words, and the product itself to try. In the order a phone shows them."""
     rows, before = [], ".fan"
-    for i, p in enumerate(q for q in lineup_order() if q["slug"] in SHEETS):
-        slug, art, side = p["slug"], LINEUP_ART[p["slug"]], "right" if i % 2 else "left"
+    for p in (q for q in lineup_order() if q["slug"] in SHEETS):
+        slug, art, (layout, side) = p["slug"], LINEUP_ART[p["slug"]], LAYOUT[p["slug"]]
         accent, deep = SHEETS[slug]
         buttons = [f'<a class="btn" href="{root}{slug}/index.html">Explore {html.escape(p["short"])}</a>']
         if slug not in NO_WEB_DEMO and (SITE / slug / "demo" / "index.html").exists():
@@ -1097,19 +1108,21 @@ def chapters(root):
             links.append(f'<a class="pill pill-live" href="{p["store"]}" rel="noopener">On the Asset Store</a>')
         if (SITE / slug / "docs" / "index.html").exists():
             links.append(f'<a href="{root}{slug}/docs/index.html">Docs</a>')
-        links.append(f'<a href="{root}{slug}/index.html#support">Support</a>')
         ticks = "".join(f"<li>{html.escape(tick)}</li>" for tick in art["ticks"])
-        rows.append(f"""<section class="chapter sheet-product p-{slug} chapter-side-{side}" id="{slug}" data-sheet data-name="{html.escape(p['short'])}" data-accent="{accent}" aria-labelledby="{slug}-title">
+        tape = '\n    <div class="tape over" aria-hidden="true"></div>' if layout == "tape" else ""
+        rows.append(f"""<section class="chapter chapter-{layout} chapter-{side} sheet-product p-{slug}" id="{slug}" data-sheet data-name="{html.escape(p['short'])}" data-accent="{accent}" aria-labelledby="{slug}-title">
   <div class="chapter-row">
-    <div class="chapter-text">
-      {paper(slug, side, before)}
-      <h2 class="over" id="{slug}-title" data-in>{wordmark(root, slug, p['name'])}</h2>
-      <h3 class="over" data-in>{html.escape(art['tagline'])}</h3>
-      <ul class="ticks over" data-in>{ticks}</ul>
-      <div class="btn-row over" data-in>{''.join(buttons)}</div>
-      <div class="chapter-links over" data-in>{''.join(links)}</div>
+    {paper(slug, side, "edge" if layout == "tape" else before, play=True, room=".chapter-head h3" if layout == "wide" else "")}{tape}
+    <div class="chapter-head over" data-in>
+      <h2 id="{slug}-title">{wordmark(root, slug, p['name'])}</h2>
+      <h3>{html.escape(art['tagline'])}</h3>
     </div>
     {stage(root, slug)}
+    <ul class="ticks over" data-in>{ticks}</ul>
+    <div class="chapter-more over" data-in>
+      <div class="btn-row">{''.join(buttons)}</div>
+      <div class="chapter-links">{''.join(links)}</div>
+    </div>
   </div>
 </section>""")
         before = f"#{slug} .view"

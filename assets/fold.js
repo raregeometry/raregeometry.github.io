@@ -43,7 +43,11 @@
     for (let k = 0; k < edge.length - 1; k++) { if (k < j) t.push([edge[k], edge[k + 1], a]); else if (k > j) t.push([edge[k], edge[k + 1], b]); else t.push([edge[k], edge[k + 1], b], [edge[k], b, a]); }
     return t;
   }
-  const gable = (left, right, a, b) => { a = [a[0], a[1], a[2], 0]; b = [b[0], b[1], b[2], 1]; return [...side(left, a, b), ...side(right, a, b)]; };
+  // both ends of the crease are marked 0, the outline 1, so the shader knows how far it is to either
+  const gable = (left, right, a, b) => {
+    a = [a[0], a[1], a[2], 0]; b = [b[0], b[1], b[2], 0]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, off = (p) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / L;
+    return [left, right].flatMap((edge, k) => { const far = Math.max(...edge.map(off)) || 1; return side(edge.map((p) => [p[0], p[1], p[2] || Math.max(0, (a[2] + b[2]) / 2 * (1 - off(p) / far)), 1]), a, b).map((t) => { t.face = k; return t; }); });
+  };
   const peak = (poly, apex) => poly.map((p, i) => [p, poly[(i + 1) % poly.length], apex]);
   const flat = (poly) => poly.slice(1, -1).map((p, i) => [poly[0], p, poly[i + 2]]);
   // a kite with one crease from end to end: needles, shards
@@ -51,7 +55,7 @@
 
   // a strip along a line of points: one piece per run, mitred where it turns, creased where the run is long
   function strip(pts, w, o = {}) {
-    const H = o.h === undefined ? w * 0.278 : o.h, max = o.max || w * 3, n = pts.length, list = [];
+    const H = o.h === undefined ? w * 0.2 : o.h, max = o.max || w * 3, n = pts.length, list = [];
     const dir = (i) => { const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l, l]; };
     const cut = (i) => { const d0 = dir(Math.max(0, i - 1)), d1 = dir(Math.min(n - 2, i)), ax = d0[1], ay = -d0[0], bx = d1[1], by = -d1[0], k = w / 2 / Math.max(0.35, 1 + ax * bx + ay * by); return [(ax + bx) * k, (ay + by) * k]; };
     for (let i = 0; i < n - 1; i++) {
@@ -68,7 +72,7 @@
 
   // The Rare Geometry monogram, from the brand's own vector (794.5 x 634), cut where the ribbon folds.
   const RG = (function () {
-    const H = 30, R = (x, y) => P(x, y, H);
+    const H = 19, R = (x, y) => P(x, y, H);
     const v0 = R(36, 54.5), m1 = R(300, 54.5), v1 = R(598.6, 54.5), v2 = R(700.4, 158.3), m2 = R(495, 303.5), v3 = R(290.4, 448.8), v4 = R(421.6, 580), v5 = R(736, 580), v6 = R(736, 401.5), v7 = R(563, 401.5), s0 = R(89.3, 634), s1 = R(89.3, 237), s2 = R(364, 237);
     const g = (l, r, a, b) => gable(l.map((p) => P(...p)), r.map((p) => P(...p)), a, b);
     return [
@@ -89,18 +93,58 @@
   // Six paper models, all standing on the same line. 360 units wide, the line's centre is at y = 223 and it is 30 wide.
   const LINE = 30, GROUND = 223, TOP = GROUND - LINE / 2;
   const octagon = (x, y, r) => Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4 + Math.PI / 2; return [x + r * Math.cos(a), y + r * Math.sin(a)]; });
+  // a wall folded once like an open card. The outline lies on the page, the crease stands H high at the top and hardly at all at its foot, so the model sits on the line
+  const card = (xl, yl, xm, ym, xr, yr, H, b = 3, foot = TOP) => {
+    const at = (x, y, z, e, v) => P(x, lerp(y, foot, v), z, e), N = foot - ym > 60 ? 3 : 1, list = [];
+    [[xl, yl], [xr, yr]].forEach(([x, y], k) => { for (let i = 0; i < N; i++) { const v = i / N, w = (i + 1) / N, l0 = at(x, y, 0, 1, v), l1 = at(x, y, 0, 1, w), m0 = at(xm, ym, lerp(H, b, v), 0, v), m1 = at(xm, ym, lerp(H, b, w), 0, w); list.push([[l0, l1, m1], k], [[l0, m1, m0], k]); } });
+    return list.map(([t, k]) => { t.face = k; return t; });
+  };
+  // a flat patch lying on such a card: doors and windows
+  const patch = (c, x0, y0, x1, y1, foot = TOP) => {
+    const [xl, yl, xm, ym, xr, yr, H, b] = c, z = (x, y) => { const left = x < xm, u = left ? (x - xl) / (xm - xl) : (xr - x) / (xr - xm), top = lerp(left ? yl : yr, ym, u); return u * lerp(H, b, clamp((y - top) / (foot - top))); };
+    const q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => P(x, y, z(x, y), 0.5)), id = Math.round(x0 * 10 + y0 * 7000);
+    return [[q[0], q[1], q[2]], [q[0], q[2], q[3]]].map((t) => { t.face = id; return t; });
+  };
+  const plain = (...pts) => flat(pts.map((p) => P(p[0], p[1], p[2] || 0, 0.5))).map((t) => { t.face = 0; return t; });
+  // Snapbuild's street: the house first, then as many neighbours as there is room for (far = how much of the line they need)
+  const street = () => {
+    const L = [], add = (p) => L.push(p) - 1, foot = (a, b) => [a, TOP, b, TOP];
+    const house = [104, 92, 195, 22, 286, 92, 24, 4];
+    add({ hinge: foot(104, 286), tone: 0, b: 0, cx: 195, f: card(...house) });
+    add({ hinge: foot(128, 168), tone: 1, after: 0.36, wait: 0.34, b: 0, cx: 195, lift: 1.5, f: patch(house, 126, 138, 166, TOP) });
+    add({ hinge: [216, 152, 262, 152], tone: 1, after: 0.42, wait: 0.38, b: 0, cx: 195, lift: 1.5, f: [[214, 112], [239, 112], [214, 134], [239, 134]].flatMap(([x, y]) => patch(house, x, y, x + 22, y + 19)) });
+    add({ hinge: [240, 60, 264, 60], tone: 0, after: 0.3, wait: 0.24, b: 0, cx: 195, f: card(241, -10, 252, -10, 263, -10, 5, 5, 62) });
+    add({ hinge: [236, -4, 268, -4], tone: 2, after: 0.36, wait: 0.28, b: 0, cx: 195, lift: 3, f: card(236, -20, 252, -20, 268, -20, 6, 6, -8) });
+    const roof = add({ hinge: [66, 116, 195, 4], tone: 1, after: 0.16, wait: 0.17, b: 0, cx: 195, lift: 6, f: plain([56, 102, 3], [195, -18, 26], [195, 26, 26], [74, 130, 3]) });
+    add({ hinge: [195, -18, 195, 26], at: roof, tone: 1, after: 0.3, wait: 0.17, b: 0, cx: 195, lift: 6, f: plain([195, -18, 26], [334, 102, 3], [316, 130, 3], [195, 26, 26]) });
+    const tree = (cx, h, w, after, b, far) => {
+      add({ hinge: foot(cx - 5, cx + 5), tone: 2, after, wait: 0, b, cx, far, f: card(cx - 5, TOP - h * 0.2, cx, TOP - h * 0.2, cx + 5, TOP - h * 0.2, 5) });
+      [0, 1, 2].forEach((i) => { const y1 = TOP - h * (0.13 + i * 0.235), y0 = y1 - h * (0.45 - i * 0.03), q = w * (1 - i * 0.23), z = 13 - i * 2; add({ hinge: [cx - q, y1, cx + q, y1], tone: i === 1 ? 2 : 0, after: after + 0.1 + i * 0.08, wait: 0.06 + i * 0.07, b, cx, far, lift: 2 + i * 5, f: [[P(cx, y0, 2, 0), P(cx - q, y1 - 3, 0, 1), P(cx, y1 + 3, z, 0)], [P(cx, y0, 2, 0), P(cx, y1 + 3, z, 0), P(cx + q, y1 - 3, 0, 1)]].map((t, k) => { t.face = k; return t; }) }); });
+    };
+    const tower = (x0, x1, y, after, b, far, cols, rows) => {
+      const xm = (x0 + x1) / 2, c = [x0, y, xm, y, x1, y, 17, 3], t = add({ hinge: foot(x0, x1), tone: 0, after, wait: 0, b, cx: xm, far, f: card(...c) });
+      const panes = [], gx = (xm - x0) / cols, gy = (TOP - 16 - y - 24) / rows; for (let r = 0; r < rows; r++) for (let k = 0; k < cols * 2; k++) panes.push(...patch(c, x0 + k * gx + gx * 0.24, y + 24 + r * gy, x0 + (k + 1) * gx - gx * 0.24, y + 24 + r * gy + gy * 0.56));
+      add({ at: t, tone: 1, after: after + 0.4, wait: 0, b, cx: xm, far, lift: 1.5, f: panes });
+      add({ hinge: [x0 - 6, y + 8, x1 + 6, y + 8], tone: 1, after: after + 0.24, wait: 0.2, b, cx: xm, far, lift: 5, f: card(x0 - 6, y - 7, xm, y - 7, x1 + 6, y - 7, 19, 19, y + 9) });
+    };
+    tree(366, 118, 30, 0.42, 1, 402);
+    tower(404, 478, 6, 0.5, 2, 492, 2, 5);
+    tree(514, 86, 23, 0.7, 3, 546);
+    tower(552, 612, 74, 0.8, 4, 628, 2, 3);
+    return L;
+  };
+  // Shipready's sea: a row of small folds in front of the hull
+  const waves = (y, h) => Array.from({ length: 7 }, (_, i) => { const x = 58 + i * 42, a = x + 15; return [[P(x, TOP, 0, 0.5), P(a, y, h, 0.5), P(a, TOP, 3, 0.5)], [P(a, y, h, 0.5), P(x + 42, TOP, 0, 0.5), P(a, TOP, 3, 0.5)]]; }).flat();
   const MODELS = {
     sail: { parts: [
       { hinge: [92, TOP, 322, TOP], tone: 0, f: [[P(84, 166), P(330, 166), P(276, 184, 13)], [P(84, 166), P(276, 184, 13), P(134, 184, 13)], [P(330, 166), P(288, TOP), P(276, 184, 13)], [P(288, TOP), P(126, TOP), P(134, 184, 13)], [P(288, TOP), P(134, 184, 13), P(276, 184, 13)], [P(126, TOP), P(84, 166), P(134, 184, 13)]] },
       { hinge: [210, 156, 326, 156], tone: 1, after: 0.16, tag: "main", f: peak([P(212, -8), P(326, 156), P(212, 156)], P(238, 116, 17)) },
       { hinge: [98, 156, 196, 156], tone: 0, after: 0.26, tag: "jib", f: peak([P(198, 26), P(198, 156), P(98, 156)], P(176, 126, 13)) },
+      { hinge: [202, 168, 208, 168], tone: 2, after: 0.1, tag: "mast", f: card(202, -26, 205, -26, 208, -26, 4, 4, 170) },
+      { hinge: [208, -26, 208, -6], tone: 1, after: 0.62, tag: "flag", lift: 3, f: [[P(208, -26, 1, 0.5), P(246, -15, 5, 0.5), P(208, -16, 5, 0.5)], [P(208, -16, 5, 0.5), P(246, -15, 5, 0.5), P(208, -6, 1, 0.5)]] },
+      { hinge: [58, TOP, 352, TOP], tone: 1, after: 0.4, tag: "wave", lift: 0.5, f: waves(186, 17) },
     ] },
-    house: { parts: [
-      { hinge: [104, TOP, 286, TOP], tone: 0, f: [[P(104, 92), P(104, TOP), P(195, TOP, 22)], [P(104, 92), P(195, TOP, 22), P(195, 22, 22)], [P(195, 22, 22), P(195, TOP, 22), P(286, TOP)], [P(195, 22, 22), P(286, TOP), P(286, 92)]] },
-      { hinge: [128, TOP, 168, TOP], tone: 1, after: 0.36, tag: "door", f: flat([P(128, 136, 7), P(168, 136, 17), P(168, TOP, 17), P(128, TOP, 7)]) },
-      { hinge: [66, 116, 195, 4], tone: 1, after: 0.16, tag: "roof", lift: 6, f: [[P(56, 102, 3), P(195, -18, 26), P(195, 26, 26)], [P(56, 102, 3), P(195, 26, 26), P(74, 130, 3)]] },
-      { hinge: [195, -18, 195, 26], at: 2, tone: 1, after: 0.3, tag: "roof2", f: [[P(195, -18, 26), P(334, 102, 3), P(316, 130, 3)], [P(195, -18, 26), P(316, 130, 3), P(195, 26, 26)]] },
-    ] },
+    house: { parts: street() },
     compass: { parts: [
       ...(() => { const o = octagon(195, 104, 88), r = strip([o[7], ...o, o[0], o[1]], 30, { max: 999 }).slice(1, 9); r[0].hinge = [o[0][0], TOP, o[1][0], TOP]; return r.map((p, i) => ({ ...p, at: i ? i - 1 : null, tone: 0, after: i * 0.075, tag: "ring" })); })(),
       { tone: 1, after: 0.62, tag: "needle", turn: [195, 104], lift: 5, f: [[P(178, 104), P(195, 38), P(195, 104, 13)], [P(195, 38), P(212, 104), P(195, 104, 13)]] },
@@ -117,8 +161,8 @@
       { at: 0, hinge: [80, TOP, 108, 156], tone: 0, after: 0.1, f: gable([P(80, TOP), P(80, -6)], [P(108, 156), P(108, 22)], [96, 182, 14], [94, 8, 10]) },
       { at: 1, hinge: [80, -6, 108, 22], tone: 0, after: 0.2, f: gable([P(80, -6), P(310, -6)], [P(108, 22), P(282, 22)], [94, 8, 10], [296, 8, 10]) },
       { at: 2, hinge: [310, -6, 282, 22], tone: 0, after: 0.3, f: gable([P(310, -6), P(310, TOP)], [P(282, 22), P(282, 156)], [296, 8, 10], [294, 182, 14]) },
-      { hinge: [108, 156, 236, 156], tone: 1, after: 0.42, tag: "hill", f: [[P(112, 156), P(164, 64, 5), P(178, 156, 15)], [P(164, 64, 5), P(230, 156), P(178, 156, 15)]] },
-      { hinge: [196, 156, 280, 156], tone: 2, after: 0.5, tag: "hill", f: [[P(188, 156), P(234, 98, 5), P(244, 156, 12)], [P(234, 98, 5), P(280, 156), P(244, 156, 12)]] },
+      { hinge: [108, 156, 236, 156], tone: 1, after: 0.42, tag: "hill", f: [[P(112, 156), P(164, 64, 8), P(172, 156, 4)], [P(164, 64, 8), P(230, 156), P(172, 156, 4)]] },
+      { hinge: [196, 156, 280, 156], tone: 2, after: 0.5, tag: "hill", f: [[P(188, 156), P(234, 98, 7), P(240, 156, 3)], [P(234, 98, 7), P(280, 156), P(240, 156, 3)]] },
     ] },
   };
 
@@ -145,13 +189,14 @@
   vec3 enc(vec3 c){ return mix(12.92*c, 1.055*pow(max(c,0.),vec3(1./2.4))-.055, step(.0031308,c)); }
   void main(){
     vec3 n = normalize(vn); float side = n.z < 0. ? -1. : 1.; n *= side; vec3 alb = side > 0. ? vc.rgb : vb.rgb;
-    vec3 gr = texture(uGrain, vp.xy/220.).rgb*2.-1., g2 = texture(uGrain, vp.xy/61.+.37).rgb*2.-1.;
-    n = normalize(n + vec3(gr.xy*.03 + g2.xy*.026, 0.)); alb *= 1. + gr.z*.02 + g2.z*.016;
+    vec3 gr = texture(uGrain, vp.xy/256.).rgb*2.-1., g2 = texture(uGrain, vp.xy/907.+.37).rgb*2.-1.;
+    n = normalize(n + vec3(gr.xy*.13 + g2.xy*.05, 0.)); alb *= 1. + gr.z*.05 + g2.z*.03;
     vec3 sum = vec3(0.);
     for(int i=0;i<${n};i++){ vec3 l = uL[i].xyz; float nl = max(dot(n,l),0.); if(nl>0.) sum += (i<${n - sky} ? uKey : uAmb) * uL[i].w*nl*vis(i, vp+n*1.2, .8); }
     float down = clamp((1.-n.z)*1.1,0.,1.); sum += vg*down*.6 + uAmb*.58;
-    float d = vc.a/max(fwidth(vc.a),1e-4), crease = 1.-smoothstep(.35,1.25,d);
-    vec3 col = alb*sum; col = mix(col, alb*(uKey*.98+uAmb*.34), crease*.55); o = vec4(enc(col),1.);
+    float fw = max(fwidth(vc.a),1e-5), crease = 1.-smoothstep(.3,1.2,vc.a/fw), rim = 1.-smoothstep(.5,1.6,(1.-vc.a)/fw);
+    vec2 gd = vec2(dFdx(vc.a), -dFdy(vc.a)); float to = dot(gd/max(length(gd),1e-6), normalize(uL[0].xy));
+    vec3 col = alb*sum; col = mix(col, alb*(uKey*.98+uAmb*.34), crease*.5); col = mix(col, to > 0. ? alb*(uKey*1.04+uAmb*.4) : col*.66, rim*min(1.,abs(to)*1.6)*(to > 0. ? .7 : .55)); o = vec4(enc(col),1.);
   }`;
   const VS_PAGE = `#version 300 es
   layout(location=0) in vec2 p; uniform vec4 uCam; uniform vec2 uSize; out vec3 vp;
@@ -180,7 +225,13 @@
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v);
     const fbs = Array.from({ length: LIGHTS }, (_, i) => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, map, 0, i); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); return f; });
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    const G = 256, grain = new Uint8Array(G * G * 4); { let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647), raw = [0, 1, 2].map(() => Float32Array.from({ length: G * G }, r)); for (let c = 0; c < 3; c++) for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { let v = 0; for (let k = -2; k <= 2; k++) v += raw[c][((y + (k >> 1) + G) % G) * G + ((x + k + G) % G)]; grain[(y * G + x) * 4 + c] = 255 * clamp(0.5 + (v / 5 - 0.5) * 1.6); } }
+    const G = 512, grain = new Uint8Array(G * G * 4); {
+      let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647), h = new Float32Array(G * G), at = (x, y) => ((y + G) % G) * G + ((x + G) % G);
+      for (let i = 0; i < G * G; i++) h[i] = (r() - 0.5) * 0.5;
+      for (let i = 0; i < 9000; i++) { let x = r() * G, y = r() * G, a = r() * 6.2832; const n = 10 + r() * 26, v = (r() - 0.45) * 0.62, bend = (r() - 0.5) * 0.09; for (let k = 0; k < n; k++) { const e = v * Math.sin((k / n) * 3.1416); h[at(Math.floor(x), Math.floor(y))] += e; h[at(Math.floor(x + 0.6), Math.floor(y + 0.6))] += e * 0.5; x += Math.cos(a); y += Math.sin(a); a += bend; } }
+      const m = (x, y) => (h[at(x, y)] * 2 + h[at(x - 1, y)] + h[at(x + 1, y)] + h[at(x, y - 1)] + h[at(x, y + 1)]) / 6;
+      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) { const o = (y * G + x) * 4; grain[o] = 255 * clamp(0.5 + (m(x - 1, y) - m(x + 1, y)) * 0.55); grain[o + 1] = 255 * clamp(0.5 + (m(x, y - 1) - m(x, y + 1)) * 0.55); grain[o + 2] = 255 * clamp(0.5 + m(x, y) * 0.45); grain[o + 3] = 255; }
+    }
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, G, G, 0, gl.RGBA, gl.UNSIGNED_BYTE, grain); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     const data = new Float32Array(7200 * STRIDE), vbo = gl.createBuffer(), vao = gl.createVertexArray();
     gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
@@ -226,7 +277,7 @@
   function sheet(list, x, y, s, flip, look) {
     const X = (v) => x + (flip ? -v : v) * s, Y = (v) => y + v * s, pcs = [];
     for (const d of list) {
-      const pc = { tris: d.f.map((t) => t.map((p) => [X(p[0]), Y(p[1]), p[2] * s, p[3] === undefined ? 2 : p[3]])), rest: 0, front: look.tones[d.tone || 0], back: look.back(pcs.length), page: look.page, e: 0, k: 0, tag: d.tag, after: d.after || 0, dur: d.dur || 0.5, len: (d.len || 0) * s, lift: (d.lift || 0) * s, src: d };
+      const pc = { tris: d.f.map((t) => { const q = t.map((p) => [X(p[0]), Y(p[1]), p[2] * s, p[3] === undefined ? 2 : p[3]]); q.face = t.face; return q; }), rest: 0, front: look.tones[d.tone || 0], back: look.back(pcs.length), page: look.page, e: 0, k: 0, tag: d.tag, after: d.after || 0, dur: d.dur || 0.5, len: (d.len || 0) * s, lift: (d.lift || 0) * s, src: d };
       for (const t of pc.tris) for (const v of t) pc.rest = Math.max(pc.rest, v[2] + pc.lift);
       if (typeof d.at === "number") { pc.parent = pcs[d.at]; pc.parent.child = pc; }
       if (d.hinge) {
@@ -249,14 +300,15 @@
     if (pc.move) M = mul(M, pc.move);
     if (pc.hinge && pc.e < 1) { const [x0, y0, x1, y1] = pc.hinge, L = Math.hypot(x1 - x0, y1 - y0) || 1; M = mul(M, hinge(x0, y0, (x1 - x0) / L, (y1 - y0) / L, 0.9 + pc.lift, (1 - swing(pc.e)) * (pc.span || 3.09) * pc.sign)); }
     pc.M = M;
-    const k = [pc.k, pc.k, pc.k], F = pc.front, B = pc.back, C = pc.page, q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    const F = pc.front, B = pc.back, C = pc.page, q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], faces = {};
+    const put = (t) => { for (let i = 0; i < 3; i++) { const v = t[i], z = v[2] * pc.k + pc.lift, w = q[i]; w[0] = M[0] * v[0] + M[1] * v[1] + M[2] * z + M[3]; w[1] = M[4] * v[0] + M[5] * v[1] + M[6] * z + M[7]; w[2] = M[8] * v[0] + M[9] * v[1] + M[10] * z + M[11]; } };
+    const across = (t) => { const [a, b, c] = q, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], s = (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) > 0 ? 1 : -1; return [(uy * vz - uz * vy) * s, (uz * vx - ux * vz) * s, (ux * vy - uy * vx) * s]; };
+    for (const t of pc.tris) if (t.face !== undefined) { put(t); const n = across(t), f = faces[t.face] || (faces[t.face] = [0, 0, 0]); f[0] += n[0]; f[1] += n[1]; f[2] += n[2]; }
     for (const t of pc.tris) {
-      for (let i = 0; i < 3; i++) { const v = t[i], z = v[2] * k[v[3]] + pc.lift, w = q[i]; w[0] = M[0] * v[0] + M[1] * v[1] + M[2] * z + M[3]; w[1] = M[4] * v[0] + M[5] * v[1] + M[6] * z + M[7]; w[2] = M[8] * v[0] + M[9] * v[1] + M[10] * z + M[11]; }
-      const [a, b, c] = q, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-      const s = ((t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) > 0 ? 1 : -1) / (Math.hypot(nx, ny, nz) || 1), top = Math.max(t[0][2], t[1][2], t[2][2]) || 1, low = Math.min(t[0][2], t[1][2], t[2][2]);
-      nx *= s; ny *= s; nz *= s;
+      put(t); let [nx, ny, nz] = t.face === undefined ? across(t) : faces[t.face]; const l = Math.hypot(nx, ny, nz) || 1, top = Math.max(t[0][2], t[1][2], t[2][2]) || 1, low = Math.min(t[0][2], t[1][2], t[2][2]);
+      nx /= l; ny /= l; nz /= l;
       for (let i = 0; i < 3; i++) {
-        const v = q[i]; buf[o] = v[0]; buf[o + 1] = v[1]; buf[o + 2] = v[2] + 0.4; buf[o + 3] = nx; buf[o + 4] = ny; buf[o + 5] = nz; buf[o + 6] = F[0]; buf[o + 7] = F[1]; buf[o + 8] = F[2]; buf[o + 9] = top - low < 0.01 ? 1 : 1 - (t[i][2] - low) / (top - low);
+        const v = q[i]; buf[o] = v[0]; buf[o + 1] = v[1]; buf[o + 2] = v[2] + 0.4; buf[o + 3] = nx; buf[o + 4] = ny; buf[o + 5] = nz; buf[o + 6] = F[0]; buf[o + 7] = F[1]; buf[o + 8] = F[2]; buf[o + 9] = t.face !== undefined ? t[i][3] : top - low < 0.01 ? 0.5 : 1 - (t[i][2] - low) / (top - low);
         buf[o + 10] = B[0]; buf[o + 11] = B[1]; buf[o + 12] = B[2]; buf[o + 13] = pc.rest + 1.5; buf[o + 14] = C[0]; buf[o + 15] = C[1]; buf[o + 16] = C[2]; o += STRIDE;
       }
     }
@@ -291,9 +343,15 @@
           logo.forEach((p, k) => { p.after = k < 9 ? k * 0.095 : 0.5 + (k - 9) * 0.13; p.dur = 0.56; }); logo[9].span = 1.6; g.parts = logo; g.lead = 0.05;
           const to = find(el.dataset.to, el);
           if (to) {
-            const end = W > 900 ? box(to).y + Math.min(120, box(to).h * 0.3) : box(el.closest("section")).b, n = [[89.25, 634], [89.25, (end - r.y) / s]], tail = sheet(strip(n, 117.5, { h: 30, max: 300 }), r.x, r.y, s, false, { ...six, page });
+            const end = W > 900 ? box(to).y + Math.min(120, box(to).h * 0.3) : box(el.closest("section")).b, n = [[89.25, 634], [89.25, (end - r.y) / s]], tail = sheet(strip(n, 117.5, { h: 19, max: 300 }), r.x, r.y, s, false, { ...six, page });
             tail[0].parent = logo[10]; logo[10].child = tail[0]; g.chain = tail; g.wait = 0.86;
           }
+        } else if (kind === "close") {
+          // the end of the page: the strip comes in from the left and folds itself back into the logo
+          const s = r.w / 794.5, six = { tones: [IVORY], back: (k) => SIX[k % 6], page }, run = sheet(strip([[-(r.x + 30) / s, 54.5], [300, 54.5]], 108, { h: 19, max: W > 900 ? 330 : 200 }), r.x, r.y, s, false, six);
+          const logo = sheet(RG.slice(1).map((d, k) => ({ ...d, at: k === 0 || d.late ? null : typeof d.at === "number" ? d.at - 1 : null })), r.x, r.y, s, false, { ...six, back: (k) => SIX[(k + run.length) % 6] });
+          logo[0].parent = run[run.length - 1]; run[run.length - 1].child = logo[0]; logo.forEach((p, k) => { p.after = k < 8 ? k * 0.095 : 0.42 + (k - 8) * 0.13; p.dur = 0.56; }); logo[8].span = 1.6;
+          g.chain = run; g.parts = logo; g.floor = run.length - 2; g.first = true;
         } else if (kind === "rule") {
           // the strip's last run: down from the last chapter, then across the page as the line above the list
           const a = find(el.dataset.from, el), top = !a && W > 900, y0 = a ? box(a).b - 46 : -60, w = r.h, flip = !top && (W <= 900 || el.dataset.side === "right"), x = flip ? r.r - w / 2 : top ? Math.max(w * 0.7, r.x - w * 1.35) : r.x + w / 2, back = el.dataset.accent ? look.back : (k) => SIX[k % 6];
@@ -302,12 +360,16 @@
           const s = r.w / 360, flip = el.dataset.side === "right" || W <= 900, ox = flip ? r.r : r.x, from = find(el.dataset.from, el), to = find(el.dataset.to, el);
           const y0 = (from ? box(from).b - 46 : r.y - 200) - r.y, t = to ? box(to) : null, beside = t && (flip ? t.r < r.r - 40 : t.x > r.x + 40) && W > 900;
           const x1 = beside ? (flip ? r.r - t.r : t.x - r.x) + 90 : (flip ? r.r : W - r.x) + 24;
-          g.chain = sheet(strip([[LINE / 2, y0 / s], [LINE / 2, GROUND], [x1 / s, GROUND]], LINE, { max: 124 }), ox, r.y, s, flip, look);
-          const floor = g.chain.findIndex((p) => p.src.hinge[1] !== p.src.hinge[3] && p.src.at !== null); g.floor = Math.max(0, floor);
-          g.parts = sheet(MODELS[kind].parts.map((d) => ({ at: null, ...d })), ox, r.y, s, flip, look); g.s = s; g.ox = ox; g.oy = r.y; g.flip = flip;
+          const edge = el.dataset.from === "edge";
+          g.chain = sheet(strip(edge ? [[-((flip ? W - r.r : r.x) + 24) / s, GROUND], [x1 / s, GROUND]] : [[LINE / 2, y0 / s], [LINE / 2, GROUND], [x1 / s, GROUND]], LINE, { max: 124 }), ox, r.y, s, flip, look);
+          const floor = edge ? g.chain.findIndex((p) => p.src.hinge[0] > -10) : g.chain.findIndex((p) => p.src.hinge[1] !== p.src.hinge[3] && p.src.at !== null); g.floor = Math.max(0, floor);
+          g.tape = edge ? (el.closest("section") || stage).querySelector(".tape") : null;
+          let free = 360; const by = W > 900 && el.dataset.room ? find(el.dataset.room, el) : null;
+          if (by) { const q = document.createRange(); q.selectNodeContents(by); const b = q.getBoundingClientRect(), z = stage.getBoundingClientRect(); free = (flip ? r.r - (b.right - z.left) : b.left - z.left - r.x) / s - 30; }
+          g.parts = sheet(MODELS[kind].parts.filter((d) => !d.far || d.far < free).map((d) => ({ at: null, ...d })), ox, r.y, s, flip, look); g.s = s; g.ox = ox; g.oy = r.y; g.flip = flip;
           g.parts.forEach((p) => { if (!p.parent) p.span = p.hinge ? 1.9 : 0; });
         }
-        g.all = [...g.parts, ...g.chain]; g.y0 = Math.min(...g.all.map((p) => p.y0)); g.y1 = Math.max(...g.all.map((p) => p.y1));
+        g.all = g.first ? [...g.chain, ...g.parts] : [...g.parts, ...g.chain]; g.y0 = Math.min(...g.all.map((p) => p.y0)); g.y1 = Math.max(...g.all.map((p) => p.y1));
         const o = old.get(g.id); if (o) { g.state = o.state; g.begun = o.begun; g.floorAt = o.floorAt; if (o.all.length === g.all.length) g.all.forEach((p, k) => { p.e = o.all[k].e; p.k = o.all[k].k; p.t0 = o.all[k].t0; }); else if (o.begun) g.all.forEach((p) => { p.e = p.k = 1; p.t0 = -1; }); }
         g.state = g.state || {}; if (MOVE[kind]) MOVE[kind](g, g.state, 0); S.groups.push(g);
       });
@@ -326,19 +388,44 @@
     // ---- what each model does when its product does something
     const MOVE = {
       lever(g, st, dt) { st.a = st.a || { x: -0.56, v: 0 }; const on = dt ? spring(st.a, st.on ? 0.56 : -0.56, dt, 260, 20) : false; arm(g, "arm", st.a.x); return on; },
-      compass(g, st, dt) { st.a = st.a || { x: -0.785, v: 0 }; const on = dt ? spring(st.a, st.to === undefined ? -0.785 : st.to, dt, 90, 12) : false; arm(g, "needle", g.flip ? -st.a.x : st.a.x); return on; },
+      compass(g, st, dt) { st.a = st.a || { x: 0, v: 0 }; const on = dt ? spring(st.a, st.to === undefined ? 0 : st.to, dt, 90, 12) : false; arm(g, "needle", g.flip ? -st.a.x : st.a.x); return on; },
       impact(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt); g.parts.forEach((p, i) => { const u = t - Math.abs(i - 3) * 0.012, d = u < 0 ? 0 : u < 0.09 ? out(u / 0.09, 2) : 1 - smooth((u - 0.16) / 0.55), a = p.src.ray; p.cache = null; const m = (g.flip ? -1 : 1); p.move = d > 0.001 ? shift(Math.cos(a) * d * 30 * g.s * m, Math.sin(a) * d * 30 * g.s, d * 34 * g.s) : null; }); return t < 0.85; },
-      sail(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt), d = Math.sin(Math.min(1, t / 0.9) * Math.PI * 3) * Math.exp(-t * 3.4) * 0.5; g.parts.forEach((p) => { if (p.tag !== "main" && p.tag !== "jib") return; p.cache = null; const x = g.ox + (g.flip ? -1 : 1) * (p.tag === "main" ? 212 : 198) * g.s; p.move = Math.abs(d) > 0.002 ? hinge(x, 0, 0, 1, 1, (p.tag === "main" ? -1 : 1) * Math.abs(d) * (g.flip ? -1 : 1)) : null; }); return t < 1.4; },
-      house(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt); if (st.how) g.parts.forEach((p, i) => { p.cache = null; const u = clamp((t - 0.1 - (i === 0 ? 0 : i === 1 ? 0.34 : 0.17)) / (st.how === "drop" ? 0.42 : 0.5)); if (st.how === "rise") { p.move = null; p.e = t < 0.05 ? 0 : u; p.k = smooth((u - 0.5) / 0.5); } else if (st.how === "drop") { p.e = u > 0 ? 1 : 0; p.k = 1; const f = 1 - u * u; p.move = u < 1 ? shift(0, -70 * f * g.s, 190 * f * g.s) : null; if (p.parent && p.parent.e > 0) { p.e = 1; p.move = null; } } else { const q = u <= 0 ? 0 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2), cx = g.ox + (g.flip ? -1 : 1) * 195 * g.s, cy = g.oy + TOP * g.s; p.e = u > 0 ? 1 : 0; p.k = 1; p.move = u < 1 && !p.parent ? [q, 0, 0, cx - cx * q, 0, q, 0, cy - cy * q, 0, 0, Math.max(0.05, q), 0] : null; } }); if (t > 0.95) { st.how = null; g.parts.forEach((p) => { p.e = p.k = 1; p.move = null; p.cache = null; }); } return t < 1; },
+      sail(g, st, dt) {
+        const t = st.t === undefined ? 9 : (st.t += dt), m = g.flip ? -1 : 1, d = Math.sin(Math.min(1, t / 0.9) * Math.PI * 3) * Math.exp(-t * 3.4) * 0.5, roll = Math.sin(t * 6.2) * Math.exp(-t * 1.9) * 0.085, X = (v) => g.ox + m * v * g.s, deck = Math.abs(roll) > 0.0008 ? spin(X(207), g.oy + (TOP + 26) * g.s, roll * m) : null;
+        g.parts.forEach((p) => {
+          p.cache = null; if (p.tag === "wave") { const w = Math.sin(t * 5.2) * Math.exp(-t * 1.8) * 13 * g.s; p.move = Math.abs(w) > 0.1 ? shift(w * m, 0) : null; return; }
+          const x = p.tag === "main" ? 212 : p.tag === "jib" ? 198 : p.tag === "flag" ? 208 : 0, turn = x && Math.abs(d) > 0.002 ? hinge(X(x), 0, 0, 1, 1, (p.tag === "jib" ? 1 : -1) * Math.abs(d) * (p.tag === "flag" ? 1.6 : 1) * m) : null;
+          p.move = deck && turn ? mul(deck, turn) : deck || turn;
+        });
+        return t < 2.6;
+      },
+      house(g, st, dt) {
+        const t = st.t === undefined ? 9 : (st.t += dt); if (!st.how) return false;
+        const m = g.flip ? -1 : 1, foot = g.oy + TOP * g.s; let last = 0;
+        g.parts.forEach((p) => {
+          const at = 0.06 + p.src.b * 0.13 + p.src.wait, long = st.how === "drop" ? 0.42 : 0.5, u = clamp((t - at) / long); last = Math.max(last, at + long); p.cache = null;
+          if (st.how === "rise") { p.move = null; p.e = t < 0.05 ? 0 : u; p.k = smooth((u - 0.5) / 0.5); return; }
+          if (p.parent) { p.e = p.parent.e; p.k = 1; p.move = null; return; }
+          p.e = u > 0 ? 1 : 0; p.k = 1;
+          if (st.how === "drop") { const f = 1 - u * u; p.move = u < 1 ? shift(0, -70 * f * g.s, 190 * f * g.s) : null; }
+          else { const q = u <= 0 ? 0 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2), cx = g.ox + m * p.src.cx * g.s; p.move = u < 1 ? [q, 0, 0, cx - cx * q, 0, q, 0, foot - foot * q, 0, 0, Math.max(0.05, q), 0] : null; }
+        });
+        if (t > last) { st.how = null; g.parts.forEach((p) => { p.e = p.k = 1; p.move = null; p.cache = null; }); } return t <= last;
+      },
       frame(g, st, dt) { const t = st.t === undefined ? 9 : (st.t += dt); if (t < 1.6) g.parts.forEach((p) => { if (p.tag !== "hill") return; const u = clamp((t - 0.12 - (p.src.tone === 2 ? 0.14 : 0)) / 0.62); p.cache = null; p.e = t < 0.1 ? 1 - t / 0.1 : Math.max(0.001, u); p.k = t < 0.1 ? 1 : smooth((u - 0.5) / 0.5); }); return t < 1; },
     };
     const arm = (g, tag, a) => g.parts.forEach((p) => { if (p.tag !== tag) return; p.cache = null; const t = p.src.turn; p.move = spin(g.ox + (g.flip ? -1 : 1) * t[0] * g.s, g.oy + t[1] * g.s, g.flip ? -a : a); });
+    S.refold = (el) => { const g = S.groups.find((x) => x.el === el); if (!g || calm.matches || g.shut !== undefined || g.parts.some((p) => p.e < 1)) return; if (g.kind === "rg" && g.chain[0]) g.chain[0].parent = null; g.shut = performance.now() / 1000; need = true; wake(); };
     S.play = (kind, v) => { const g = S.groups.find((x) => x.kind === kind); if (!g) return; const st = g.state; if (kind === "lever") st.on = v; else if (kind === "compass") st.to = v; else { if (kind === "house") { st.how = v || "rise"; } st.t = 0; } if (calm.matches) { st.t = undefined; st.how = null; if (st.a) { st.a.x = kind === "lever" ? (v ? 0.56 : -0.56) : v; st.a.v = 0; } if (MOVE[kind]) MOVE[kind](g, st, 0); need = true; } g.live = true; wake(); };
 
     // ---- opening: a piece starts when its hinge has scrolled into view and the piece before it is on its way
     function open(g, now, line, above) {
       let busy = false; const go = (p, t) => { if (p.t0 === undefined) p.t0 = t; const e = clamp((now - p.t0) / p.dur), c = p.child, at = c ? (c.t0 === undefined ? now + 9 : c.t0 + c.dur * 0.42) : p.t0 + p.dur * 0.6, k = smooth((now - at) / (p.dur * 0.55)); if (e !== p.e || k !== p.k) { p.e = e; p.k = k; p.cache = null; busy = true; } };
-      if (g.kind === "rg") { if (!g.begun) { if (g.y0 > line) return false; g.begun = now + (g.first ? 0 : g.lead); } g.parts.forEach((p) => go(p, g.begun + p.after)); let t = g.begun + (g.wait || 0); g.chain.forEach((p) => { if (p.t0 === undefined && (now < t || p.y0 > line || (p.parent && p.parent.t0 === undefined))) { t = now + 0.11; if (now < t && p.y0 <= line) busy = true; return; } go(p, now); t = p.t0 + 0.13; }); return busy; }
+      if (g.shut !== undefined) {
+        const n = g.parts.length; let left = false; g.parts.forEach((p, i) => { const u = clamp((now - g.shut - (n - 1 - i) * 0.035) / 0.3); p.e = 1 - u; p.k = 1 - smooth(u * 1.5); p.cache = null; if (u < 1) left = true; });
+        if (left) return true; g.shut = undefined; g.parts.forEach((p) => { p.e = p.k = 0; p.t0 = undefined; }); if (g.kind === "rg") g.begun = now; else { const f = g.chain[g.chain.length - 1]; f.t0 = now - 0.1; f.e = f.k = 1; f.dur = 0.02; }
+      }
+      if (g.kind === "rg") { if (!g.begun) { if (g.y0 > line) return false; g.begun = now + g.lead; } g.parts.forEach((p) => go(p, g.begun + p.after)); let t = g.begun + (g.wait || 0); g.chain.forEach((p) => { if (p.t0 === undefined && (now < t || p.y0 > line || (p.parent && p.parent.t0 === undefined))) { t = now + 0.11; if (now < t && p.y0 <= line) busy = true; return; } go(p, now); t = p.t0 + 0.13; }); return busy; }
       let t = 0, wait = false;
       g.chain.forEach((p) => { if (wait) return; if (p.t0 === undefined && (now < t || p.y0 > line)) { wait = true; if (p.y0 <= line) busy = true; return; } go(p, now); t = p.t0 + 0.105; });
       const f = g.chain[Math.min(g.chain.length - 1, (g.floor || 0) + 1)];
@@ -354,6 +441,7 @@
       for (const g of S.groups) {
         if (calm.matches || g.y1 < y - 80) { if (!g.all.every((p) => p.e === 1)) { finish(g); need = true; } }
         else if (g.y0 < line && open(g, now, line)) { more = true; need = true; }
+        if (g.tape && need) { let far = 0; g.chain.forEach((p) => { if (p.e > 0) far += p.len * swing(p.e); }); g.tape.style.clipPath = far >= W ? "" : g.flip ? `inset(0 0 0 ${W - far}px)` : `inset(0 ${W - far}px 0 0)`; }
         if (g.live && g.y1 > y - 200 && g.y0 < y + vh + 200) { if (g.parts.every((p) => p.e >= 1) || g.state.t !== undefined) { if (MOVE[g.kind](g, g.state, dt)) more = true; else g.live = false; need = true; } else more = true; }
       }
       const a = spring(light.x, light.tx, dt, 60, 15), b = spring(light.y, light.ty, dt, 60, 15); if (a || b) { more = true; need = true; eng.light = [light.x.x, light.y.x, 0.72]; }

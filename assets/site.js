@@ -17,11 +17,20 @@
     $$("[data-in], .features .section-head > *, .versions .section-head > *, .shots .section-head > *, .plate-text, .steps > li, .spec-grid > *").forEach((el) => wait(el, "will-in"));
     $$(".steps > li").forEach((li, i) => li.style.setProperty("--i", i * 1.6));
     // pictures unroll from the top, then the clipping goes away so shadows and paper corners show
-    const open = $$(".plate > figure, .mosaic > figure, .plate > .spread"); open.forEach((el) => { wait(el, "will-open"); el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "clip-path") el.classList.remove("will-open", "is-in"); }); });
+    const open = $$(".plate > figure, .mosaic > figure, .plate > .spread, .chapter .view"); open.forEach((el) => { wait(el, "will-open"); el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "clip-path") el.classList.remove("will-open", "is-in"); }); });
   }
 
+  // ---------- the chapters lie on one sheet, and its colour turns on the way from one product to the next
+  const chapters = $$(".chapter"); let flow = null, tint = () => {};
+  if (chapters.length > 1 && !calm.matches && CSS.supports("color", "color-mix(in oklab, red, blue)")) (function () {
+    const wash = doc.createElement("div"), sheet = doc.createElement("i"), deep = chapters.map((c) => getComputedStyle(c).backgroundColor); let tops = [], colour = deep[0], raf = 0; wash.className = "wash"; wash.setAttribute("aria-hidden", "true"); wash.append(sheet);
+    const measure = () => { const y = wash.offsetParent.getBoundingClientRect().top; tops = chapters.map((c) => c.getBoundingClientRect().top - y); wash.style.top = tops[0] + "px"; wash.style.height = chapters[chapters.length - 1].getBoundingClientRect().bottom - y - tops[0] + "px"; turn(); };
+    const turn = () => { raf = 0; const y = -wash.offsetParent.getBoundingClientRect().top, vh = innerHeight; let c = deep[0]; for (let i = 1; i < tops.length; i++) { const t = clamp((0.72 * vh - (tops[i] - y)) / (0.36 * vh), 0, 1); if (t <= 0) break; c = t >= 1 ? deep[i] : `color-mix(in oklab, ${deep[i - 1]}, ${deep[i]} ${(t * t * (3 - 2 * t) * 100).toFixed(1)}%)`; } if (c !== colour) { colour = c; sheet.style.backgroundColor = c; tint(c); } };
+    chapters[0].parentElement.append(wash); root.classList.add("has-wash"); flow = () => colour; new ResizeObserver(measure).observe(chapters[0].parentElement); measure(); addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(turn); }, { passive: true });
+  })();
+
   // ---------- the header takes the colour of the sheet under it
-  const head = $(".site-header"), chapters = $$(".chapter");
+  const head = $(".site-header");
   if (head && "IntersectionObserver" in window) {
     const sheets = $$("[data-sheet]"); let marks = null, watch = null;
     if (chapters.length) {
@@ -29,8 +38,10 @@
       chapters.forEach((c) => { const li = doc.createElement("li"), a = doc.createElement("a"), i = doc.createElement("span"); a.href = "#" + c.id; a.title = c.dataset.name; a.setAttribute("aria-label", c.dataset.name); i.style.setProperty("--c", c.dataset.accent); a.append(i); li.append(a); marks.append(li); });
       $(".header-row").append(marks);
     }
+    let inside = false, settle = 0; tint = (c) => { if (inside) head.style.setProperty("--head", c); };
     const under = (el) => {
-      const s = getComputedStyle(el); head.style.setProperty("--head", s.backgroundColor); head.style.setProperty("--head-text", s.color);
+      const s = getComputedStyle(el); inside = !!flow && chapters.includes(el); clearTimeout(settle); if (inside) settle = setTimeout(() => head.classList.add("is-flowing"), 260); else head.classList.remove("is-flowing");
+      head.style.setProperty("--head", inside ? flow() : s.backgroundColor); head.style.setProperty("--head-text", s.color);
       if (marks) { const at = chapters.indexOf(el); marks.classList.toggle("is-on", at >= 0); $$("a", marks).forEach((a, i) => (i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))); }
     };
     const line = () => { if (watch) watch.disconnect(); const h = head.offsetHeight, y = Math.round(h * 0.6); watch = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) under(e.target); }), { rootMargin: `-${y}px 0px -${Math.max(0, innerHeight - y - 1)}px 0px` }); sheets.forEach((s) => watch.observe(s)); };
@@ -40,7 +51,7 @@
   // ---------- six posters on one folded strip
   const fan = $(".fan");
   if (fan) (function () {
-    const items = $$("li", fan), n = items.length; let open = -1, raf = 0, last = 0, W = 0, H = 0, live = false, arrived = calm.matches, u = { x: calm.matches ? 1 : 0.3, v: 0 };
+    const items = $$("li", fan), n = items.length, roomy = matchMedia("(min-width: 1181px)"); let open = -1, raf = 0, last = 0, W = 0, H = 0, live = false, arrived = calm.matches, u = { x: calm.matches ? 1 : 0.3, v: 0 };
     const w = items.map(() => ({ x: 1 / n, v: 0 }));
     const step = (s, to, dt, k, c) => { const m = Math.max(1, Math.ceil(dt / 0.008)), h = dt / m; for (let i = 0; i < m; i++) { s.v += ((to - s.x) * k - s.v * c) * h; s.x += s.v * h; } return Math.abs(to - s.x) + Math.abs(s.v) * 0.05 > 0.0003; };
     const draw = () => {
@@ -51,19 +62,22 @@
       });
     };
     const tick = (ms) => {
-      raf = 0; const now = ms / 1000, dt = Math.min(0.05, last ? now - last : 0.016); let more = false; const wide0 = Math.min((H * 2) / 3, W * 0.46) / W;
+      raf = 0; const now = ms / 1000, dt = Math.min(0.05, last ? now - last : 0.016); let more = false; const wide0 = Math.min((H * 2) / 3, W * 0.3) / W;
       if (arrived) more = step(u, 1, dt, 34, 11.5) || more;
-      const at = u.x > 0.9 ? open : -1; items.forEach((_, i) => { more = step(w[i], at < 0 ? 1 / n : i === at ? wide0 : (1 - wide0) / (n - 1), dt, 120, 21) || more; });
+      const at = u.x > 0.9 ? open : -1; items.forEach((_, i) => { more = step(w[i], at < 0 ? 1 / n : i === at ? wide0 : (1 - wide0) / (n - 1), dt, 170, 25) || more; });
       const sum = w.reduce((a, s) => a + s.x, 0); w.forEach((s) => (s.x /= sum)); draw(); last = more ? now : 0; if (more) raf = requestAnimationFrame(tick);
     };
-    const go = () => { if (!live) return; if (calm.matches) { u.x = 1; const wide0 = Math.min((H * 2) / 3, W * 0.46) / W; w.forEach((s, i) => { s.x = open < 0 ? 1 / n : i === open ? wide0 : (1 - wide0) / (n - 1); s.v = 0; }); draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
+    const go = () => { if (!live) return; if (calm.matches) { u.x = 1; const wide0 = Math.min((H * 2) / 3, W * 0.3) / W; w.forEach((s, i) => { s.x = open < 0 ? 1 / n : i === open ? wide0 : (1 - wide0) / (n - 1); s.v = 0; }); draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
     const pick = (i) => { if (open === i) return; open = i; items.forEach((li, k) => li.classList.toggle("is-open", k === i)); if (live) go(); };
-    const size = () => { const on = wide.matches; if (!on) { live = false; fan.classList.remove("is-live"); items.forEach((li) => { li.style.cssText = ""; }); return; } W = fan.clientWidth; H = fan.clientHeight; live = true; fan.classList.add("is-live"); draw(); go(); };
-    items.forEach((li, i) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") pick(i); }); li.addEventListener("focusin", () => pick(i)); li.addEventListener("click", (e) => { if (live && open !== i) { e.preventDefault(); pick(i); } }); });
+    const size = () => { const on = roomy.matches; if (!on) { live = false; fan.classList.remove("is-live"); fan.style.removeProperty("--closed"); items.forEach((li) => { li.style.cssText = ""; }); return; } W = fan.clientWidth; H = fan.clientHeight; fan.style.setProperty("--closed", Math.floor((W - Math.min((H * 2) / 3, W * 0.3)) / (n - 1)) + "px"); live = true; fan.classList.add("is-live"); draw(); go(); };
+    items.forEach((li, i) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") pick(i); }); li.addEventListener("focusin", () => pick(i)); });
     new ResizeObserver(size).observe(fan); size();
     new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); arrived = true; go(); setTimeout(() => { if (open < 0) pick(0); }, calm.matches ? 0 : 620); } }, { threshold: 0.35 }).observe(fan);
     if (calm.matches) pick(0);
   })();
+
+  // ---------- press the paper logo and it folds itself again
+  $$('[data-fold="rg"], [data-fold="close"]').forEach((el) => { const b = $(".nudge", el); if (b) b.addEventListener("click", () => { const s = window.Fold && window.Fold.site; if (s) s.refold(el); }); });
 
   // ---------- the product demos: real recordings that answer to you
   const near = (el, run, margin = "90% 0px") => new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); run(); } }, { rootMargin: margin }).observe(el);
@@ -85,6 +99,7 @@
   }
   const press = (row, name) => $$("button", row).forEach((b) => b.setAttribute("aria-pressed", String(b.value === name)));
   const invite = (view, on) => view.classList.toggle("is-inviting", on && !calm.matches);
+  const nudge = (stage, run) => { const b = $(".nudge", stage.closest("section")); if (b && run) b.addEventListener("click", run); return b; };
 
   const DEMOS = {
     // Shipready: the menu itself, from captures of every page
@@ -118,20 +133,28 @@
       const fetchAll = () => Object.values(PAGES).forEach((p) => p.imgs.forEach((i) => { if (!i.src) i.src = i.dataset.src; }));
       const go = (name, focus) => { const p = PAGES[name]; if (!p) return; fetchAll(); if (at) PAGES[at].el.classList.remove("is-on"); at = name; if (name !== "settings" || true) p.light(name === "save" || name === "settings" ? 0 : 1); p.el.classList.add("is-on"); if (say) say.textContent = words[name]; if (focus) { const b = $("button", p.el); if (b) b.focus({ preventScroll: true }); } };
       view.addEventListener("keydown", (e) => { const p = PAGES[at], list = $$("button", p.el), i = list.indexOf(doc.activeElement); if (e.key === "Escape" && p.back) { e.preventDefault(); go(p.back === "menu" && at === "settings" ? from : p.back, true); } else if (/^Arrow(Down|Right|Up|Left)$/.test(e.key) && i >= 0) { e.preventDefault(); list[(i + (/Down|Right/.test(e.key) ? 1 : -1) + list.length) % list.length].focus({ preventScroll: true }); } });
+      nudge(stage, () => paper("sail"));
       near(view, () => { fetchAll(); const im = PAGES.menu.imgs[0]; const ready = () => { go(calm.matches || thrifty ? "menu" : "title"); if (first) setTimeout(() => (first.style.visibility = "hidden"), 400); }; im.decode ? im.decode().then(ready, ready) : ready(); });
       reached(view, () => { if (at === "title") { paper("sail"); go("menu"); } }, 1500);
     },
 
     // Snapbuild: the same street, put together three ways
     street(stage, view) {
-      const r = reel(view), row = $(".picks", stage), run = (how) => { press(row, how); paper("house", how); r.play("snap-" + how); };
+      const r = reel(view), row = $(".picks", stage), WAYS = ["rise", "drop", "pop"]; let way = 0; const run = (how) => { way = WAYS.indexOf(how); press(row, how); paper("house", how); r.play("snap-" + how); }; nudge(stage, () => run(WAYS[(way + 1) % 3]));
       near(view, r.load); $$("button", row).forEach((b) => b.addEventListener("click", () => run(b.value))); reached(view, () => run("rise"), 900);
     },
 
     // Bearing: turn on the spot by dragging the picture
     turn(stage, view) {
+      const tape = $(".tape", stage.closest("section")); let slide = () => {};
+      if (tape) {
+        const roll = doc.createElement("div"), mark = doc.createElement("i"), NAMES = { 0: "N", 45: "NE", 90: "E", 135: "SE", 180: "S", 225: "SW", 270: "W", 315: "NW" }; let ppd = 12, at = 0; roll.className = "roll"; mark.className = "tape-mark";
+        for (let d = -180; d < 540; d += 15) { const k = (d + 360) % 360, m = doc.createElement(NAMES[k] ? "b" : "span"); m.textContent = NAMES[k] || k; m.style.setProperty("--d", d); roll.append(m); }
+        tape.append(roll, mark); slide = (s) => { at = s; roll.style.transform = `translate3d(${(-ppd * ((((s / 7.5) * 360) % 360 + 360) % 360)).toFixed(2)}px,0,0)`; };
+        new ResizeObserver(() => { ppd = (view.clientWidth / 1600) * 15; roll.style.setProperty("--ppd", ppd); slide(at); }).observe(view); // one degree on the strip is one degree in the picture
+      }
       const v = $("video", view), LEN = 7.5; let t = 0, x = 0, vel = 0, raf = 0, idle = 0, held = false, last = 0; v.muted = true; v.loop = true;
-      const load = () => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; v.load(); } }, needle = (s) => paper("compass", -(0.125 + s / LEN) * Math.PI * 2); // the recording starts facing north-east and turns clockwise; the paper needle keeps pointing north
+      const load = () => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; v.load(); } }, needle = (s) => { paper("compass", -(s / LEN) * Math.PI * 2); slide(s); }; // the recording starts facing north and turns clockwise; the paper needle keeps pointing north
       const mod = (s) => ((s % LEN) + LEN) % LEN; let turns = 0, before = 0;
       const seek = () => { if (!v.seeking && Math.abs(v.currentTime - mod(t)) > 0.008) v.currentTime = Math.min(LEN - 0.017, mod(t)); };
       const loop = (ms) => { raf = 0; const dt = Math.min(0.05, last ? (ms - last) / 1000 : 0.016); last = ms; if (!held) { t += vel * dt; vel *= Math.exp(-dt * 3.2); } seek(); needle(t); if (held || Math.abs(vel) > 0.02 || Math.abs(v.currentTime - mod(t)) > 0.02) raf = requestAnimationFrame(loop); else { last = 0; } };
@@ -142,6 +165,12 @@
       view.addEventListener("pointermove", (e) => { if (!held) return; const d = ((x - e.clientX) / view.clientWidth) * LEN * 0.42; x = e.clientX; t += d; vel = vel * 0.6 + (d / 0.016) * 0.4; wake(); });
       const drop = () => { if (!held) return; held = false; vel = clamp(vel, -4, 4); view.classList.remove("is-dragging"); wake(); }; view.addEventListener("pointerup", drop); view.addEventListener("pointercancel", drop);
       view.addEventListener("keydown", (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; e.preventDefault(); load(); stopAuto(); if (calm.matches) { t += k * 0.25; vel = 0; } else vel = clamp(vel + k * 0.9, -3, 3); wake(); });
+      const hand = nudge(stage); let grip = 0; const angle = (e) => { const r = hand.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height * 0.5, e.clientX - r.left - r.width * (wide.matches ? 0.542 : 0.458)); };
+      if (hand) {
+        hand.addEventListener("pointerdown", (e) => { if (e.button) return; load(); stopAuto(); held = true; vel = 0; grip = angle(e); hand.setPointerCapture(e.pointerId); wake(); });
+        hand.addEventListener("pointermove", (e) => { if (!held) return; const a = angle(e); let d = a - grip; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; grip = a; const s = (-d / (Math.PI * 2)) * LEN; t += s; vel = vel * 0.6 + (s / 0.016) * 0.4; wake(); });
+        hand.addEventListener("pointerup", drop); hand.addEventListener("pointercancel", drop);
+      }
       near(view, load); reached(view, auto, 700);
     },
 
@@ -149,20 +178,25 @@
     lever(stage, view) {
       const r = reel(view), b = $(".spot", view), say = $("[data-say]", stage); let on = false, busy = false;
       const pull = async () => { if (busy) return; busy = true; invite(view, false); on = !on; b.setAttribute("aria-pressed", String(on)); setTimeout(() => paper("lever", on), 40); await r.play(on ? "int-on" : "int-off"); if (say) say.textContent = on ? "Lamp on, door open." : "Lamp off, door shut."; busy = false; };
-      near(view, r.load); b.addEventListener("click", pull); reached(view, () => { if (!on && !busy) pull().then(() => invite(view, true)); }, 900); if (thrifty || calm.matches) invite(view, true);
+      near(view, r.load); nudge(stage, pull); b.addEventListener("click", pull); reached(view, () => { if (!on && !busy) pull().then(() => invite(view, true)); }, 900); if (thrifty || calm.matches) invite(view, true);
     },
 
-    // Responsive FX: one swing, three surfaces
+    // Responsive FX: one swing, three surfaces, side by side
     strike(stage, view) {
-      const r = reel(view), row = $(".picks", stage), HIT = { wood: 0.28, armour: 0.24, glass: 0.24 }; const run = (what) => { press(row, what); setTimeout(() => paper("impact"), HIT[what] * 1000); r.play("rfx-" + what); };
-      near(view, r.load); $$("button", row).forEach((b) => b.addEventListener("click", () => run(b.value))); reached(view, () => run("wood"), 900);
+      const cuts = $$(".cut", view), HIT = { wood: 0.28, armour: 0.24, glass: 0.24 }, film = (c) => $("video", c); let at = 0, free = !calm.matches && !thrifty, run = [];
+      const load = () => cuts.forEach((c) => { const v = film(c); if (!v.src) { v.muted = true; v.src = v.dataset.src; v.preload = "auto"; v.load(); } });
+      const hit = (c) => { load(); at = cuts.indexOf(c); cuts.forEach((o) => o.classList.toggle("is-on", o === c)); const v = film(c), go = () => { v.play().catch(() => {}); setTimeout(() => paper("impact"), HIT[c.value] * 1000); }; v.pause(); if (v.currentTime > 0.02) { v.addEventListener("seeked", go, { once: true }); v.currentTime = 0; } else go(); };
+      const stop = () => { run.forEach(clearTimeout); run = []; free = false; };
+      cuts.forEach((c) => { c.addEventListener("click", () => { stop(); hit(c); }); c.addEventListener("pointerenter", (e) => { if (e.pointerType === "touch" || c.classList.contains("is-on") || run.length) return; hit(c); }); });
+      nudge(stage, () => { stop(); hit(cuts[(at + 1) % 3]); });
+      near(view, load); reached(view, () => { if (free) run = cuts.map((c, i) => setTimeout(() => { hit(c); if (i === 2) run = []; }, i * 950)); }, 600);
     },
 
     // Photoworthy: press the shutter on the instant camera
     shutter(stage, view) {
       const r = reel(view), b = $(".spot", view), say = $("[data-say]", stage), SHOTS = [["pho-a", 0.56, 3.2, "Caught mid-air: Gold, 89 points."], ["pho-b", 0.18, 2.78, "Facing away and off centre: Gold, 70 points."]]; let k = 0, busy = false;
       const snap = async (whole) => { if (busy) return; busy = true; invite(view, false); const [name, from, hold, words] = SHOTS[k++ % 2]; if (say) say.textContent = "Developing."; setTimeout(() => paper("frame"), whole ? 700 : 140); await r.play(name, whole ? 0 : from, hold); if (say) say.textContent = words; busy = false; };
-      near(view, r.load); b.addEventListener("click", () => snap(false)); reached(view, () => { if (!k) snap(true).then(() => invite(view, true)); }, 800); if (thrifty || calm.matches) invite(view, true);
+      near(view, r.load); nudge(stage, () => snap(false)); b.addEventListener("click", () => snap(false)); reached(view, () => { if (!k) snap(true).then(() => invite(view, true)); }, 800); if (thrifty || calm.matches) invite(view, true);
     },
 
     // One view in several versions: each new one is wiped in behind a paper edge
