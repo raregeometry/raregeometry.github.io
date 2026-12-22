@@ -65,6 +65,10 @@
     const rest = () => { clearTimeout(leave); leave = setTimeout(() => { if (!fan.matches(":hover, :focus-within")) pick(-1); }, 160); }; fan.addEventListener("pointerleave", rest); fan.addEventListener("focusout", rest);
     new ResizeObserver(size).observe(fan); size();
     new IntersectionObserver((l, o) => { if (l.some((e) => e.isIntersecting)) { o.disconnect(); arrived = true; go(); } }, { threshold: 0.35 }).observe(fan);
+    // on phones they are a row to swipe: say which one it is
+    const at = document.createElement("div"), word = document.createElement("b"); at.className = "fan-at"; at.setAttribute("aria-hidden", "true"); const marks = items.map((li) => { const i = document.createElement("i"); i.className = li.className; return at.appendChild(i); }); at.append(word); fan.after(at); let seen = -1;
+    const where = () => { const each = items[1].offsetLeft - items[0].offsetLeft, end = fan.scrollWidth - fan.clientWidth, i = fan.scrollLeft > end - 4 && end > 0 ? n - 1 : clamp(Math.round(fan.scrollLeft / (each || 1)), 0, n - 1); if (i === seen) return; if (seen >= 0) marks[seen].classList.remove("is-on"); marks[seen = i].classList.add("is-on"); word.textContent = `${i + 1} of ${n}`; };
+    fan.addEventListener("scroll", where, { passive: true }); where();
   })();
 
   // ---------- press the paper logo and it folds itself again

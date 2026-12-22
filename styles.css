@@ -229,6 +229,17 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
   .fan a { aspect-ratio: 2 / 3; }
 }
 
+/* on phones the posters are a row to swipe: six folds of colour say how far along it you are */
+.fan-at { display: none; }
+@media (max-width: 720px) {
+  .fan-at { display: flex; align-items: center; margin-top: 1.5rem; color: var(--muted); font: 600 0.9375rem/1 var(--font); }
+  .fan-at i { width: 18px; height: 8px; margin-right: 3px; background: var(--deep); transform: skewY(-18deg); transition: width 0.42s var(--ease); }
+  .fan-at i:nth-child(even) { transform: skewY(18deg); }
+  .fan-at i.is-on { width: 44px; transform: skewY(-7deg); }
+  .fan-at i.is-on:nth-child(even) { transform: skewY(7deg); }
+  .fan-at b { margin-left: auto; font-weight: 600; }
+}
+
 /* ---------- Home: every sheet arrives leaning, and lies flat by the time you read it ---------- */
 
 .lay { position: relative; }
@@ -275,6 +286,7 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
   .chapter-right:is(.chapter-split, .chapter-panel) .stage { grid-column: 1; }
   .chapter:is(.chapter-split, .chapter-cuts, .chapter-panel) .fold-slot { width: min(100%, var(--pw)); }
   .chapter-right .fold-slot { justify-self: end; }
+  .chapter-split .stage { align-self: start; margin-top: clamp(0rem, 3vw, 3rem); }
   .chapter-split.chapter-left .stage { margin-right: calc((var(--gutter) - 24px) * -1); }
   .chapter-split.chapter-right .stage { margin-left: calc((var(--gutter) - 24px) * -1); }
 
@@ -541,11 +553,21 @@ html:not(.js) .picks { display: none; }
 .shot figcaption { margin-top: 0.75rem; font-size: 0.9688rem; line-height: 1.4; color: var(--muted); }
 .compare .view::before, .compare .view::after, .scrub .view::before, .scrub .view::after { display: none; }
 
-/* editor windows, standing on a folded sheet of the product's colour */
-.desk { display: grid; gap: 5%; align-items: start; aspect-ratio: 16 / 9; padding: 5.5% 9% 0; overflow: hidden; background: var(--deep); }
-.desk-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 11%; }
+/* editor windows: they stand in front of a leaning sheet of the product's colour, big enough to read */
+.desk { position: relative; display: grid; grid-template: minmax(0, 1fr) / var(--cols, minmax(0, 1fr)); gap: 3.5%; aspect-ratio: 16 / 9; padding-inline: 5%; overflow: hidden; }
+.desk::before { content: ""; position: absolute; inset: 14% 0 0; background: var(--deep); clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+.desk > a { min-width: 0; background: #383838; }
 .desk img { width: 100%; }
 .plate-wide .desk { aspect-ratio: 4 / 3; }
+/* in a small place: part of a window, close enough to read */
+.detail { --close: 1.9; }
+.detail > a { aspect-ratio: 16 / 9; overflow: hidden; }
+.detail > a > img { position: absolute; left: calc((1 - var(--close)) * var(--across) * 1%); top: calc((1 - var(--close) * var(--tall)) * var(--down) * 1%); width: calc(var(--close) * 100%); max-width: none; aspect-ratio: auto; }
+/* a slip in the corner: the whole window opens from here */
+.desk > a:last-child::before, .detail > a::before { content: ""; position: absolute; z-index: 1; right: 12px; bottom: 12px; width: 34px; height: 34px; background: #FFFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2314181F' stroke-width='1.75'%3E%3Cpath d='M9.5 1.5h5v5M14.5 1.5 9 7M6.5 14.5h-5v-5M1.5 14.5 7 9'/%3E%3C/svg%3E") 50% / 16px no-repeat; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); transition: scale 0.18s var(--ease); }
+.desk > a:hover::before, .detail > a:hover::before { scale: 1.14; }
+@media (hover: none) { .desk > a, .detail > a { --ear: 0px; } }
+@media (max-width: 760px) { .detail:not(:last-child:nth-child(even)) { --close: 2.6; } .desk > a:last-child::before, .detail > a::before { right: 8px; bottom: 8px; width: 28px; height: 28px; background-size: 14px; } }
 
 /* two captures of one view, with a fold between them */
 @property --at { syntax: "<number>"; inherits: true; initial-value: 50; }
@@ -603,7 +625,7 @@ html:not(.js) .picks { display: none; }
   .mosaic > *, .mosaic > .half, .mosaic > :nth-last-child(3):has(+ * + .big) { grid-column: span 1; }
   .mosaic > .full, .mosaic > .big, .mosaic > .big:last-child, .mosaic > :nth-last-child(2):has(+ .big), .mosaic > :last-child:nth-child(even) { grid-column: 1 / -1; grid-row: auto; }
   .mosaic figcaption { font-size: 0.875rem; margin-top: 0.5rem; }
-  .mosaic .shot > a, .mosaic .desk > a { --ear: 13px; }
+  .mosaic .shot:not(.detail) > a { --ear: 13px; }
 }
 
 /* a picture, full size */

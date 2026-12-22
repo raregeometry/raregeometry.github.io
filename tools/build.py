@@ -949,16 +949,25 @@ def shot(root, slug, name, alt, caption="", size=""):
             f'{capture(root, slug, name, alt, TILE[size])}</a>{f"<figcaption>{caption}</figcaption>" if caption else ""}</figure>')
 
 
+def detail(root, slug, name, alt, caption, across="0", down="0"):
+    """Part of an editor window, close enough to read, for a small place in a gallery. The whole window opens from it.
+    across, down: which part, from 0 (its left side, its top) to 100 (its right side, its bottom)."""
+    width, height = webp_size(SITE / "assets" / "shot" / slug / f"{name}.webp")
+    return (f'<figure class="shot detail" style="--across:{across};--down:{down};--tall:{height / width * 16 / 9:.3f}"><a href="{root}assets/shot/{slug}/{name}.webp" data-view="{html.escape(caption)}">'
+            f'{capture(root, slug, name, alt)}</a><figcaption>{caption}</figcaption></figure>')
+
+
 def window(root, slug, *parts):
-    """Editor windows standing on a sheet of the product's colour: name|what it shows for each, then perhaps a caption
-    and a size. One wide window, or two tall ones side by side."""
+    """Editor windows standing in front of a sheet of the product's colour: name|what it shows for each, then perhaps a
+    caption and a size. One wide window, or two tall ones side by side, at the same scale."""
     parts = list(parts)
     size = parts.pop() if parts[-1] in TILE else ""
     caption = parts.pop() if len(parts) % 2 else ""
     pairs = list(zip(parts[::2], parts[1::2]))
     inner = "".join(f'<a href="{root}assets/shot/{slug}/{name}.webp" data-view="{html.escape(caption or alt)}">{capture(root, slug, name, alt)}</a>'
                     for name, alt in pairs)
-    return (f'<figure class="shot{" " + size if size else ""}"><div class="desk desk-{len(pairs)}">{inner}</div>'
+    cols = " ".join(f'{webp_size(SITE / "assets" / "shot" / slug / f"{name}.webp")[0]}fr' for name, _ in pairs)
+    return (f'<figure class="shot{" " + size if size else ""}"><div class="desk" style="--cols:{cols}">{inner}</div>'
             f'{f"<figcaption>{caption}</figcaption>" if caption else ""}</figure>')
 
 
@@ -984,7 +993,7 @@ def spread(root, slug, left, right, alt):
     return f'<div class="spread">{capture(root, slug, left, alt)}{capture(root, slug, right, "")}</div>'
 
 
-PICTURES = {"shot": shot, "window": window, "compare": compare, "scrub": scrub, "spread": spread}
+PICTURES = {"shot": shot, "detail": detail, "window": window, "compare": compare, "scrub": scrub, "spread": spread}
 
 # The second thing to play with on a product's page: one picture, several versions of it.
 # slug: (what the row of buttons is called, [(capture, button, what it shows, line under it, editor window)])
@@ -1287,7 +1296,7 @@ def fill(text, root, slug=""):
         "monogram": (SITE / "assets" / "brand" / "monogram.svg").read_text(encoding="utf-8").strip(),
         "discord": DISCORD_URL, "issues": ISSUES_URL,
     }
-    text = re.sub(r"\{\{(shot|window|compare|scrub|spread):([^}]+)\}\}",
+    text = re.sub(r"\{\{(shot|detail|window|compare|scrub|spread):([^}]+)\}\}",
                   lambda m: PICTURES[m.group(1)](root, slug, *[part.strip() for part in m.group(2).split("|")]), text)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], text)
 
