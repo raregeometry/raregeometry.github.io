@@ -68,7 +68,7 @@
 .p-interactra    { --accent: var(--interactra);    --deep: var(--interactra-sheet); }
 .p-responsive-fx { --accent: var(--responsive-fx); --deep: var(--responsive-fx-sheet); }
 .p-photoworthy   { --accent: var(--photoworthy);   --deep: var(--photoworthy-sheet); }
-.sheet-product { --sheet: var(--deep); --text: #FFFDF8; --muted: rgba(255, 253, 248, 0.82); --faint: rgba(255, 253, 248, 0.7); --line: rgba(255, 253, 248, 0.22); --tint: rgba(255, 253, 248, 0.07); --link: #FFFDF8; --on-accent: var(--ink); --focus: #FFFDF8; }
+.sheet-product { --sheet: var(--deep); --text: #FFFDF8; --muted: rgba(255, 253, 248, 0.86); --faint: rgba(255, 253, 248, 0.7); --line: rgba(255, 253, 248, 0.22); --tint: rgba(255, 253, 248, 0.07); --link: #FFFDF8; --on-accent: var(--ink); --focus: #FFFDF8; }
 
 /* ---------- Base ---------- */
 
@@ -923,7 +923,7 @@ html:not(.js) .docs-search { display: none; }
 
 .site-footer { --sheet: var(--ink-deep); padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; font-size: 0.9688rem; color: var(--faint); overflow: clip; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
-.footer-grid h4 { font: 640 0.9688rem/1.3 var(--font); letter-spacing: 0; color: var(--text); margin-bottom: 0.9rem; }
+.footer-grid h2 { font: 640 0.9688rem/1.3 var(--font); letter-spacing: 0; color: var(--text); margin-bottom: 0.9rem; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .footer-grid a { color: var(--muted); text-decoration: none; }
 .footer-grid a:hover { color: var(--text); text-decoration: underline; }

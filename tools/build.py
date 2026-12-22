@@ -1121,7 +1121,7 @@ def chapters(root):
 
 def footer_products(root):
     return "\n          ".join(f'<li><a href="{root}{p["slug"]}/index.html">{html.escape(p["short"])}</a></li>'
-                              for p in current_products())
+                              for p in lineup_order())
 
 NAV = [
     ("products", "Products", "index.html#products"),
@@ -1161,13 +1161,13 @@ def footer(root):
         <p>Core systems, carefully built.</p>
       </div>
       <div>
-        <h4>Products</h4>
+        <h2>Products</h2>
         <ul>
           {footer_products(root)}
         </ul>
       </div>
       <div>
-        <h4>Learn</h4>
+        <h2>Learn</h2>
         <ul>
           <li><a href="{root}docs/index.html">Documentation</a></li>
           <li><a href="{root}support/index.html">Troubleshooting and help</a></li>
@@ -1175,7 +1175,7 @@ def footer(root):
         </ul>
       </div>
       <div>
-        <h4>Help</h4>
+        <h2>Help</h2>
         <ul>
           <li><a href="{root}support/index.html">Support</a></li>
           <li><a href="mailto:{EMAIL}">Email</a></li>
