@@ -258,7 +258,7 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
 .fold-slot { position: relative; }
 .chapter .fold-slot { width: var(--pw); aspect-ratio: 360 / 238; }
 .chapter-head { display: grid; gap: 1.35rem; justify-items: start; }
-.chapter-more { display: grid; gap: 1.1rem; justify-items: start; }
+.chapter-more { display: grid; gap: 1.1rem; justify-items: start; align-content: start; }
 .chapter-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem; font-size: 0.9688rem; }
 .wordmark { height: clamp(2.3rem, 1.9rem + 1.1vw, 3rem); width: auto; max-width: 100%; }
 .chapter h3 { font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.75rem); line-height: 1.06; letter-spacing: -0.022em; font-weight: 690; }
@@ -671,7 +671,7 @@ html:not(.js) .picks { display: none; }
 @media (max-width: 480px) { .spec-table th { width: 38%; } .compat td:last-child { display: none; } }
 
 .cta { padding-bottom: 0; }
-.cta-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); grid-template-rows: 1fr auto; gap: 2rem clamp(2.5rem, 7vw, 8rem); align-items: end; }
+.cta-box { display: grid; grid-template-columns: minmax(21.5rem, 1fr) minmax(0, 30rem); grid-template-rows: 1fr auto; gap: 2rem clamp(2.5rem, 7vw, 8rem); align-items: end; }
 .cta-box > div { grid-column: 1; }
 .cta-box > .btn-row { align-self: start; }
 .cta-box h2 { font-size: var(--step-4); line-height: 1; letter-spacing: -0.028em; }
