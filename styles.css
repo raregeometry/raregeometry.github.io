@@ -372,7 +372,7 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
 .chapter .camera::before, .chapter .camera::after { display: none; }
 @media (min-width: 901px) {
   .chapter-panel .stage { position: relative; align-self: stretch; margin-block: calc(var(--pad) * -1); margin-left: calc(var(--gutter) * -1); }
-  .chapter-panel .view { --lens: max(152%, 70rem); height: 100%; aspect-ratio: auto; }
+  .chapter-panel .view { --lens: max(100cqw, min(max(152cqw, 70rem), 158cqh)); container-type: size; height: 100%; aspect-ratio: auto; } /* as large as it can be with room for the line below it */
   .chapter-panel .stage-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0.9rem; margin: 0; justify-content: center; padding-inline: 1.5rem; }
   .chapter-panel .stage-bar p { color: #3A342A; font-weight: 550; }
 }
