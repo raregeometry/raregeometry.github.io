@@ -63,7 +63,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span>/</span><a href="index.html">Interactra</a><span>/</span><span>Start here</span></nav>
 <h1 id="setup-wizard">Setup Wizard</h1>
 <p><strong>Tools &gt; Interactra &gt; Setup Wizard</strong>, or right-click a prefab in the Project window &gt;
-<strong>Interactra &gt; Make Interactive Door</strong>.</p><figure class="doc-figure" data-site-figure><a href="../../assets/img/interactra/docs/02-your-prefab.jpg"><img src="../../assets/img/interactra/docs/02-your-prefab.jpg" alt="The Setup Wizard: pick your model, pick what it does, press Create." width="1600" height="900"></a><figcaption>The Setup Wizard: pick your model, pick what it does, press Create.</figcaption></figure>
+<strong>Interactra &gt; Make Interactive Door</strong>.</p>
 <p>The wizard never edits your prefab or model. It saves a <strong>new prefab</strong> next to it (<code>&lt;Name&gt;_Interactive.prefab</code>) that
 contains your original as a nested prefab, so later changes to your original still show up.</p>
 <h2 id="picking-your-prefab">Picking your prefab <a class="anchor" href="#picking-your-prefab" aria-label="Link to this section">#</a></h2>
@@ -76,6 +76,7 @@ contains your original as a nested prefab, so later changes to your original sti
 <li>a scene object that isn't a prefab yet: press <strong>Save as prefab and use it</strong>.</li>
 </ul>
 <h2 id="the-preview">The preview <a class="anchor" href="#the-preview" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/scene.webp"><img src="../../assets/shot/interactra/scene.webp" alt="The preview in the Scene view shows how far the door swings before you create anything." width="1200" height="1080" loading="lazy" decoding="async"></a><figcaption>The preview in the Scene view shows how far the door swings before you create anything.</figcaption></figure>
 <p>With <strong>Preview in Scene view</strong> on, a copy of your prefab appears where the Scene view is looking. For every moving part
 it shows:</p>
 <ul>
@@ -87,6 +88,7 @@ it shows:</p>
 <p>Change a value in the wizard and the preview follows. The copy is never saved with your scene and goes when the wizard
 closes.</p>
 <h2 id="models-with-moving-parts">Models with moving parts <a class="anchor" href="#models-with-moving-parts" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/w-wizard.webp"><img src="../../assets/shot/interactra/w-wizard.webp" alt="The Setup Wizard has found a door and a drawer in this cabinet by their names." width="720" height="1080" loading="lazy" decoding="async"></a><figcaption>The Setup Wizard has found a door and a drawer in this cabinet by their names.</figcaption></figure>
 <p>The wizard finds a model's moving parts:</p>
 <ul>
 <li><strong>by name</strong>: child objects named like <strong>door</strong>, <strong>lid</strong>, <strong>hatch</strong>, <strong>gate</strong>, <strong>flap</strong>, <strong>drawer</strong> or <strong>tray</strong>;</li>

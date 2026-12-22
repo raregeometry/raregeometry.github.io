@@ -65,7 +65,6 @@
 <p>How building, wiring and the hands-on objects look and feel, and what your players may change. Everything here is a
 setting; nothing needs code.</p>
 <h2 id="build-animations">Build animations <a class="anchor" href="#build-animations" aria-label="Link to this section">#</a></h2>
-<figure class="doc-figure" data-site-figure><a href="../../assets/img/interactra/docs/05-build-animations.jpg"><img src="../../assets/img/interactra/docs/05-build-animations.jpg" alt="The four ways a piece can arrive: grow, rise, drop or assemble." width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>The four ways a piece can arrive: grow, rise, drop or assemble.</figcaption></figure>
 <p>A placed piece can arrive in one of five ways. Set it for the whole game on the build theme (<strong>Effects &gt; Build</strong>), or
 per piece on its Piece Look.</p>
 <div class="table-wrap"><table>
@@ -100,15 +99,17 @@ per piece on its Piece Look.</p>
 </table></div>
 <p><strong>Build Duration</strong> sets how long it takes. With the player option <strong>Reduce motion</strong> on, pieces appear at once.</p>
 <h2 id="blueprints">Blueprints <a class="anchor" href="#blueprints" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/blueprint.webp"><img src="../../assets/shot/interactra/blueprint.webp" srcset="../../assets/shot/interactra/blueprint-960.webp 960w, ../../assets/shot/interactra/blueprint.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="A blueprint wall. The player holds a button to finish it." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>A blueprint wall. The player holds a button to finish it.</figcaption></figure>
 <p>Set <strong>Blueprint Build Time</strong> on the Build World above 0 and placed pieces start as see-through blueprints. A player
 finishes one by holding <strong>Build</strong> on it: the real piece fills in from the ground while the button is held. Blueprints
 are saved, undone and loaded like any piece. To finish them your own way (delivered resources, crafting, a quest), set
 <code>PieceBlueprint.Progress</code> from 0 to 1, or call <code>Complete()</code>.</p>
 <h2 id="debris-when-a-piece-is-removed">Debris when a piece is removed <a class="anchor" href="#debris-when-a-piece-is-removed" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/debris.webp"><img src="../../assets/shot/interactra/debris.webp" srcset="../../assets/shot/interactra/debris-960.webp 960w, ../../assets/shot/interactra/debris.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="A wall coming apart after it was removed." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>A wall coming apart after it was removed.</figcaption></figure>
 <p>On the build theme, <strong>Effects &gt; Remove</strong> can be <strong>Debris</strong>: the removed piece breaks into slabs along its own shape,
 in its own colours, which tumble and fade. The Industrial look uses it.</p>
 <h2 id="wire-looks">Wire looks <a class="anchor" href="#wire-looks" aria-label="Link to this section">#</a></h2>
-<figure class="doc-figure" data-site-figure><a href="../../assets/img/interactra/docs/08-wires.jpg"><img src="../../assets/img/interactra/docs/08-wires.jpg" alt="The four wire looks: tidy, loose, straight or hidden." width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>The four wire looks: tidy, loose, straight or hidden.</figcaption></figure>
+<figure class="doc-figure is-pair" data-site-figure><a href="../../assets/shot/interactra/wires-tidy.webp"><img src="../../assets/shot/interactra/wires-tidy.webp" srcset="../../assets/shot/interactra/wires-tidy-960.webp 960w, ../../assets/shot/interactra/wires-tidy.webp 1920w" sizes="(max-width: 900px) 92vw, 30rem" alt="The four wire looks: tidy, loose, straight and hidden." width="1920" height="1080" loading="lazy" decoding="async"></a><a href="../../assets/shot/interactra/wires-loose.webp"><img src="../../assets/shot/interactra/wires-loose.webp" srcset="../../assets/shot/interactra/wires-loose-960.webp 960w, ../../assets/shot/interactra/wires-loose.webp 1920w" sizes="(max-width: 900px) 92vw, 30rem" alt="" width="1920" height="1080" loading="lazy" decoding="async"></a><a href="../../assets/shot/interactra/wires-straight.webp"><img src="../../assets/shot/interactra/wires-straight.webp" srcset="../../assets/shot/interactra/wires-straight-960.webp 960w, ../../assets/shot/interactra/wires-straight.webp 1920w" sizes="(max-width: 900px) 92vw, 30rem" alt="" width="1920" height="1080" loading="lazy" decoding="async"></a><a href="../../assets/shot/interactra/wires-hidden.webp"><img src="../../assets/shot/interactra/wires-hidden.webp" srcset="../../assets/shot/interactra/wires-hidden-960.webp 960w, ../../assets/shot/interactra/wires-hidden.webp 1920w" sizes="(max-width: 900px) 92vw, 30rem" alt="" width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>The four wire looks: tidy, loose, straight and hidden.</figcaption></figure>
 <p><strong>Wire Visuals</strong> (on the wiring object in your scene, or the Workbench's Wiring tab) has a <strong>Style</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -142,6 +143,7 @@ in its own colours, which tumble and fade. The Industrial look uses it.</p>
 </table></div>
 <p>Powered wires can spark; players can hide wires with the <strong>Show wires</strong> option if you allow it.</p>
 <h2 id="thrown-objects">Thrown objects <a class="anchor" href="#thrown-objects" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/throw.webp"><img src="../../assets/shot/interactra/throw.webp" srcset="../../assets/shot/interactra/throw-960.webp 960w, ../../assets/shot/interactra/throw.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="The arc shows where a thrown crate will land." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>The arc shows where a thrown crate will land.</figcaption></figure>
 <p>A carried object that can be thrown shows where it will land: a line along its path and a ring at the landing spot.
 On the Carry behaviour: <strong>Show Throw Arc</strong>, its colour, width and how many seconds of flight it shows.</p>
 <h2 id="elevators-with-doors-and-call-buttons">Elevators with doors and call buttons <a class="anchor" href="#elevators-with-doors-and-call-buttons" aria-label="Link to this section">#</a></h2>

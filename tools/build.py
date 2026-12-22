@@ -1406,7 +1406,8 @@ def discord_button():
 # ---- Pictures in the manuals. The site adds these to a product's docs pages; the words still come from the
 # Documentation folder that ships in the package. slug -> page.html -> [(picture under assets/img/, caption, where)].
 # "where" is the id of the section heading the picture goes under; leave it out for under the page's opening
-# paragraph. Every picture is a real capture or a store slide made from real captures. A product's own
+# paragraph. shot/<product>/<name> is one of the clean captures the product pages use (assets/shot); several with + between
+# them stand side by side. Every picture is a real capture. A product's own
 # "page_images" in PRODUCTS (one picture per page) still works and is added to these. ----
 
 DOC_IMAGES = {
@@ -1416,7 +1417,7 @@ DOC_IMAGES = {
             ("bearing/docs/01-hero.jpg", "After the wizard: the compass, the objective tracker and the minimap, with the objective marked in the world.", "4-press-play"),
         ],
         "samples.html": [("bearing/docs/01-demo-in-editor.jpg", "The demo island, open in the editor.")],
-        "chart-table.html": [("bearing/chart-table.jpg", "The Chart Table lists every place in the level; the small picture is the same level in the game.")],
+        "chart-table.html": [("shot/bearing/chart", "The Chart Table lists every place in the level.")],
         "hud.html": [
             ("bearing/docs/01-hero.jpg", "The HUD: compass along the top, objective tracker top right, minimap bottom left and a marker over the objective."),
             ("bearing/docs/18-skins-fantasy.jpg", "The same HUD with the Fantasy frames.", "look"),
@@ -1447,76 +1448,148 @@ DOC_IMAGES = {
         "trails.html": [("bearing/docs/04-chain-wired.jpg", "A chain of objectives set up in the Chart Table.")],
     },
     "interactra": {
-        "getting-started.html": [("interactra/docs/01-interactive-then-build.jpg", "The demo house: a lever wired to a powered door and a lamp.")],
-        "setup-wizard.html": [("interactra/docs/02-your-prefab.jpg", "The Setup Wizard: pick your model, pick what it does, press Create.")],
-        "ways-to-interact.html": [("interactra/docs/06-several-actions.jpg", "One door, two actions: tap to open, hold to lock, each with its own prompt line.")],
-        "components.html": [("interactra/docs/10-doors-locks-keys.jpg", "A locked door, a physics door, keys and a keypad.")],
-        "hands-on-objects.html": [("interactra/11-keypad.jpg", "A keypad, used with the mouse or a gamepad.")],
-        "more-objects.html": [("interactra/docs/11-machines.jpg", "An elevator, its call button, a valve and a breakable crate.")],
-        "power-and-puzzles.html": [("interactra/docs/07-power.jpg", "Power: the lever feeds the door and the lamp through a wire.")],
-        "build-feel-and-wiring.html": [
-            ("interactra/docs/05-build-animations.jpg", "The four ways a piece can arrive: grow, rise, drop or assemble.", "build-animations"),
-            ("interactra/docs/08-wires.jpg", "The four wire looks: tidy, loose, straight or hidden.", "wire-looks"),
+        "getting-started.html": [("shot/interactra/wires-tidy", "The demo house: one lever, wired to the lamp and to the door.", "1-try-the-demo-1-minute")],
+        "setup-wizard.html": [
+            ("shot/interactra/w-wizard", "The Setup Wizard has found a door and a drawer in this cabinet by their names.", "models-with-moving-parts"),
+            ("shot/interactra/scene", "The preview in the Scene view shows how far the door swings before you create anything.", "the-preview"),
         ],
-        "prompts.html": [("interactra/08-locked.jpg", "A prompt that says why: the door is locked and needs its key.")],
-        "customizing.html": [("interactra/docs/13-four-looks.jpg", "The four ready-made looks: Clean, Industrial, Fantasy and Sci-Fi.")],
-        "accessibility.html": [("interactra/docs/14-player-options.jpg", "The player options screen: prompt size, press instead of hold, captions and reduced motion.")],
-        "saving-and-integrations.html": [("interactra/docs/15-everything-saves.jpg", "Before saving, cleared, and after loading: built pieces, wires and every object's state come back.")],
-        "tools.html": [("interactra/docs/16-workbench.jpg", "The Workbench: its Objects, Pieces and Test pages.")],
-        "samples.html": [("interactra/docs/12-build-menu.jpg", "The demo's build menu, with its categories and costs.")],
-        "troubleshooting.html": [("interactra/docs/09-placement-reasons.jpg", "A refused spot says why, in the game and in the editor.")],
+        "ways-to-interact.html": [("shot/interactra/door", "One door, two actions: tap to open, hold to lock, each with its own prompt line.")],
+        "components.html": [("shot/interactra/locked+shot/interactra/drawers+shot/interactra/keypad+shot/interactra/dial", "A door that needs its key, drawers and cupboards, a keypad and a combination dial.", "on-the-objects")],
+        "hands-on-objects.html": [("shot/interactra/inspect+shot/interactra/note", "Pick a key up and turn it around, or read a note.")],
+        "more-objects.html": [
+            ("shot/interactra/valve", "A valve: turn it step by step, or drag it.", "things-to-turn-and-dial"),
+            ("shot/interactra/ladder", "A ladder, with its prompt.", "things-to-climb-and-sit-on"),
+            ("shot/interactra/crate", "A crate, just after it broke.", "things-that-break"),
+            ("shot/interactra/elevator", "An elevator with its doors open.", "elevators-and-moving-platforms"),
+        ],
+        "power-and-puzzles.html": [("shot/interactra/wire", "Wiring a lever to a door: aim at one, then at the other.")],
+        "build-feel-and-wiring.html": [
+            ("shot/interactra/blueprint", "A blueprint wall. The player holds a button to finish it.", "blueprints"),
+            ("shot/interactra/debris", "A wall coming apart after it was removed.", "debris-when-a-piece-is-removed"),
+            ("shot/interactra/wires-tidy+shot/interactra/wires-loose+shot/interactra/wires-straight+shot/interactra/wires-hidden", "The four wire looks: tidy, loose, straight and hidden.", "wire-looks"),
+            ("shot/interactra/throw", "The arc shows where a thrown crate will land.", "thrown-objects"),
+        ],
+        "prompts.html": [("shot/interactra/locked", "Two actions on one door, each with the button for the device in the player's hands.")],
+        "customizing.html": [("shot/interactra/clean+shot/interactra/industrial+shot/interactra/fantasy+shot/interactra/scifi", "The four ready-made looks: Clean, Industrial, Fantasy and Sci-Fi.")],
+        "accessibility.html": [("shot/interactra/options", "The player options screen: prompt size, press instead of hold, captions and reduced motion.")],
+        "saving-and-integrations.html": [("shot/interactra/saved+shot/interactra/cleared+shot/interactra/loaded", "The house as it was saved, the empty meadow, and the house after loading.")],
+        "tools.html": [("shot/interactra/w-start+shot/interactra/w-test", "The Workbench: where to begin, and the Test page, which says what a player may do with an object and why.", "workbench")],
+        "samples.html": [("shot/interactra/menu", "The demo's build menu, with its categories and costs.")],
+        "troubleshooting.html": [("shot/interactra/refused", "A refused spot says why. Here a foundation would block the path.")],
     },
     "responsive-fx": {
-        "getting-started.html": [("responsive-fx/docs/01-one-volley-three-answers.jpg", "One volley, three answers: wood splinters, armour sparks, glass shatters.")],
-        "impact-lab.html": [("responsive-fx/docs/04-meet-impact-lab.jpg", "Impact Lab: every surface against every kind of contact. Pick a square, press Listen, adjust it.")],
-        "surfaces.html": [("responsive-fx/docs/02-same-blade.jpg", "The same blade on two surfaces: the surface decides the response.")],
-        "contacts.html": [("responsive-fx/docs/15-every-bump.jpg", "Physics impacts: a tumbling crate gets the sound and effect of the surface it lands on.")],
+        "getting-started.html": [("shot/responsive-fx/three", "One volley, three answers: wood splinters, armour sparks, glass shatters.")],
+        "impact-lab.html": [("shot/responsive-fx/lab", "Impact Lab: every surface against every kind of contact. Pick a square, press Listen, adjust it.")],
+        "surfaces.html": [("shot/responsive-fx/wood+shot/responsive-fx/crit", "The same blade on wood and on armour: the surface decides the response.")],
+        "contacts.html": [("shot/responsive-fx/physics", "Tumbling crates get the sound and the effect of the ground they land on.")],
         "noise-and-hearing.html": [
-            ("responsive-fx/docs/07-your-steps-they-hear.jpg", "A guard hears the player's steps; the trace shows what was heard.", "let-ai-hear"),
-            ("responsive-fx/docs/14-hear-it-find-it.jpg", "Showing the player where a sound came from, even off screen.", "show-the-player"),
+            ("shot/responsive-fx/heard", "A guard hears the player's steps; the meter shows how loud they are.", "let-ai-hear"),
+            ("shot/responsive-fx/ring", "Marks around the player point to where each sound came from, even off screen.", "show-the-player"),
         ],
-        "player-options.html": [("responsive-fx/docs/09-comfort-on-their-terms.jpg", "The feedback options screen your players get.")],
-        "response-graph.html": [("responsive-fx/docs/16-response-graph.jpg", "The Response Graph: when it happens, check the rule, fire the response.")],
-        "integrations.html": [("responsive-fx/docs/20-ready-for-your-game.jpg", "Bridges, render pipelines and Unity versions.")],
-        "hits.html": [("responsive-fx/docs/03-glass-breaks.jpg", "Hit by hit, the glass cracks, clouds over and shatters.")],
-        "hits-samples.html": [("responsive-fx/volley.jpg", "The Response Playground demo.")],
-        "hits-profiles.html": [("responsive-fx/docs/10-four-looks-one-system.jpg", "Four ready-made looks for the same hit.")],
-        "hit-recipe-studio.html": [("responsive-fx/docs/05-build-the-feel.jpg", "Hit Recipe Studio beside the recipe library in Impact Lab.")],
-        "health-bars.html": [("responsive-fx/docs/19-first-hit-to-final-blow.jpg", "A boss bar across the top, and the kill moment.")],
-        "player-feedback.html": [("responsive-fx/docs/13-feel-the-hit.jpg", "Damage direction, screen-edge feedback and the low-health warning.")],
-        "accessibility.html": [("responsive-fx/docs/08-sound-you-can-see.jpg", "Sound captions make important sounds visible.")],
-        "hits-2d.html": [("responsive-fx/docs/12-2d-hits-full-force.jpg", "Damage numbers, flashes and impacts in a 2D game, in the four looks.")],
-        "why-no-feedback.html": [("responsive-fx/docs/17-set-it-up-find-the-fix.jpg", "The Setup Wizard, and the Why No Feedback? and Why No Footstep? windows.")],
-        "steps.html": [("responsive-fx/docs/06-every-step-leaves-a-mark.jpg", "Footprints follow the character across the snow.")],
-        "effects-and-footprints.html": [("responsive-fx/snow.jpg", "A trail of footprints in fresh snow.")],
-        "ai-hearing.html": [("responsive-fx/heard.jpg", "A guard turns towards a sound; the meter shows how loud the player is.")],
-        "surface-zones.html": [("responsive-fx/docs/18-the-world-changes.jpg", "Weather, trails and rooms change what the world hears and remembers.")],
-        "steps-2d.html": [("responsive-fx/docs/11-2d-steps-explained.jpg", "A 2D walker, with the panel that says which surface was found and which response played.")],
-        "steps-samples.html": [("responsive-fx/glass.jpg", "The demo scene: surfaces to walk on and things to hit.")],
+        "player-options.html": [("shot/responsive-fx/options", "The feedback options screen your players get.")],
+        "hits.html": [("shot/responsive-fx/glass-1+shot/responsive-fx/glass-2+shot/responsive-fx/glass-3+shot/responsive-fx/glass-4", "Hit by hit, the glass cracks, clouds over and shatters.")],
+        "hits-samples.html": [("shot/responsive-fx/duel", "The Response Playground demo.")],
+        "hits-profiles.html": [("shot/responsive-fx/classic+shot/responsive-fx/arcade+shot/responsive-fx/fantasy+shot/responsive-fx/tactical", "One hit in four ready-made looks: Classic, Arcade, Fantasy and Tactical.")],
+        "hit-recipe-studio.html": [("shot/responsive-fx/studio", "Hit Recipe Studio: drag each part to the moment it should start.")],
+        "health-bars.html": [("shot/responsive-fx/boss+shot/responsive-fx/kill", "A boss bar across the top, with small bars over everyone else.")],
+        "player-feedback.html": [("shot/responsive-fx/hurt+shot/responsive-fx/low", "A hit from the left, with a mark on that side and red screen edges, and the low-health warning.")],
+        "accessibility.html": [("shot/responsive-fx/caption", "Sound captions make important sounds visible.")],
+        "hits-2d.html": [("shot/responsive-fx/hits-2d", "The 2D demo, with the panel that changes how a hit feels.")],
+        "steps.html": [("shot/responsive-fx/snow", "Footprints follow the character across the snow.")],
+        "response-graph.html": [("shot/responsive-fx/w-graph", "The Response Graph with its sample: when something happens, check the rule, then fire the response.")],
+        "why-no-feedback.html": [("shot/responsive-fx/w-why+shot/responsive-fx/w-why-step", "The two windows before Play is pressed: one checks a character that gets hit, the other a character that walks.")],
+        "integrations.html": [],
+        "hits-setup-wizard.html": [("shot/responsive-fx/w-hit-setup", "Hit Setup: what gets hit, how it feels and where its health comes from.")],
+        "feedback-player.html": [("shot/responsive-fx/player", "A Feedback Player on a barrel, with one row for each thing that happens.")],
+        "steps-characters.html": [("shot/responsive-fx/types", "Two legs, four legs, many legs, wheels, hopping, hovering and slithering, each with its own trail.")],
+        "effects-and-footprints.html": [("shot/responsive-fx/types", "Two legs, four legs, many legs, wheels, hopping, hovering and slithering: every kind of walker leaves its own trail.")],
+        "ai-hearing.html": [("shot/responsive-fx/heard", "A guard turns towards a sound; the meter shows how loud the player is.")],
+        "surface-zones.html": [("shot/responsive-fx/dry+shot/responsive-fx/rain", "The same patch of dirt, dry and in the rain.")],
+        "steps-2d.html": [("shot/responsive-fx/panel", "A 2D walker, with the panel that says which surface was found and which response played.")],
+        "steps-samples.html": [("shot/responsive-fx/campfire", "One corner of the demo: a campfire that hurts to stand in.")],
     },
     "snapbuild": {
-        "getting-started.html": [("snapbuild/01-build-worlds.jpg", "A whole town made with Snapbuild from one modular pack.")],
-        "world-builder-window.html": [("snapbuild/20-level-builder.jpg", "The Level Builder: every tool in one window, in the order you build.")],
-        "adding-packs.html": [
-            ("snapbuild/03-your-pack.jpg", "Turn a pack into a kit: choose it, check the review, build."),
-            ("snapbuild/howto-pack-review.jpg", "The review screen: what each piece was recognised as.", "3-the-review-screen"),
-        ],
+        "getting-started.html": [("shot/snapbuild/world", "A whole town made with Snapbuild from one modular pack.")],
+        "world-builder-window.html": [("shot/snapbuild/w-home+shot/snapbuild/w-stamp", "The Level Builder: its home page, and Build > Stamp with a kit's pieces in the palette.")],
+        "adding-packs.html": [("shot/snapbuild/w-review", "The review screen: what each piece was recognised as.", "3-the-review-screen")],
         "place-tab.html": [
-            ("snapbuild/02-prefabs.jpg", "Stamp: pick a prefab, click, and it snaps to the grid and its neighbours.", "stamp"),
-            ("snapbuild/06-brush.jpg", "Brush: paint pieces across the ground.", "brush"),
-            ("snapbuild/07-fill.jpg", "Fill: cover an area in one go.", "fill"),
-            ("snapbuild/04-roads.jpg", "Roads: drag along the grid and the straights, corners and junctions join themselves.", "roads"),
+            ("shot/snapbuild/stamp", "Stamp: a see-through ghost shows the piece before it goes down.", "stamp"),
+            ("shot/snapbuild/brush", "Brush: paint pieces across the ground.", "brush"),
+            ("shot/snapbuild/fill", "Fill: cover an area in one go.", "fill"),
+            ("shot/snapbuild/road-ghost+shot/snapbuild/road", "Roads: drag along the grid, and the straights, corners and junctions join themselves.", "roads"),
         ],
-        "build-catalog.html": [("snapbuild/21-build-menus.jpg", "Build menus made from your pack.")],
-        "rooms.html": [("snapbuild/15-rooms.jpg", "Drag a room and get a building: walls, corners, floor, roof and door.")],
-        "dress-tab.html": [("snapbuild/05-dress-the-street.jpg", "Dress a street in one click: lights, bins and signs along the road.")],
-        "move-tab.html": [("snapbuild/13-line-it-up.jpg", "Line pieces up and space them evenly.")],
-        "physics-tab.html": [("snapbuild/09-physics.jpg", "Physics: drop pieces and let them settle.")],
-        "check-tab.html": [("snapbuild/18-find-problems.jpg", "Check finds problems in the scene and points at each one.")],
-        "make-playable.html": [("snapbuild/19-ready-to-play.jpg", "Make Playable: ids, map places, surfaces and doors marked for your game.")],
-        "rules-and-data.html": [("snapbuild/12-vary.jpg", "Variation rules keep repeated pieces from looking the same.")],
+        "build-catalog.html": [("shot/snapbuild/w-catalog", "Kit > Catalog.")],
+        "rooms.html": [("shot/snapbuild/rooms+shot/snapbuild/built", "Drag a box and get a building: walls, corners, windows, roof and door.")],
+        "dress-tab.html": [("shot/snapbuild/street", "A street with its lights and bins placed along the road.")],
+        "move-tab.html": [("shot/snapbuild/arrange-before+shot/snapbuild/arrange-after", "Containers before and after they were lined up and spaced evenly.")],
+        "physics-tab.html": [("shot/snapbuild/gravity", "Drop: pieces fall, tumble and settle.")],
+        "check-tab.html": [("shot/snapbuild/clipping", "Check > Clipping has found a rock and a bin inside a wall.")],
+        "make-playable.html": [("shot/snapbuild/playable", "Places for a map, doors and windows, all marked in the Scene view.")],
+        "rules-and-data.html": [("shot/snapbuild/vary-before+shot/snapbuild/vary-after", "One row of houses, repeated and then varied.")],
+    },
+    "photoworthy": {
+        "getting-started.html": [
+            ("shot/photoworthy/w-start", "Photo Studio's Start page: the camera, how it plays, what to photograph.", "2-pick-how-it-plays"),
+            ("shot/photoworthy/result", "The photo's card: its medal, its points and what earned them.", "4-press-play"),
+        ],
+        "cameras.html": [
+            ("shot/photoworthy/body-instant+shot/photoworthy/body-rangefinder+shot/photoworthy/body-disposable+shot/photoworthy/body-camcorder", "Four of the camera bodies: instant, rangefinder, disposable and camcorder.", "camera-bodies"),
+            ("shot/photoworthy/selfie", "A selfie, with a llama behind.", "selfies"),
+            ("shot/photoworthy/no-flash+shot/photoworthy/flash", "The same cow at night, without and with the flash.", "the-flash"),
+            ("shot/photoworthy/strip", "Four pictures in a row make a photo strip.", "photo-strips"),
+            ("shot/photoworthy/match", "The older photo lies over the view, so the player can line it up.", "match-a-shot"),
+            ("shot/photoworthy/photo-mode", "The photo mode, on its Lens page.", "the-photo-mode"),
+        ],
+        "subjects.html": [("shot/photoworthy/hidden+shot/photoworthy/clear", "Half hidden behind a wall, then in clear view: the photo knows the difference.", "how-the-camera-recognises-a-subject")],
+        "scoring.html": [
+            ("shot/photoworthy/jump", "A horse caught mid-jump: all 100 points and a diamond medal.", "the-six-criteria"),
+            ("shot/photoworthy/w-score", "The Score Inspector judges a view without taking a photo, and gives a reason for every line.", "the-score-inspector"),
+        ],
+        "requests.html": [
+            ("shot/photoworthy/w-requests", "The requests in the demo's catalog, each with its rules.", "make-one"),
+            ("shot/photoworthy/requests", "The requests page of the journal.", "what-players-see"),
+        ],
+        "album-and-journal.html": [
+            ("shot/photoworthy/album", "The album.", "the-album"),
+            ("shot/photoworthy/journal", "The journal, with one animal still to find.", "the-journal"),
+        ],
+        "screens.html": [
+            ("shot/photoworthy/print+shot/photoworthy/contact", "Two ways to show a photo: a print, and a contact sheet.", "after-the-shot-how-a-photo-is-shown"),
+            ("shot/photoworthy/options", "The players' options.", "players-options"),
+        ],
+        "samples.html": [
+            ("shot/photoworthy/viewpoint", "The pond in Meadow Trail, from a fixed viewpoint.", "meadow-trail"),
+            ("shot/photoworthy/clear", "A station in the Creator Lab.", "creator-lab"),
+        ],
+    },
+    "shipready": {
+        "quick-start.html": [
+            ("shot/shipready/title", "The title screen of the demo game, Lighthouse Bay.", "2-press-play"),
+            ("shot/shipready/readiness", "The Readiness page lists what still needs attention, worst first.", "5-check-before-you-ship"),
+        ],
+        "launch-desk.html": [("shot/shipready/desk", "The Launch Desk on its Start page.", "start"), ("shot/shipready/look", "The Look page.", "look")],
+        "readiness.html": [("shot/shipready/readiness", "One blocker, two warnings and a check to do by hand, each with what to do about it.")],
+        "game-look.html": [("shot/shipready/midnight+shot/shipready/parchment", "The same settings screen in two looks, Midnight and Parchment.")],
+        "player-options.html": [("shot/shipready/options", "Every setting and what players may do with it.", "settings-players-get")],
+        "settings-screens.html": [("shot/shipready/title+shot/shipready/pause+shot/shipready/loading+shot/shipready/credits", "The title screen, the pause menu, the loading screen and the credits of the demo game.")],
+        "settings-quick-start.html": [("shot/shipready/settings", "The settings screen while the game runs.", "3-press-play")],
+        "settings-themes.html": [("shot/shipready/midnight+shot/shipready/parchment", "One settings screen, two themes.")],
+        "settings-accessibility.html": [("shot/shipready/access", "The Accessibility tab."), ("shot/shipready/captions", "A subtitle with the speaker's name in their own colour.", "subtitles")],
+        "settings-audio.html": [("shot/shipready/settings", "The Audio tab.", "volumes")],
+        "settings-controls-and-rebinding.html": [("shot/shipready/controls", "The Controls tab.")],
+        "save-quick-start.html": [("shot/shipready/restarted+shot/shipready/restored", "The village after a restart, and after loading: the lamps the player lit are lit again.", "4-try-it")],
+        "save-walkthroughs-save-menu.html": [
+            ("shot/shipready/style-dark", "The finished menu in the demo game: a picture, the date, the playtime and the chapter on every slot.", "2-try-it"),
+            ("shot/shipready/style-light+shot/shipready/style-fantasy+shot/shipready/style-sci-fi+shot/shipready/style-cozy", "Four more of its styles: Light, Fantasy, Sci-Fi and Cozy.", "5-make-it-yours"),
+        ],
+        "save-walkthroughs-world-objects.html": [("shot/shipready/restarted+shot/shipready/restored", "The same street after a restart and after loading. Each lamp remembers whether it was lit.")],
+        "tutorials-quick-start.html": [("shot/shipready/tour", "The demo's first tour points at the New Game button.", "see-it-working-1-minute")],
+        "tutorials-coach-marks-and-hints.html": [("shot/shipready/tour", "A coach mark: the screen dims, the target stays bright, and the bubble says what to do.", "coach-marks")],
+        "playtest-report-form.html": [("shot/shipready/report", "The form, with the tester's last steps already filled in.")],
+        "playtest-debug-overlay.html": [("shot/shipready/debug", "The overlay, open over the demo game.")],
     },
 }
+
 
 
 def doc_images_for(product, out):
@@ -1525,18 +1598,27 @@ def doc_images_for(product, out):
     return ([tuple(own)] if own else []) + DOC_IMAGES.get(product["slug"], {}).get(out, [])
 
 
-def doc_figure(img, caption, lazy=True):
-    """A picture in a manual page: opens full size when clicked. Marked so the build can replace it later. The one
-    at the top of a page is on screen at once, so it is not loaded lazily."""
-    path = SITE / "assets" / "img" / img
-    width, height = jpeg_size(path) if path.exists() else (1920, 1080)
-    cap = html.escape(caption)
-    return (f'<figure class="doc-figure" data-site-figure><a href="../../assets/img/{img}">'
-            f'<img src="../../assets/img/{img}" alt="{cap}" width="{width}" height="{height}"{' loading="lazy" decoding="async"' if lazy else ""}>'
-            f'</a><figcaption>{cap}</figcaption></figure>')
+def doc_file(img):
+    """The file behind a picture name in DOC_IMAGES."""
+    return SITE / "assets" / (img + ".webp" if img.startswith("shot/") else "img/" + img)
 
 
-SITE_FIGURE = re.compile(r'\n?<figure class="doc-figure" data-site-figure>.*?</figure>', re.S)
+def doc_figure(names, caption, lazy=True):
+    """A picture in a manual page, or a few side by side: each opens full size when clicked. Marked so the build can
+    replace it later. The one at the top of a page is on screen at once, so it is not loaded lazily."""
+    cap, pics, wide = html.escape(caption), [], True
+    for img in names.split("+"):
+        path = doc_file(img)
+        width, height = webp_size(path) if path.suffix == ".webp" else jpeg_size(path)
+        url, small = f"../../assets/{path.relative_to(SITE / 'assets').as_posix()}", path.with_name(path.stem + "-960.webp")
+        wide = wide and width > height * 1.4
+        smaller = f' srcset="{url[:-5]}-960.webp 960w, {url} {width}w" sizes="(max-width: 900px) 92vw, {"30rem" if "+" in names else "46rem"}"' if small.exists() else ""
+        pics.append(f'<a href="{url}"><img src="{url}"{smaller} alt="{cap if not pics else ""}" width="{width}" height="{height}"{' loading="lazy" decoding="async"' if lazy else ""}></a>')
+    kind = "" if len(pics) == 1 else " is-pair" if wide else " is-windows"
+    return f'<figure class="doc-figure{kind}" data-site-figure>{"".join(pics)}<figcaption>{cap}</figcaption></figure>'
+
+
+SITE_FIGURE = re.compile(r'\n?<figure class="doc-figure[^"]*" data-site-figure>.*?</figure>', re.S)
 
 
 def add_doc_figures(body_html, images):
@@ -1546,8 +1628,8 @@ def add_doc_figures(body_html, images):
     top = []
     for image in images:
         img, caption, where = (tuple(image) + (None,))[:3]
-        if not (SITE / "assets" / "img" / img).exists():
-            print(f"WARNING: docs picture {img} is not in assets/img; left out.")
+        if not all(doc_file(name).exists() for name in img.split("+")):
+            print(f"WARNING: docs picture {img} is not on the site; left out.")
             continue
         heading = re.search(rf'<h2 id="{re.escape(where)}"[^>]*>.*?</h2>', body_html, re.S) if where else None
         if heading:

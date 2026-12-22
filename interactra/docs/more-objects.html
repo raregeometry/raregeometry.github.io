@@ -63,13 +63,14 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span>/</span><a href="index.html">Interactra</a><span>/</span><span>Features</span></nav>
 <h1 id="more-ready-made-objects">More ready-made objects</h1>
 <p>Each of these is a component you add next to an <strong>Interactable</strong> (or the Setup Wizard adds for you). All of them save
-their state (see <a href="saving-and-integrations.html">Saving</a>), work in multiplayer, and have events for your own effects.</p><figure class="doc-figure" data-site-figure><a href="../../assets/img/interactra/docs/11-machines.jpg"><img src="../../assets/img/interactra/docs/11-machines.jpg" alt="An elevator, its call button, a valve and a breakable crate." width="1600" height="900"></a><figcaption>An elevator, its call button, a valve and a breakable crate.</figcaption></figure>
+their state (see <a href="saving-and-integrations.html">Saving</a>), work in multiplayer, and have events for your own effects.</p>
 <h2 id="things-to-pick-up">Things to pick up <a class="anchor" href="#things-to-pick-up" aria-label="Link to this section">#</a></h2>
 <p><strong>Item Pickup</strong>: an item lying in the world. Kind <strong>To Inventory</strong> hands it to the player's inventory through your
 Loot Receiver (keys go to the Key Ring), <strong>Consume</strong> uses it on the spot (On Consumed: heal, add ammo), <strong>Collectible</strong>
 counts it (On Collected, and a static Collected event for "3 / 10 found"). It can respawn after a while. When the
 inventory is full it stays and says "No room".</p>
 <h2 id="things-to-turn-and-dial">Things to turn and dial <a class="anchor" href="#things-to-turn-and-dial" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/valve.webp"><img src="../../assets/shot/interactra/valve.webp" srcset="../../assets/shot/interactra/valve-960.webp 960w, ../../assets/shot/interactra/valve.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="A valve: turn it step by step, or drag it." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>A valve: turn it step by step, or drag it.</figcaption></figure>
 <ul>
 <li><strong>Valve Or Wheel</strong>: turns in steps (a quarter turn by default) until fully open, then turns back. Fully open can
   power things (Power From State &gt; Only When Full). On Open Amount drives gauges, water or steam.</li>
@@ -77,6 +78,7 @@ inventory is full it stays and says "No room".</p>
   number; the right numbers in order unlock it and power the safe door.</li>
 </ul>
 <h2 id="things-to-climb-and-sit-on">Things to climb and sit on <a class="anchor" href="#things-to-climb-and-sit-on" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/ladder.webp"><img src="../../assets/shot/interactra/ladder.webp" srcset="../../assets/shot/interactra/ladder-960.webp 960w, ../../assets/shot/interactra/ladder.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="A ladder, with its prompt." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>A ladder, with its prompt.</figcaption></figure>
 <ul>
 <li><strong>Ladder</strong>: grab on, climb with up / down, step off at the top or bottom exit. Turn Built In Climb off to only get the
   events and play your own animation.</li>
@@ -93,6 +95,7 @@ through Interactor.IsBusy (or an Interaction Controller Lock).</p>
   without power.</li>
 </ul>
 <h2 id="things-that-break">Things that break <a class="anchor" href="#things-that-break" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/crate.webp"><img src="../../assets/shot/interactra/crate.webp" srcset="../../assets/shot/interactra/crate-960.webp 960w, ../../assets/shot/interactra/crate.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="A crate, just after it broke." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>A crate, just after it broke.</figcaption></figure>
 <p><strong>Breakable</strong>: hits to break (each use is one hit), or break on a hard impact, or call Damage from your weapons. It
 hides itself, spawns a broken version or debris, drops prefabs (Item Pickups) into the world and gives items to the
 breaker's inventory. Restoring its state puts it back together.</p>
@@ -102,6 +105,7 @@ breaker's inventory. Restoring its state puts it back together.</p>
 <li><strong>Roll-Up Door</strong>: garage doors, shop shutters and blinds: the curtain rolls up into the top while a roller turns.</li>
 </ul>
 <h2 id="elevators-and-moving-platforms">Elevators and moving platforms <a class="anchor" href="#elevators-and-moving-platforms" aria-label="Link to this section">#</a></h2>
+<figure class="doc-figure" data-site-figure><a href="../../assets/shot/interactra/elevator.webp"><img src="../../assets/shot/interactra/elevator.webp" srcset="../../assets/shot/interactra/elevator-960.webp 960w, ../../assets/shot/interactra/elevator.webp 1920w" sizes="(max-width: 900px) 92vw, 46rem" alt="An elevator with its doors open." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption>An elevator with its doors open.</figcaption></figure>
 <p><strong>Elevator Or Moving Platform</strong> moves between stops and carries whatever stands on it (players with a
 CharacterController or Rigidbody, crates). Use it to go to the next stop, call it with <strong>Elevator Call Button</strong>s on
 each floor, or set Automatic for a platform that goes back and forth. It stops without power. On Arrived and On
