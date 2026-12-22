@@ -7,6 +7,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), wide = matchMedia("(min-width: 901px)");
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const paper = (kind, value) => { const s = window.Fold && window.Fold.site; if (s) s.play(kind, value); };
+  addEventListener("load", () => setTimeout(() => root.classList.add("is-ready"), 150));
   const thrifty = navigator.connection && navigator.connection.saveData;
 
   // ---------- things below the first screen arrive as they are reached
@@ -206,7 +207,7 @@
   // ---------- real captures open full size
   const pictures = $$("a[data-view]");
   if (pictures.length && window.HTMLDialogElement) (function () {
-    const box = doc.createElement("dialog"), button = (cls, label) => `<button type="button" class="${cls}" aria-label="${label}"><i></i></button>`; box.className = "viewer"; box.setAttribute("aria-label", "Pictures");
+    const box = doc.createElement("dialog"), button = (cls, label) => `<button type="button" class="${cls}" aria-label="${label}"><i></i></button>`; box.className = "viewer"; box.tabIndex = -1; box.setAttribute("aria-label", "Pictures");
     box.innerHTML = `<div class="viewer-stage"><img alt=""></div><div class="viewer-bar"><p aria-live="polite"></p><span></span>${button("viewer-prev", "Previous picture")}${button("viewer-next", "Next picture")}${button("viewer-close", "Close")}</div>`; doc.body.append(box);
     const img = $("img", box), words = $("p", box), count = $("span", box); let set = [], at = 0, id = 0;
     const fill = (k, dir) => {
@@ -215,7 +216,7 @@
       if (dir && !calm.matches) img.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(0.22,1,0.36,1)" });
     };
     const morph = (from, to, run) => { if (calm.matches || !doc.startViewTransition || !from) return run(); from.style.viewTransitionName = "shot"; doc.startViewTransition(() => { from.style.viewTransitionName = ""; run(); if (to) to.style.viewTransitionName = "shot"; }).finished.finally(() => { if (to) to.style.viewTransitionName = ""; }); };
-    const open = (a) => { const home = a.closest(".section") || doc; set = pictures.filter((p) => home.contains(p)); const thumb = $("img", a); morph(thumb, img, () => { fill(set.indexOf(a)); box.showModal(); }); };
+    const open = (a) => { const home = a.closest(".section") || doc; set = pictures.filter((p) => home.contains(p)); const thumb = $("img", a); morph(thumb, img, () => { fill(set.indexOf(a)); box.showModal(); box.focus(); }); };
     const close = () => { const a = set[at], thumb = $("img", a), r = thumb.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 40) a.scrollIntoView({ block: "center", behavior: "instant" }); morph(img, thumb, () => { box.close(); a.focus({ preventScroll: true }); }); };
     pictures.forEach((a) => a.addEventListener("click", (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); open(a); }));
     $(".viewer-prev", box).addEventListener("click", () => fill(at - 1, -1)); $(".viewer-next", box).addEventListener("click", () => fill(at + 1, 1)); $(".viewer-close", box).addEventListener("click", close);
