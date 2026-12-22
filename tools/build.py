@@ -2104,8 +2104,8 @@ def docs_nav(groups, current):
 
 
 def docs_search(label="Search this manual", manuals=""):
-    """The search box. It only shows when assets/docs.js runs. manuals: the products to search, for the page of all manuals."""
-    return f"""<div class="docs-search"{f' data-manuals="{manuals}"' if manuals else ""} hidden>
+    """The search box (assets/docs.js); it is not shown without scripts. manuals: the products to search, for the page of all manuals."""
+    return f"""<div class="docs-search"{f' data-manuals="{manuals}"' if manuals else ""}>
     <label class="sr-only" for="docs-q">{label}</label>
     <input id="docs-q" type="search" placeholder="{label}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results">
     <kbd class="docs-search-key" aria-hidden="true">/</kbd>
@@ -2153,7 +2153,7 @@ def manual_page(product, out, title, description, links, article, toc):
 {toc}
 </div>
 </section>"""
-    scripts = '<script src="search-index.js" defer></script>\n<script src="../../assets/docs.js" defer></script>'
+    scripts = '<script src="../../assets/docs.js" defer></script>'
     path = f"{product['slug']}/docs/{out}"
     return page("../../", "docs", title, description, body, path, scripts)
 

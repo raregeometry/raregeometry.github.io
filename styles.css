@@ -705,7 +705,7 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
 .docs-page { --accent: var(--deep, var(--ink)); --link: var(--deep, var(--ink)); --on-accent: #FFFDF8; }
 .docs-shell { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr) 13rem; gap: clamp(2.25rem, 4vw, 4.5rem); padding-block: clamp(2rem, 3.4vw, 3.5rem) clamp(4rem, 8vw, 7rem); align-items: start; }
 .docs-side { position: sticky; top: calc(var(--header) + 1.5rem); max-height: calc(100vh - var(--header) - 3rem); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.4rem; font-size: 0.9375rem; z-index: 5; }
-.docs-side > .docs-nav:first-child, .docs-search[hidden] + .docs-nav { grid-row: 1 / span 2; }
+.docs-side > .docs-nav:first-child, html:not(.js) .docs-search + .docs-nav { grid-row: 1 / span 2; }
 .docs-nav { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding: 0 0.5rem 3rem 0; -webkit-mask: linear-gradient(#000 calc(100% - 3rem), transparent); mask: linear-gradient(#000 calc(100% - 3rem), transparent); }
 .docs-links { display: grid; }
 .docs-group + .docs-group { margin-top: 1.6rem; }
@@ -717,6 +717,7 @@ canvas.fold { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: n
 
 /* Search */
 .docs-search { position: relative; }
+html:not(.js) .docs-search { display: none; }
 .docs-search input { width: 100%; height: 46px; padding: 0 2.6rem 0 0.95rem; border: 2px solid var(--text); border-radius: 0; background: #FFFDF8; color: var(--ink); font: 500 1rem/1 var(--font); -webkit-appearance: none; appearance: none; }
 .docs-search input::placeholder { color: #6A707B; opacity: 1; }
 .docs-search input:focus { outline: 3px solid var(--focus); outline-offset: 2px; }

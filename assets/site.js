@@ -199,7 +199,8 @@
     swap(stage, view) {
       const leaves = $$(".leaf", view), row = $(".picks", stage), buttons = $$("button", row), say = $("[data-say]", stage), edge = $(".crease", view), LEAN = 6, W = 0.7; let at = 0, turn = 0;
       const mark = () => { const b = buttons[at]; row.style.cssText = `--x:${b.offsetLeft}px;--y:${b.offsetTop}px;--w:${b.offsetWidth}px;--h:${b.offsetHeight}px`; };
-      const load = (leaf) => Promise.all($$("img", leaf).map((i) => { if (i.dataset.src) { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; } return i.decode().catch(() => {}); }));
+      const used = (i) => getComputedStyle(i).display !== "none"; // phones leave the editor window out
+      const load = (leaf) => Promise.all($$("img", leaf).filter(used).map((i) => { if (i.dataset.src) { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; } i.loading = "eager"; return Promise.race([i.decode().catch(() => {}), new Promise((r) => setTimeout(r, 2500))]); }));
       const show = async (k) => {
         if (k === at) return; const id = ++turn, back = k < at, old = leaves[at], leaf = leaves[k]; at = k; press(row, leaf.dataset.leaf); mark(); if (say) say.textContent = leaf.dataset.line;
         await load(leaf); if (id !== turn) return;
@@ -212,7 +213,7 @@
       };
       buttons.forEach((b, k) => b.addEventListener("click", () => show(k)));
       row.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (buttons.indexOf(doc.activeElement) + d + buttons.length) % buttons.length; buttons[k].focus({ preventScroll: true }); show(k); });
-      new ResizeObserver(mark).observe(row); mark(); requestAnimationFrame(() => row.classList.add("is-live")); if (!thrifty) near(view, () => leaves.forEach(load), "60% 0px");
+      new ResizeObserver(() => { mark(); load(leaves[at]); }).observe(row); mark(); requestAnimationFrame(() => row.classList.add("is-live")); if (!thrifty) near(view, () => leaves.forEach(load), "60% 0px");
     },
 
     // Two captures of one view: the fold between them follows the pointer, a finger or the arrow keys

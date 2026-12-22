@@ -1,21 +1,21 @@
 /* The manuals: search, "on this page" and copy buttons. First-party, sends nothing anywhere.
-   The pages work without it: the search box and the buttons only appear when this script runs. */
+   The pages work without it: without scripts the search box and the buttons are not there. */
 (() => {
   "use strict";
   const doc = document, $ = (s, e = doc) => e.querySelector(s), $$ = (s, e = doc) => [...e.querySelectorAll(s)];
   const box = $(".docs-search"), input = $("#docs-q"), results = $("#docs-results");
 
-  // ---------- search: one manual (search-index.js is on the page), or all of them (loaded when the box is used)
+  // ---------- search: one manual, or all of them. What to search is fetched when the box is used
   const all = box && box.dataset.manuals ? box.dataset.manuals.split(" ") : null;
   let index = [], ready = null, done = false, active = -1;
   const add = (list, slug, name) => list.forEach((e) => index.push({ u: slug ? `../${slug}/docs/${e.u}` : e.u, p: e.p, h: e.h, x: e.x, slug, name, lp: e.p.toLowerCase(), lh: e.h.toLowerCase(), lx: e.x.toLowerCase(), ln: name ? name.toLowerCase() : "" }));
-  const load = () => (ready = ready || (all ? Promise.all(all.map((slug) => new Promise((next) => {
-    const s = doc.createElement("script"); s.src = `../${slug}/docs/search-index.js`;
-    s.onload = () => { add(window.DOCS_INDEX || [], slug, $(`#${slug}-manual img`).alt); next(); }; s.onerror = next; doc.head.append(s);
-  }))) : Promise.resolve(add(window.DOCS_INDEX || []))).then(() => { done = true; }));
+  const fetchIndex = (src, slug, name) => new Promise((next) => {
+    const s = doc.createElement("script"); s.src = src; s.onload = () => { add(window.DOCS_INDEX || [], slug, name); next(); }; s.onerror = next; doc.head.append(s);
+  });
+  const load = () => (ready = ready || (all ? Promise.all(all.map((slug) => fetchIndex(`../${slug}/docs/search-index.js`, slug, $(`#${slug}-manual img`).alt))) : fetchIndex("search-index.js"))
+    .then(() => { done = index.length > 0; if (!done) ready = null; }));
 
-  if (box && input && results && (all || (window.DOCS_INDEX || []).length)) {
-    box.hidden = false;
+  if (box && input && results) {
     const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     // marks every word in one go, so a second word never lands inside the first one's tag
     const mark = (text, words) => {
@@ -49,7 +49,7 @@
     };
     const show = () => {
       if (done || !input.value.trim()) return render();
-      results.innerHTML = '<p class="docs-noresult">Opening the manuals…</p>'; open(true); load().then(render);
+      results.innerHTML = `<p class="docs-noresult">Opening the manual${all ? "s" : ""}…</p>`; open(true); load().then(render);
     };
     const move = (step) => {
       const links = $$("a", results); if (!links.length) return;
@@ -57,7 +57,6 @@
       links.forEach((a, i) => { a.classList.toggle("is-active", i === active); a.setAttribute("aria-selected", i === active); });
       input.setAttribute("aria-activedescendant", links[active].id); links[active].scrollIntoView({ block: "nearest" });
     };
-    if (!all) load();
     input.addEventListener("focus", () => { load(); if (input.value.trim()) show(); });
     input.addEventListener("input", show);
     input.addEventListener("keydown", (ev) => {
