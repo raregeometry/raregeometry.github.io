@@ -21,7 +21,7 @@ assets/site.js                what answers to the visitor: the demos, switchers,
 assets/docs.js                the manuals: search, "on this page", copy buttons
 assets/font/                  the two typefaces, cut from Mona Sans (licence: OFL.txt)
 assets/art/                   the folded paper pictures, one per product
-assets/clip/                  short silent recordings of the products (MP4) with a still (WebP)
+assets/clip/                  short silent recordings of the products (MP4) with a still (WebP), and the trailers
 assets/shot/<product>/        clean captures of games and editor windows
 assets/ui/                    the pages of the menu that works on the home page
 assets/img/                   icons, the pictures shown when a link is shared (social.jpg, og-image.jpg), older pictures

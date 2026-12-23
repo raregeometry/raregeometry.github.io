@@ -601,6 +601,29 @@ html:not(.js) .picks { display: none; }
 .spread img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .spread::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 38%, rgba(8, 10, 14, 0.34) 49.9%, rgba(255, 253, 248, 0.5) 50%, rgba(255, 253, 248, 0.16) 50.6%, transparent 58%); pointer-events: none; }
 
+/* the trailer: its picture with a play mark on a square of paper. It plays in the same frame, and the paper corners let go of it */
+.film { margin: 0; }
+.film .view { scroll-margin-top: 10px; }
+.film .stage-bar { padding: 0; }
+.film-section .section-head { margin-bottom: clamp(1.5rem, 2.6vw, 2.25rem); }
+.film-open { --ear: 26px; position: absolute; inset: 0; z-index: 1; display: block; transition: opacity 0.28s linear, visibility 0.28s, --ear 0.26s var(--ease); }
+.film-open img { width: 100%; height: 100%; object-fit: cover; }
+.film-open:hover { --ear: 44px; }
+.film-open:focus-visible { outline-offset: -8px; }
+.film-play { position: absolute; left: 50%; top: 50%; width: clamp(4.5rem, 8.6vw, 8rem); aspect-ratio: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 16px 20px rgba(4, 6, 10, 0.42)); transition: transform 0.18s var(--ease); }
+.film-open:active .film-play { transform: translate(-50%, -50%) scale(0.95); }
+.film-play i { position: absolute; inset: 0; background: var(--accent); clip-path: polygon(0 0, calc(100% - var(--ear)) 0, 100% var(--ear), 100% 100%, 0 100%); }
+.film-play i::before { content: ""; position: absolute; left: 36%; top: 30%; width: 34%; height: 40%; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.film-play i::after { content: ""; position: absolute; right: 0; top: 0; width: var(--ear); height: var(--ear); background: linear-gradient(to top right, color-mix(in srgb, var(--ink) 42%, var(--accent)) 50%, transparent 50.5%); }
+.film .view::before, .film .view::after { transition: scale 0.3s var(--ease); }
+.film .view.is-waiting .film-play i::before { animation: film-wait 0.9s 0.35s linear infinite alternate; }
+.film .view.is-playing::before, .film .view.is-playing::after { scale: 0; }
+.film .view.is-playing .film-open { opacity: 0; visibility: hidden; }
+@keyframes film-wait { to { opacity: 0.25; } }
+.tri { display: inline-block; width: 0.72em; height: 0.82em; flex: none; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.steps-more { margin-top: clamp(2.25rem, 3.6vw, 3.25rem); }
+@media (max-width: 900px) { .film .view { margin-inline: calc(var(--gutter) * -1); } .film-open { --ear: 18px; } }
+
 /* pictures unroll as they are reached */
 /* the last two corners cover nothing: they keep the closed shape as tall as the picture, which is what the browser measures to know it was reached */
 .will-open { clip-path: polygon(0 0, 100% 0, 100% -16%, 0 0, 0 100%, 0 0); }

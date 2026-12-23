@@ -1082,6 +1082,26 @@ def swap(root, slug):
             f'<figcaption data-say aria-live="polite">{html.escape(choices[0][3])}</figcaption></figure>')
 
 
+# ---- Trailers. The recording plays on the page itself: assets/clip/<product>-trailer.mp4, with assets/shot/<product>/trailer.webp
+# and trailer-960.webp as its picture. Without JavaScript the picture is a link to the same trailer on YouTube. In a page:
+# {{trailer}}, inside a section with id="trailer"; any link to #trailer plays it too (assets/site.js). ----
+TRAILERS = {  # slug: (its YouTube address, how many seconds, the line under it)
+    "snapbuild": ("https://www.youtube.com/watch?v=Qd1N7R2KRWo", 45, "The trailer: 45 seconds, with music and no talking."),
+}
+
+
+def trailer(root, slug):
+    """The trailer in the frame of a real capture, waiting for a press on its picture."""
+    if slug not in TRAILERS:
+        return ""
+    address, seconds, line = TRAILERS[slug]
+    name = f"{next(p['name'] for p in PRODUCTS if p['slug'] == slug)} trailer"
+    picture = capture(root, slug, "trailer", "", "(max-width: 900px) 100vw, (max-width: 1830px) 91vw, 1664px")
+    return (f'<figure class="film"><div class="view"><a class="film-open" href="{address}" rel="noopener" data-film="{root}assets/clip/{slug}-trailer.mp4" '
+            f'data-name="{name}" aria-label="Play the {name}, {seconds} seconds">{picture}<span class="film-play"><i></i></span></a></div>'
+            f'<figcaption class="stage-bar"><p>{line}</p><a href="{address}" rel="noopener">Watch on YouTube</a></figcaption></figure>')
+
+
 MODEL = {"shipready": "sail", "snapbuild": "house", "bearing": "compass", "interactra": "lever", "responsive-fx": "impact", "photoworthy": "frame"}
 
 
@@ -1305,7 +1325,7 @@ def product_parts(root, slug):
     name = next(p["name"] for p in PRODUCTS if p["slug"] == slug)
     return {
         "paper": paper(slug, play=True), "wordmark": wordmark(root, slug, name), "tagline": html.escape(LINEUP_ART[slug]["tagline"]),
-        "stage": stage(root, slug, hero=True), "swap": swap(root, slug),
+        "stage": stage(root, slug, hero=True), "swap": swap(root, slug), "trailer": trailer(root, slug),
         "poster": f'<img class="cta-art" src="{root}assets/art/{slug}-1024.webp" srcset="{root}assets/art/{slug}-640.webp 640w, {root}assets/art/{slug}-1024.webp 1024w" '
                   f'sizes="(max-width: 860px) 100vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">',
         "rule": f'<div class="fold-slot fold-rule" data-fold="rule" data-side="right" data-accent="{SHEETS[slug][0]}" data-page="#F3F0E8" data-from=".product-hero .view"></div>',

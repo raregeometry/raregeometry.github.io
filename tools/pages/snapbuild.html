@@ -7,7 +7,7 @@
       <p class="tagline over">{{tagline}}</p>
       <div class="btn-row over">
         <a class="btn" href="{{store}}" rel="noopener">Get it on the Asset Store {{external}}</a>
-        <a class="btn btn-ghost" href="docs/index.html">Quick start</a>
+        <a class="btn btn-ghost" href="#trailer" aria-label="Watch the trailer"><i class="tri" aria-hidden="true"></i>Trailer</a>
       </div>
     </div>
     {{stage}}
@@ -54,6 +54,17 @@
         <p><strong>Dress</strong> the street with lights, signs and fences, <strong>Arrange</strong> props with physics, then let <strong>Check</strong> find anything clipping or floating.</p>
       </li>
     </ol>
+    <p class="steps-more"><a class="btn btn-ghost" href="docs/index.html">Quick start {{go}}</a></p>
+  </div>
+</section>
+
+<!-- TRAILER: its picture, its recording and the line under it are TRAILERS in tools/build.py -->
+<section class="section film-section" data-sheet id="trailer" aria-labelledby="trailer-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="trailer-title">Watch an empty&nbsp;lot become a&nbsp;street</h2>
+    </div>
+    {{trailer}}
   </div>
 </section>
 

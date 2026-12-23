@@ -14,10 +14,10 @@
   if (!calm.matches && "IntersectionObserver" in window) {
     const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -9% 0px" });
     const wait = (el, how) => { if (el.getBoundingClientRect().top > innerHeight * 0.96) { el.classList.add(how); seen.observe(el); } };
-    $$("[data-in], .features .section-head > *, .versions .section-head > *, .shots .section-head > *, .plate-text, .steps > li, .spec-grid > *").forEach((el) => wait(el, "will-in"));
+    $$("[data-in], .features .section-head > *, .versions .section-head > *, .film-section .section-head > *, .shots .section-head > *, .plate-text, .steps > li, .spec-grid > *").forEach((el) => wait(el, "will-in"));
     $$(".steps > li").forEach((li, i) => li.style.setProperty("--i", i * 1.6));
     // pictures unroll from the top, then the clipping goes away so shadows and paper corners show
-    const open = $$(".plate > figure, .mosaic > figure, .plate > .spread, .chapter .view"); open.forEach((el) => { wait(el, "will-open"); el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "clip-path") el.classList.remove("will-open", "is-in"); }); });
+    const open = $$(".plate > figure, .mosaic > figure, .plate > .spread, .chapter .view, .film .view"); open.forEach((el) => { wait(el, "will-open"); el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "clip-path") el.classList.remove("will-open", "is-in"); }); });
   }
 
   const chapters = $$(".chapter");
@@ -260,6 +260,26 @@
 
   // ---------- short recordings that loop while they are on screen
   $$("video[data-loop]").forEach((v) => { v.muted = true; if (calm.matches || thrifty || !("IntersectionObserver" in window)) { v.controls = true; return; } new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.35 }).observe(v); });
+
+  // ---------- the trailer plays in its own frame, from this site. Without this script its picture is a link to YouTube
+  $$(".film-open").forEach((open) => {
+    const view = open.parentElement, ways = [open, ...$$('a[href="#trailer"]')]; let film = null;
+    const still = () => new Promise((done) => { let y = NaN, since = 0; (function look(now) { if (scrollY !== y) { y = scrollY; since = now; } if (now - since > 140) done(); else requestAnimationFrame(look); })(performance.now()); });
+    const make = () => {
+      film = doc.createElement("video"); film.controls = film.playsInline = true; film.width = 1920; film.height = 1080; film.tabIndex = 0; film.src = open.dataset.film; film.setAttribute("aria-label", open.dataset.name);
+      open.before(film); film.load(); view.classList.add("is-waiting"); // asked for during the press itself, so that it may start with sound
+      film.addEventListener("playing", () => { const mine = [doc.body, ...ways].includes(doc.activeElement); view.classList.replace("is-waiting", "is-playing"); if (mine) film.focus({ preventScroll: true }); }, { once: true });
+      film.addEventListener("error", () => location.assign(open.href), { once: true });
+      if ("IntersectionObserver" in window) new IntersectionObserver((l) => { if (!l[l.length - 1].isIntersecting && doc.pictureInPictureElement !== film) film.pause(); }).observe(film); // it stops when the visitor moves on
+    };
+    const play = (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault(); if (!film) make();
+      const r = view.getBoundingClientRect(); if (r.top < 68 || r.bottom > innerHeight) view.scrollIntoView({ block: r.height > innerHeight * 0.6 ? "start" : "center", behavior: calm.matches ? "instant" : "smooth" });
+      still().then(() => film.play()).catch(() => view.classList.replace("is-waiting", "is-playing")); // a browser that wants one more press shows its own play button
+    };
+    ways.forEach((a) => a.addEventListener("click", play));
+  });
 
   // ---------- real captures open full size
   const pictures = $$("a[data-view]");
