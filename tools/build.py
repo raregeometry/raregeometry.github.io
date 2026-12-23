@@ -46,6 +46,7 @@ def stamped(rel):
 SITE_URL = "https://raregeometry.github.io"
 STORE_URL = "https://assetstore.unity.com/packages/tools/level-design/snapbuild-prefab-world-builder-411146"
 SHIPREADY_STORE_URL = "https://assetstore.unity.com/packages/templates/systems/shipready-menus-settings-saves-and-playtest-tools-428550"
+RFX_STORE_URL = "https://assetstore.unity.com/packages/templates/systems/responsive-fx-game-feel-for-every-hit-step-and-impact-428956"
 PUBLISHER_URL = "https://assetstore.unity.com/publishers/160196"
 EMAIL = "raregeometrysupport@gmail.com"
 # Empty until they exist: the pages then show "soon" instead of a link.
@@ -588,19 +589,17 @@ PRODUCTS = [
         "page_images": {},
     },
     {
-        # "ready": finished, with no claim about the store, so the pages are true before and after approval (Mark,
-        # 21 Dec 2026). Once it is listed, "status": "live" and "store": its address are optional extras.
-        # Coming soon: page and manual up; no web demo (Mark, 23 Nov 2026: removed). On launch day set "status": "live"
-        # and "store". Replaces the Hit Feedback and Footstep kits.
+        # Live on the Asset Store since 23 Dec 2026. No web demo (Mark, 23 Nov 2026: removed). Replaces the Hit Feedback
+        # and Footstep kits.
         "slug": "responsive-fx",
         "lineup": True,
         "name": "Responsive FX",
         "short": "Responsive FX",
         "the": "",
         "accent": "c-rfx",
-        "status": "ready",
+        "status": "live",
         "version": "1.0.0",
-        "store": "",
+        "store": RFX_STORE_URL,
         "summary": "Game feel for every hit, step and impact: sound, effects, marks, screen feedback and noise your AI "
                    "hears, tuned in one window and adjustable by your players. The Feedback Player gives every other "
                    "moment (a pickup, a jump, a button) its own list of feedbacks.",
@@ -820,9 +819,14 @@ LINEUP_ART = {
 }
 
 
+# The order on every page. It is fixed, so an approval changes words and links but never moves a chapter: the paper strip,
+# the sides and the colours of the home page are laid out in this order.
+LINEUP = ["shipready", "snapbuild", "bearing", "interactra", "responsive-fx", "photoworthy"]
+
+
 def lineup_order():
-    """Home page order: the lineup first, products on the Asset Store before the ones coming soon."""
-    return sorted(current_products(), key=lambda q: (not q.get("lineup"), q["status"] != "live"))
+    """The products in the order every page shows them: the lineup first, then any other."""
+    return sorted(current_products(), key=lambda q: LINEUP.index(q["slug"]) if q["slug"] in LINEUP else len(LINEUP))
 
 
 def jpeg_size(path):
@@ -1312,7 +1316,7 @@ def fill(text, root, slug=""):
     """Replaces {{name}} placeholders in a page fragment. slug: the kit the page is about, left out of {{more_from}}."""
     values = {
         "more_from": more_from(root, slug),
-        "root": root, "store": STORE_URL, "store_shipready": SHIPREADY_STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
+        "root": root, "store": STORE_URL, "store_shipready": SHIPREADY_STORE_URL, "store_rfx": RFX_STORE_URL, "publisher": PUBLISHER_URL, "email": EMAIL,
         "version": PREFAB_VERSION, "external": ICON_EXTERNAL,
         "discord_button": discord_button(), "support": support_section(root, slug), "help_doors": help_doors(root),
         "help_products": help_products(root), "rule": '<div class="fold-slot fold-rule" data-fold="rule" data-page="#F3F0E8"></div>',
